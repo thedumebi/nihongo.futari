@@ -21,7 +21,7 @@ import type {
 
 import { ANSWER_SCRIPT_INFO, answerScriptFor, gradeHandwriting, gradeWithTwins, looksLikeRomaji, ratingFromGrade, romajiToHiragana, samplePath, scriptOf, seriesReading, takesRomaji, uuidv7, VERB_CLASS_NOTE, VERB_FORM_INFO } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
-import { GraduationCap, Layers, Settings as SettingsIcon } from 'lucide-vue-next'
+import { GraduationCap, Layers, Settings as SettingsIcon, Volume2 } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { VueFinalModal } from 'vue-final-modal'
 import { useRoute, useRouter } from 'vue-router'
@@ -33,6 +33,7 @@ import { getDecks, getQueue, markLessonSeen } from '@/api/study'
 import FuriganaText from '@/components/ja/furigana-text.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import ProgressTrack from '@/components/session/progress-track.vue'
 import SessionSettings from '@/components/session/session-settings.vue'
 import AnswerCue from '@/components/study/answer-cue.vue'
@@ -46,7 +47,6 @@ import SpeakCard from '@/components/study/speak-card.vue'
 import StageUpModal from '@/components/study/stage-up-modal.vue'
 import StageWait from '@/components/study/stage-wait.vue'
 import PageTour from '@/components/tours/page-tour.vue'
-import AnswerBar from '@/components/ui/answer-bar.vue'
 import Button from '@/components/ui/button.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
@@ -1377,14 +1377,15 @@ const canAutoFocus = typeof window !== 'undefined'
   && window.matchMedia('(pointer: fine)').matches
 
 // On a phone, answering with the return key leaves the keyboard up over the
-// answer bar, so the rating buttons sat under it. Put it away once answered.
+// answer card, so the rating buttons sat under it. Put it away once answered.
 watch(revealed, (shown) => {
   if (!shown || canAutoFocus)
     return
   answerInput.value?.blur()
-  // iOS Safari: once the keyboard has gone, a bar fixed to the screen can be
-  // drawn in its new place but still take taps at its old one until the page
-  // scrolls, so a tap on a rating went nowhere. Scroll by a pixel and back.
+  // iOS Safari: once the keyboard has gone, anything fixed to the screen (the
+  // answer card is) can be drawn in its new place but still take taps at its
+  // old one until the page scrolls, so a tap on a rating went nowhere. Scroll
+  // by a pixel and back.
   const viewport = window.visualViewport
   if (!viewport)
     return
@@ -2462,71 +2463,6 @@ watch(() => lang.code, () => {
               <p v-if="romajiPreview && !revealed" class="-mt-2 text-center text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
                 → {{ romajiPreview }}
               </p>
-              <div v-if="revealed && handwriting" class="text-center">
-                <p class="font-semibold" :class="handwriting.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-                  {{ Math.round(handwriting.score) }}% accuracy
-                  <span class="ml-1 text-sm font-normal text-[var(--color-muted)]">
-                    {{ handwriting.strokeCountDrawn }} of {{ handwriting.strokeCountExpected }} strokes
-                  </span>
-                </p>
-                <ul v-if="handwriting.issues.length" class="mt-1 text-sm text-[var(--color-muted)]">
-                  <li v-for="issue in handwriting.issues" :key="issue">
-                    {{ HANDWRITING_ISSUE_TEXT[issue] ?? issue }}
-                  </li>
-                </ul>
-                <!-- Which stroke number went wrong is the part that tells you what
-                 to do differently next time. -->
-                <ol class="mt-2 flex flex-wrap justify-center gap-1.5">
-                  <li
-                    v-for="stroke in handwriting.strokes"
-                    :key="stroke.referenceIndex"
-                    class="rounded px-1.5 py-0.5 text-xs"
-                    :class="stroke.attemptIndex !== null && stroke.score >= 70
-                      ? 'bg-[var(--color-success)]/15 text-[var(--color-success)]'
-                      : 'bg-[var(--color-danger)]/15 text-[var(--color-danger)]'"
-                  >
-                    {{ stroke.referenceIndex + 1 }}
-                  </li>
-                </ol>
-              </div>
-
-              <div v-else-if="revealed" class="text-center">
-                <p v-if="wasCorrect" class="font-semibold text-[var(--color-success)]">
-                  Correct
-                </p>
-                <p v-else class="font-semibold text-[var(--color-danger)]">
-                  Not quite, it's <strong>{{ expected }}</strong>
-                </p>
-                <p v-if="wasCorrect && twinNote" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-                  {{ twinNote }}
-                </p>
-                <p v-if="otherWordLine" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-                  {{ otherWordLine }}
-                </p>
-                <!-- Once answered, the word's other meanings — the card asks one. -->
-                <div v-if="alsoMeans.length" class="mx-auto mt-3 max-w-sm text-left text-sm">
-                  <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
-                    Also means
-                  </p>
-                  <ul class="mt-1 list-disc space-y-0.5 pl-5 text-[var(--color-muted)]">
-                    <li v-for="m in alsoMeans" :key="m">
-                      {{ m }}
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- The word's drawing, once answered: its own picture, tap to enlarge. -->
-              <button
-                v-if="shownArt"
-                type="button"
-                class="mx-auto block cursor-zoom-in"
-                aria-label="See the picture full size"
-                @click="artOpen = true"
-              >
-                <img :src="shownArt" alt="" class="h-36 w-36 object-contain" loading="lazy">
-              </button>
-
               <Button
                 v-if="!revealed && !isChoice"
                 type="submit"
@@ -2565,27 +2501,105 @@ watch(() => lang.code, () => {
                  ratings, or Next after a miss. Outside the form, in the card
                  itself, so it holds from the top of the card down; Next still
                  submits the form through form="study-answer". -->
-            <AnswerBar v-if="!isDialogue && !isSpeak && revealed" class="-mx-8 mt-4 px-8" :verdict="wasCorrect ? 'right' : 'wrong'">
-              <div v-if="wasCorrect" class="flex gap-2">
+            <FeedbackPanel
+              v-if="!isDialogue && !isSpeak && revealed"
+              :correct="wasCorrect"
+              :enter-continues="false"
+            >
+              <div class="pb-1">
+                <div v-if="handwriting" class="text-center">
+                  <p class="font-semibold" :class="handwriting.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
+                    {{ Math.round(handwriting.score) }}% accuracy
+                    <span class="ml-1 text-sm font-normal text-[var(--color-muted)]">
+                      {{ handwriting.strokeCountDrawn }} of {{ handwriting.strokeCountExpected }} strokes
+                    </span>
+                  </p>
+                  <ul v-if="handwriting.issues.length" class="mt-1 text-sm text-[var(--color-muted)]">
+                    <li v-for="issue in handwriting.issues" :key="issue">
+                      {{ HANDWRITING_ISSUE_TEXT[issue] ?? issue }}
+                    </li>
+                  </ul>
+                  <!-- Which stroke number went wrong is the part that tells you what
+                   to do differently next time. -->
+                  <ol class="mt-2 flex flex-wrap justify-center gap-1.5">
+                    <li
+                      v-for="stroke in handwriting.strokes"
+                      :key="stroke.referenceIndex"
+                      class="rounded px-1.5 py-0.5 text-xs"
+                      :class="stroke.attemptIndex !== null && stroke.score >= 70
+                        ? 'bg-[var(--color-success)]/15 text-[var(--color-success)]'
+                        : 'bg-[var(--color-danger)]/15 text-[var(--color-danger)]'"
+                    >
+                      {{ stroke.referenceIndex + 1 }}
+                    </li>
+                  </ol>
+                </div>
+
+                <div v-else class="text-center">
+                  <p v-if="!wasCorrect" class="text-lg">
+                    It's <strong style="font-family: var(--font-jp)">{{ expected }}</strong>
+                  </p>
+                  <p v-if="wasCorrect && twinNote" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
+                    {{ twinNote }}
+                  </p>
+                  <p v-if="otherWordLine" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
+                    {{ otherWordLine }}
+                  </p>
+                  <!-- Once answered, the word's other meanings — the card asks one. -->
+                  <div v-if="alsoMeans.length" class="mx-auto mt-3 max-w-sm text-left text-sm">
+                    <p class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
+                      Also means
+                    </p>
+                    <ul class="mt-1 list-disc space-y-0.5 pl-5 text-[var(--color-muted)]">
+                      <li v-for="m in alsoMeans" :key="m">
+                        {{ m }}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- The word's drawing, once answered: its own picture, tap to enlarge. -->
                 <button
-                  v-for="r in RATINGS"
-                  :key="r.value"
+                  v-if="shownArt"
                   type="button"
-                  class="btn flex-1"
-                  :class="r.value === (suggested ?? 3) ? 'btn-success' : 'btn-ghost'"
-                  @click="submitRating(r.value); next()"
+                  class="mx-auto block cursor-zoom-in"
+                  aria-label="See the picture full size"
+                  @click="artOpen = true"
                 >
-                  {{ r.label }} <span v-if="canAutoFocus" class="opacity-70">{{ r.key }}</span>
+                  <img :src="shownArt" alt="" class="h-24 w-24 object-contain" loading="lazy">
+                </button>
+                <button
+                  v-if="wordAudioSrc"
+                  type="button"
+                  class="mx-auto mt-3 flex items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-1.5 text-sm text-[var(--color-muted)] transition hover:text-[var(--color-text)]"
+                  @click="playWord"
+                >
+                  <Volume2 class="h-4 w-4" />
+                  Hear the word
                 </button>
               </div>
-              <button
-                v-else
-                type="submit"
-                form="study-answer"
-                class="btn btn-primary w-full"
-              >
-                Continue
-              </button>
+              <template #actions>
+                <div v-if="wasCorrect" class="flex gap-2">
+                  <button
+                    v-for="r in RATINGS"
+                    :key="r.value"
+                    type="button"
+                    class="btn flex-1"
+                    :class="r.value === (suggested ?? 3) ? 'btn-success' : 'btn-ghost'"
+                    @click="submitRating(r.value); next()"
+                  >
+                    {{ r.label }} <span v-if="canAutoFocus" class="opacity-70">{{ r.key }}</span>
+                  </button>
+                </div>
+                <button
+                  v-else
+                  type="submit"
+                  form="study-answer"
+                  class="btn btn-primary w-full"
+                >
+                  Continue
+                </button>
+              </template>
               <!-- Keyboard shortcuts: no use on a phone, where they only take room. -->
               <template v-if="canAutoFocus && wasCorrect" #hint>
                 <template v-if="suggested">
@@ -2596,7 +2610,7 @@ watch(() => lang.code, () => {
                 </template>
                 &middot; space to replay
               </template>
-            </AnswerBar>
+            </FeedbackPanel>
           </template>
         </div>
       </div>

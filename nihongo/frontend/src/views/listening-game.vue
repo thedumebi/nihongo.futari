@@ -10,6 +10,7 @@ import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
 import PitchAccent from '@/components/ja/pitch-accent.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import Button from '@/components/ui/button.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio } from '@/composables/use-audio'
@@ -145,14 +146,22 @@ async function next() {
           </template>
         </ChoiceGrid>
 
-        <div v-if="picked !== null" class="mt-6 text-center">
-          <p class="font-semibold" :class="picked === round.answer ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-            {{ picked === round.answer ? 'Right.' : `It was ${round.contrast === 'pitch' ? round.options[round.answer]!.text : round.options[round.answer]!.reading}.` }}
+        <FeedbackPanel
+          v-if="picked !== null"
+          :correct="picked === round.answer"
+          continue-label="Next"
+          @continue="next"
+        >
+          <p class="text-sm text-[var(--color-muted)]">
+            It was
           </p>
-          <Button class="mt-4" @click="next">
-            Next
-          </Button>
-        </div>
+          <p class="text-xl" style="font-family: var(--font-jp)">
+            {{ round.contrast === 'pitch' ? round.options[round.answer]!.text : round.options[round.answer]!.reading }}
+          </p>
+          <p class="mt-1 text-sm text-[var(--color-muted)]">
+            <span style="font-family: var(--font-jp)">{{ round.options[round.answer]!.text }}</span> · {{ round.options[round.answer]!.meaning }}
+          </p>
+        </FeedbackPanel>
       </template>
     </div>
   </AppShell>

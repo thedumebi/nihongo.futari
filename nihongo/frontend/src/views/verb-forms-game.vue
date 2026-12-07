@@ -10,6 +10,7 @@ import { getVerbFormsGame } from '@/api/games'
 import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import Button from '@/components/ui/button.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { ROUTES } from '@/constants'
@@ -359,19 +360,20 @@ function backToSetup() {
           @pick="pick"
         />
 
-        <div v-if="correct !== null" class="mt-6 text-center">
-          <p class="font-semibold" :class="correct ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-            {{ correct ? 'Right.' : 'Not quite.' }}
-            <span style="font-family: var(--font-jp)">{{ round.verb.surface }} → {{ round.answer.surface }}</span>
-            <span v-if="round.answer.surface !== round.answer.reading" class="font-normal" style="font-family: var(--font-jp)"> ({{ round.answer.reading }})</span>
+        <FeedbackPanel
+          v-if="correct !== null"
+          :correct="correct"
+          :continue-label="hearts === 0 || index + 1 >= rounds.length ? 'See how you did' : 'Next'"
+          @continue="next"
+        >
+          <p class="text-xl" style="font-family: var(--font-jp)">
+            {{ round.verb.surface }} → {{ round.answer.surface }}
+            <span v-if="round.answer.surface !== round.answer.reading" class="text-base text-[var(--color-muted)]">({{ round.answer.reading }})</span>
           </p>
           <p class="mt-1 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
             {{ round.rule }}
           </p>
-          <Button class="mt-4" @click="next">
-            {{ hearts === 0 || index + 1 >= rounds.length ? 'See how you did' : 'Next' }}
-          </Button>
-        </div>
+        </FeedbackPanel>
       </template>
     </div>
   </AppShell>

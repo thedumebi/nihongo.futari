@@ -84,7 +84,7 @@ describe('ghost boss', () => {
     const wrapper = await open()
     await click(wrapper, 'Face them')
     await click(wrapper, '二つ')
-    expect(wrapper.text()).toContain('It was 一つ.')
+    expect(wrapper.text()).toContain('It was 一つ')
     await click(wrapper, 'Next')
     await click(wrapper, 'ヲ')
     await click(wrapper, 'Next')

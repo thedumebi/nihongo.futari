@@ -11,6 +11,7 @@ import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import ClozePrompt from '@/components/study/cloze-prompt.vue'
 import Button from '@/components/ui/button.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
@@ -236,22 +237,26 @@ function onPick(half: 'before' | 'after', i: number | null) {
           @pick="pick"
         />
 
-        <div v-if="picked !== null" class="mt-6 text-center">
-          <p class="font-semibold" :class="correct ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-            {{ correct ? 'Right.' : `Not quite. It is ${round.question.answer}.` }}
-          </p>
-          <p class="mx-auto mt-1 max-w-sm text-sm text-[var(--color-muted)]">
-            {{ round.question.note }}
-          </p>
-          <div class="mt-4 flex items-center justify-center gap-3">
+        <FeedbackPanel
+          v-if="picked !== null"
+          :correct="!!correct"
+          :continue-label="hearts === 0 || index + 1 >= rounds.length ? 'See how you did' : 'Next'"
+          @continue="next"
+        >
+          <div class="flex items-start gap-3">
+            <div class="min-w-0 flex-1">
+              <p v-if="!correct" class="text-lg">
+                It is <strong style="font-family: var(--font-jp)">{{ round.question.answer }}</strong>
+              </p>
+              <p class="text-sm text-[var(--color-muted)]">
+                {{ round.question.note }}
+              </p>
+            </div>
             <Button v-if="round.question.audio" variant="ghost" round aria-label="Hear the sentence again" @click="hear">
               <Volume2 class="h-5 w-5" />
             </Button>
-            <Button @click="next">
-              {{ hearts === 0 || index + 1 >= rounds.length ? 'See how you did' : 'Next' }}
-            </Button>
           </div>
-        </div>
+        </FeedbackPanel>
       </template>
     </div>
   </AppShell>

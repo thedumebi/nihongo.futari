@@ -77,7 +77,7 @@ describe('verb forms game', () => {
     expect(wrapper.findAll('.grid button').map(b => b.text())).toContain(right)
     await wrapper.findAll('.grid button').find(b => b.text() !== right)!.trigger('click')
 
-    expect(wrapper.text()).toContain('Not quite.')
+    expect(wrapper.text()).toContain('Not quite')
     expect(wrapper.text()).toMatch(/verb: /)
     expect(wrapper.find('[aria-label$="hearts left"]').attributes('aria-label')).toBe('2 of 3 hearts left')
   })
@@ -90,7 +90,7 @@ describe('verb forms game', () => {
       const right = rightFor(wrapper.find('p.text-sm span').text(), wrapper.text())
       await options.find(b => b.text() !== right)!.trigger('click')
       // The last miss still shows its answer and rule before the end.
-      expect(wrapper.text()).toContain('Not quite.')
+      expect(wrapper.text()).toContain('Not quite')
       await buttons(wrapper, i < 2 ? 'Next' : 'See how you did')[0]!.trigger('click')
     }
     expect(wrapper.text()).toContain('Out of hearts after 3 of 15')

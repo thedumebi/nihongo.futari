@@ -7,7 +7,7 @@ import { recordActivity } from '@/api/activities'
 import { getKanjiBuildGame } from '@/api/games'
 import GameEnd from '@/components/games/game-end.vue'
 import AppShell from '@/components/layout/app-shell.vue'
-import Button from '@/components/ui/button.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { ROUTES } from '@/constants'
 import { useLanguageStore } from '@/store/language'
@@ -218,19 +218,18 @@ async function next() {
               {{ o }}
             </button>
           </div>
-          <p v-if="checked && round.family.length" class="mt-4 text-center text-sm text-[var(--color-muted)]">
-            Same family, same sound: <span class="text-base text-[var(--color-text)]" style="font-family: var(--font-jp)">{{ round.family.join(' ') }}</span>
-          </p>
         </template>
 
-        <div v-if="checked" class="mt-6 text-center">
-          <p class="font-semibold" :class="correct ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-            {{ correct ? 'Right.' : 'Not quite.' }}
+        <FeedbackPanel
+          v-if="checked"
+          :correct="!!correct"
+          continue-label="Next"
+          @continue="next"
+        >
+          <p v-if="round.kind === 'phonetic' && round.family.length" class="text-sm text-[var(--color-muted)]">
+            Same family, same sound: <span class="text-base text-[var(--color-text)]" style="font-family: var(--font-jp)">{{ round.family.join(' ') }}</span>
           </p>
-          <Button class="mt-4" @click="next">
-            Next
-          </Button>
-        </div>
+        </FeedbackPanel>
       </template>
     </div>
   </AppShell>

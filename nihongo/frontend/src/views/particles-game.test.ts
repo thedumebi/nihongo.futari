@@ -76,7 +76,7 @@ describe('particles game', () => {
   it('marks a right pick, plays the sentence and says why', async () => {
     const wrapper = await open()
     await box(wrapper, 'で').trigger('click')
-    expect(wrapper.text()).toContain('Right.')
+    expect(wrapper.text()).toContain('Correct')
     expect(wrapper.text()).toContain('で marks where the action happens.')
     expect(played).toHaveLength(1)
     expect(box(wrapper, 'を').attributes('disabled')).toBeDefined()
@@ -86,7 +86,7 @@ describe('particles game', () => {
     const wrapper = await open()
     for (let i = 0; i < 3; i++) {
       await box(wrapper, 'を').trigger('click')
-      expect(wrapper.text()).toContain('Not quite. It is で.')
+      expect(wrapper.text()).toContain('It is で')
       await wrapper.findAll('button').find(b => b.text() === 'Next' || b.text() === 'See how you did')!.trigger('click')
     }
     expect(wrapper.text()).toContain('0 / 15')

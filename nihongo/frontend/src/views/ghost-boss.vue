@@ -11,6 +11,7 @@ import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
 import FuriganaText from '@/components/ja/furigana-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import Button from '@/components/ui/button.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio, stopAudio } from '@/composables/use-audio'
@@ -316,14 +317,16 @@ function sideOf(g: GhostBossEntry): string {
             </template>
           </ChoiceGrid>
 
-          <div v-if="picked" class="mt-6 text-center">
-            <p class="font-semibold" :class="picked === round.answer ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
-              {{ picked === round.answer ? 'Right.' : `It was ${round.answer}.` }}
+          <FeedbackPanel
+            v-if="picked"
+            :correct="picked === round.answer"
+            :continue-label="index + 1 >= rounds.length ? 'See how you did' : 'Next'"
+            @continue="next"
+          >
+            <p v-if="picked !== round.answer" class="text-lg">
+              It was <strong :style="round.script === 'ja' ? 'font-family: var(--font-jp)' : undefined">{{ round.answer }}</strong>
             </p>
-            <Button class="mt-4" @click="next">
-              {{ index + 1 >= rounds.length ? 'See how you did' : 'Next' }}
-            </Button>
-          </div>
+          </FeedbackPanel>
         </template>
 
         <!-- The end: each ghost beaten or still haunting. Nothing here moved
