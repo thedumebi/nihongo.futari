@@ -2,12 +2,13 @@
 import type { AchievementView, StreakCalendar } from '@nihongo/shared/types'
 
 import { QUEST_XP } from '@nihongo/shared/lib'
-import { Award, CalendarCheck, Check, ChevronRight, Lock, Target } from 'lucide-vue-next'
+import { CalendarCheck, Check, ChevronRight, Target } from 'lucide-vue-next'
 import { DateTime } from 'luxon'
 import { computed, onMounted, ref } from 'vue'
 
 import { getStreakCalendar, listAchievements } from '@/api/progress'
 import AppShell from '@/components/layout/app-shell.vue'
+import AchievementCard from '@/components/progress/achievement-card.vue'
 import Segmented from '@/components/ui/segmented.vue'
 import { ROUTES } from '@/constants'
 import { useLanguageStore } from '@/store/language'
@@ -149,22 +150,8 @@ onMounted(async () => {
         <p class="mt-6 text-sm text-[var(--color-muted)]">
           {{ medals.filter(m => m.unlockedAt).length }} of {{ medals.length }} earned
         </p>
-        <div class="mt-3 grid grid-cols-3 gap-3">
-          <div
-            v-for="m in medals"
-            :key="m.code"
-            class="flex flex-col items-center rounded-2xl border border-[var(--color-border)] p-3 text-center"
-            :title="m.description"
-          >
-            <span
-              class="flex h-14 w-14 items-center justify-center rounded-full"
-              :class="m.unlockedAt ? 'bg-[var(--color-sun-soft)] text-[var(--color-sun)]' : 'bg-[var(--color-surface)] text-[var(--color-muted)]'"
-            >
-              <component :is="m.unlockedAt ? Award : Lock" class="h-7 w-7" />
-            </span>
-            <span class="mt-2 text-xs font-semibold leading-tight">{{ m.title }}</span>
-            <span class="mt-1 text-[0.7rem] leading-tight text-[var(--color-muted)]">{{ m.unlockedAt ? m.description : `${m.progress} / ${m.threshold}` }}</span>
-          </div>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <AchievementCard v-for="m in medals" :key="m.code" :achievement="m" />
         </div>
       </template>
     </div>

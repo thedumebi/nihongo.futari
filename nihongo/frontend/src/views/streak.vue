@@ -115,10 +115,12 @@ function step(by: number) {
 
       <template v-else-if="latest">
         <!-- The streak first and large, as the thing this page is for; the
-             record and the guards that protect it underneath. -->
-        <section class="mt-4 rounded-3xl bg-[var(--color-streak)] p-6 text-[var(--btn-text)]">
+             record and the guards that protect it underneath. The card is the
+             app's own navy, with the streak's rose set behind it as a solid
+             offset shadow, like a print slightly out of register. -->
+        <section class="mt-4 mb-2 mr-2 rounded-3xl bg-[var(--color-primary)] p-6 text-[var(--btn-text)] shadow-[8px_8px_0_0_var(--color-streak)]">
           <div class="flex items-center gap-4">
-            <Flower2 class="h-14 w-14 shrink-0" :stroke-width="1.6" />
+            <Flower2 class="h-14 w-14 shrink-0 text-[var(--color-streak)]" :stroke-width="1.6" />
             <div>
               <p class="text-5xl font-bold tabular-nums leading-none">
                 {{ latest.currentStreak }}
@@ -133,7 +135,7 @@ function step(by: number) {
           </p>
         </section>
 
-        <dl class="mt-3 grid grid-cols-2 gap-3">
+        <dl class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="rounded-2xl border border-[var(--color-border)] p-4">
             <dt class="text-sm text-[var(--color-muted)]">
               Longest

@@ -48,7 +48,7 @@ const shelf = computed(() => achievements.value
       return a.unlockedAt ? -1 : 1
     return b.progress / b.threshold - a.progress / a.threshold
   })
-  .slice(0, 8))
+  .slice(0, 3))
 const earned = computed(() => achievements.value.filter(a => a.unlockedAt).length)
 
 const LINKS = [
@@ -97,7 +97,7 @@ onMounted(async () => {
       <h2 class="mt-8 text-xl font-semibold">
         Statistics
       </h2>
-      <div class="mt-3 grid grid-cols-2 gap-3">
+      <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <router-link :to="ROUTES.STREAK" class="flex items-center gap-3 rounded-2xl border border-[var(--color-border)] p-4">
           <Flower2 class="h-7 w-7 shrink-0 text-[var(--color-streak)]" />
           <span>
@@ -139,12 +139,12 @@ onMounted(async () => {
       <p class="mt-1 text-sm text-[var(--color-muted)]">
         {{ earned }} earned
       </p>
-      <div class="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+      <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <router-link
           v-for="a in shelf"
           :key="a.code"
           :to="ROUTES.ACHIEVEMENTS"
-          class="w-32 shrink-0 snap-start"
+          class="block"
         >
           <AchievementCard :achievement="a" compact />
         </router-link>

@@ -121,7 +121,7 @@ onMounted(load)
             width-class="w-36"
           />
         </label>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label class="flex flex-col gap-1 text-sm">
             <span class="text-[var(--color-muted)]">Uses</span>
             <input v-model.number="maxUses" type="number" min="1" max="100" class="rounded-lg border border-[var(--color-border)] bg-transparent px-3 py-2">

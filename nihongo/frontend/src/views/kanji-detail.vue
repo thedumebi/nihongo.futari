@@ -79,7 +79,7 @@ const ASPECT_LABEL: Record<string, string> = {
           </div>
         </header>
 
-        <section class="mt-6 grid grid-cols-2 gap-4">
+        <section class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <h2 class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
               On-reading

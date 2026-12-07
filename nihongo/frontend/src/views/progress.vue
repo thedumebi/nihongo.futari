@@ -175,7 +175,7 @@ onMounted(async () => {
         {{ errorMsg }}
       </p>
 
-      <dl v-else class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <dl v-else class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Tooltip v-for="stat in stats" :key="stat.label" :content="stat.tip" position="top">
           <component
             :is="stat.to ? 'router-link' : 'div'"
@@ -279,7 +279,7 @@ onMounted(async () => {
         <p class="mt-1 text-sm text-[var(--color-muted)]">
           {{ achievements.filter(a => a.unlockedAt).length }} of {{ achievements.length }} unlocked.
         </p>
-        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <li v-for="a in shelf" :key="a.code">
             <AchievementCard :achievement="a" />
           </li>

@@ -145,14 +145,14 @@ onMounted(load)
         <h2 class="text-sm uppercase tracking-wide text-[var(--color-muted)]">
           {{ group.title }}
         </h2>
-        <!-- Picture first, two to a row on a phone: a conversation is found by
-             its scene before its title, and a list row left the title and
-             situation a sliver beside the level and turns. -->
-        <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <!-- One to a line on a phone, picture beside the words: the title,
+             situation, level and turns stack beside the scene rather than
+             share the row with it. Columns start from `sm`. -->
+        <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <li v-for="d in group.items" :key="d.code">
             <router-link
               :to="ROUTES.CONVERSATION_DETAIL(d.code)"
-              class="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] transition hover:bg-[var(--color-card)]"
+              class="flex h-full overflow-hidden rounded-2xl border border-[var(--color-border)] transition hover:bg-[var(--color-card)] sm:flex-col"
             >
               <!--
                 This conversation's own drawing, contained rather than cropped:
@@ -160,7 +160,7 @@ onMounted(load)
                 cut it off. `aria-hidden` because the card's title and situation
                 already say what it is.
               -->
-              <span class="relative block aspect-[4/3] bg-[var(--color-card)]">
+              <span class="relative block aspect-[4/3] w-24 shrink-0 self-center bg-[var(--color-card)] sm:w-auto sm:self-auto">
                 <img
                   v-if="d.image"
                   :src="d.image"
@@ -173,7 +173,7 @@ onMounted(load)
                   <Check class="h-3.5 w-3.5" aria-hidden="true" /> {{ d.learned ? 'Learned' : 'Practised' }}
                 </span>
               </span>
-              <span class="flex flex-1 flex-col p-3">
+              <span class="flex min-w-0 flex-1 flex-col p-3">
                 <span class="block font-semibold leading-tight">{{ d.title }}</span>
                 <span class="mt-1 line-clamp-2 block text-xs text-[var(--color-muted)]">{{ d.situation }}</span>
                 <span class="mt-auto pt-2 text-xs text-[var(--color-muted)]">{{ d.level ? `${d.level} · ` : '' }}{{ d.turnCount }} turns</span>
