@@ -145,6 +145,15 @@
     font-size: 1rem;
   }
 
+  /* No double-tap zoom anywhere: a tap is a tap, with no wait to see whether
+     a second one follows. touch-action is not inherited, so it goes on every
+     element; a class (the writing canvas's touch-none) still wins over it. */
+  *,
+  ::before,
+  ::after {
+    touch-action: manipulation;
+  }
+
   body {
     /* viewport-fit=cover (index.html) lets the page reach under a phone's
        notch when it is turned sideways; this keeps the page itself clear. */

@@ -9,6 +9,12 @@ import router from '@/router/index'
 import App from './app.vue'
 import './style.css'
 
+// iOS Safari ignores user-scalable=no in the viewport tag, so a pinch would
+// still zoom the page. Its own gesture events can be cancelled; nowhere in the
+// app uses a pinch (the writing canvas draws with one finger).
+for (const type of ['gesturestart', 'gesturechange'])
+  document.addEventListener(type, e => e.preventDefault(), { passive: false })
+
 const app = createApp(App)
 app.use(router)
 app.use(createPinia())

@@ -9,8 +9,13 @@
     <!--
       viewport-fit=cover, or every env(safe-area-inset-*) in the app reads 0
       and the tab bar sits on the iPhone's home bar instead of above it.
+
+      No zoom: the owner kept zooming in by accident on a tap. maximum-scale
+      also stops iOS zooming in on a text box as it is focused. Double-tap
+      zoom is stopped in style.css, and iOS's pinch (which ignores
+      user-scalable) in main.ts.
     -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta
       name="description"
       content="Learn a language, and learn why it works the way it does. Vocabulary, characters and grammar with sourced explanations."
