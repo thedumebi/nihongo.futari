@@ -2,6 +2,9 @@
 import db, { connection } from '@nihongo/shared/db'
 import { sql } from 'drizzle-orm'
 
+import { curriculumOrderSql } from './lib/curriculum-order.js'
+import { sqlText } from './lib/sql.js'
+
 /**
  * Put the corpus in a teaching order.
  *
@@ -44,18 +47,6 @@ import { sql } from 'drizzle-orm'
  *   pnpm -C nihongo/backend build:curriculum
  */
 
-/** The slice of the level each kind occupies, as fractions. */
-const SPAN: Record<string, [number, number]> = {
-  kana: [0, 0.06],
-  grammar: [0.05, 1],
-  word: [0.05, 1],
-  kanji: [0.12, 1],
-  sentence: [0.35, 1],
-  // Last of all. A conversation needs the words and the patterns in it to be
-  // familiar already, or every turn is four unknowns and a guess.
-  dialogue: [0.45, 1]
-}
-
 async function main() {
   const levels = await db.execute(sql`
     select id, code from language_levels order by sort_index
@@ -66,55 +57,9 @@ async function main() {
     const levelId = String(row.id)
     const code = String(row.code)
 
-    // One pass per level. `position` is the item's rank within its own kind,
-    // and `span` that kind's size, so position/span is the normalised 0..1.
-    const result = await db.execute(sql`
-      with ranked as (
-        select
-          si.id,
-          si.kind,
-          row_number() over (
-            partition by si.kind
-            order by
-              -- Kana follow the gojūon order they are always taught in.
-              ka.order_index asc nulls last,
-              -- Words and kanji by frequency; unranked ones last.
-              w.frequency_rank asc nulls last,
-              k.frequency_rank asc nulls last,
-              -- Grammar keeps the order its seeds set.
-              g.sort_index asc nulls last,
-              si.sort_index asc,
-              si.id asc
-          ) as position,
-          count(*) over (partition by si.kind) as span
-        from study_items si
-        left join kana ka on ka.id = si.kana_id
-        left join kanji k on k.id = si.kanji_id
-        left join words w on w.id = si.word_id
-        left join grammar_points g on g.id = si.grammar_point_id
-        where si.level_id = ${levelId}
-          -- Speak prompts are not curriculum: they become cards only when missed
-          -- in a session, so they have no place in a stage.
-          and si.kind <> 'speak'
-      ),
-      placed as (
-        select
-          id,
-          -- The kind's own 0..1 position, mapped onto its slice of the level.
-          ${sql.raw(spanCase(0))}
-            + (${sql.raw(spanCase(1))} - ${sql.raw(spanCase(0))})
-              * (position::float / greatest(span, 1))
-            as slot
-        from ranked
-      )
-      update study_items t
-      set sort_index = o.ordinal, updated_at = now()
-      from (
-        select id, row_number() over (order by slot, id) as ordinal
-        from placed
-      ) o
-      where t.id = o.id and t.sort_index is distinct from o.ordinal
-    `)
+    // One pass per level; the statement is shared with the seeds that move
+    // items between levels (lib/curriculum-order.ts).
+    const result = await db.execute(sql.raw(curriculumOrderSql(`si.level_id = ${sqlText(levelId)}`)))
 
     const changed = result.rowCount ?? 0
     total += changed
@@ -122,19 +67,6 @@ async function main() {
   }
 
   console.log(`\nTotal reordered: ${total}`)
-}
-
-/**
- * One end of the per-kind span, as a SQL CASE over `kind`.
- *
- * A kind not listed in SPAN falls back to the middle of the level rather than
- * the start, so a content type added later cannot silently jump the queue.
- */
-function spanCase(edge: 0 | 1): string {
-  const arms = Object.entries(SPAN)
-    .map(([kind, span]) => `when '${kind}' then ${span[edge]}`)
-    .join(' ')
-  return `(case kind ${arms} else ${edge === 0 ? 0.5 : 1} end)`
 }
 
 main()

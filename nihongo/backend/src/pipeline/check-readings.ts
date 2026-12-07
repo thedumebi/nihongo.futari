@@ -19,9 +19,7 @@
  */
 import type { FuriganaSegment } from '@nihongo/shared/types'
 
-import db, { connection } from '@nihongo/shared/db'
-import { kanji, languageLevels, languages } from '@nihongo/shared/db/schema'
-import { eq } from 'drizzle-orm'
+import { connection } from '@nihongo/shared/db'
 
 import type { AuthoredReading } from './data/readings/types.js'
 
@@ -29,22 +27,12 @@ import { kanjiAboveLevel, lineFurigana, recycledText, spansWordBreak, unspacedPa
 import { tokenProblems } from '../lib/token-checks.js'
 import { glossary, glossLine } from '../services/glossary.service.js'
 import { READINGS } from './data/readings/index.js'
+import { kanjiWordRanks } from './lib/kanji-word-ranks.js'
 
 const LANGUAGE = 'ja'
 
 /** `${code}:${index}` → the ruby the importer stores for that line. */
 type FuriganaByLine = Map<string, FuriganaSegment[]>
-
-/** Every kanji with a JLPT level, as its rank (N5 = 1); null when unlevelled. */
-async function kanjiRanks(): Promise<Map<string, number | null>> {
-  const rows = await db
-    .select({ character: kanji.character, rank: languageLevels.rank })
-    .from(kanji)
-    .innerJoin(languages, eq(languages.id, kanji.languageId))
-    .leftJoin(languageLevels, eq(languageLevels.id, kanji.levelId))
-    .where(eq(languages.code, LANGUAGE))
-  return new Map(rows.map(r => [r.character, r.rank]))
-}
 
 export async function checkReadings(all: AuthoredReading[]): Promise<{
   problems: string[]
@@ -68,7 +56,7 @@ export async function checkReadings(all: AuthoredReading[]): Promise<{
       problems.push(`${pair.a} and ${pair.b} share ${Math.round(pair.ratio * 100)}% of their lines — write a new speech`)
   }
 
-  const ranks = await kanjiRanks()
+  const ranks = await kanjiWordRanks(LANGUAGE)
   const g = await glossary(LANGUAGE)
 
   for (const reading of all) {

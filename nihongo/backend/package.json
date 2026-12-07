@@ -18,7 +18,6 @@
     "db:migrate": "DB_MIGRATING=true tsx src/db/migrate.ts",
     "db:seed": "DB_SEEDING=true tsx src/db/seed.ts",
     "import:kanji": "tsx src/pipeline/import-kanji.ts",
-    "import:kanji-levels": "tsx src/pipeline/import-kanji-levels.ts",
     "import:kanji-study": "tsx src/pipeline/import-kanji-study.ts",
     "import:pitch": "tsx src/pipeline/import-pitch.ts",
     "import:strokes": "tsx src/pipeline/import-strokes.ts",
@@ -66,6 +65,7 @@
     "check:crossword": "tsx src/pipeline/check-crossword.ts",
     "check:spellings": "tsx src/pipeline/check-answer-spellings.ts",
     "seed:dialogue-levels": "tsx src/pipeline/make-dialogue-levels-seed.ts",
+    "seed:kanji-levels": "tsx src/pipeline/make-kanji-levels-seed.ts",
     "seed:confusables": "tsx src/pipeline/derive-confusables.ts"
   },
   "dependencies": {

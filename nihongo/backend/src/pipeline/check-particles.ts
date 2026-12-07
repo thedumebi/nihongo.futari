@@ -22,6 +22,7 @@ import { tokenProblems } from '../lib/token-checks.js'
 import { glossary, glossLine } from '../services/glossary.service.js'
 import { PARTICLE_SETS } from './data/particles/index.js'
 import { PARTICLE_SENTENCES } from './data/particles/sentences.js'
+import { kanjiWordRanks } from './lib/kanji-word-ranks.js'
 
 const LANGUAGE = 'lang-ja'
 const FEW = 8
@@ -34,9 +35,8 @@ const FEW = 8
 async function checkSentences(written: AuthoredParticleSentence[], problems: string[], warnings: string[]): Promise<void> {
   if (written.length === 0)
     return
-  const ranks = new Map((await connection.query<{ character: string, rank: number | null }>(`
-    select k.character, lv.rank from kanji k left join language_levels lv on lv.id = k.level_id where k.language_id = $1
-  `, [LANGUAGE])).rows.map(r => [r.character, r.rank]))
+  // The word rank (lib/kanji-word-ranks.ts) wants the language code, not its id.
+  const ranks = await kanjiWordRanks('ja')
   const published = new Set((await connection.query<{ text: string }>(
     'select text from sentences where language_id = $1 and published and text = any($2)',
     [LANGUAGE, written.map(w => w.t)]

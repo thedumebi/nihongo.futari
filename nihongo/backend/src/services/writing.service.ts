@@ -223,8 +223,8 @@ export async function getQueue(filters: WritingQueueFilters): Promise<WritingQue
       // the dictionary and sound series, not a practice list.
       eq(kanji.published, true),
       isNotNull(kanji.strokeCount),
-      // The level picker the page never offered. 430 kanji at N5 down to 307 at
-      // N1, and practising all 2,004 in stroke-count order was the only option.
+      // The level picker: a kanji's JLPT level from the standard lists (seed
+      // 190), so N5 is the 79 an N5 learner studies, not every kanji in an N5 word.
       levelCodes.length > 0
         ? sql`exists (
             select 1 from language_levels l

@@ -111,6 +111,14 @@ export const DATASETS = {
     code: 'jlpt-n5',
     url: 'https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/main/src/n5.csv',
     file: 'jlpt-n5.csv'
+  },
+  // MIT-licensed. Used ONLY for which JLPT level each kanji sits at (its
+  // `jlpt_new`, from Jonathan Waller's lists, the ones learners study from).
+  // Meanings, readings and strokes all come from KANJIDIC2 and KanjiVG.
+  kanjiJlpt: {
+    code: 'kanji-jlpt',
+    url: 'https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji.json',
+    file: 'kanji-data.json'
   }
 } as const satisfies Record<string, Dataset>
 

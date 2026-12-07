@@ -13,10 +13,8 @@
  * Warns (⚠) when a prompt adds more than two new words — the build-up should
  * grow by a piece at a time, but a human decides whether a jump is fine.
  */
-import db, { connection } from '@nihongo/shared/db'
-import { kanji, languageLevels, languages } from '@nihongo/shared/db/schema'
+import { connection } from '@nihongo/shared/db'
 import { speakSegments, speakSpoken } from '@nihongo/shared/lib'
-import { eq } from 'drizzle-orm'
 
 import type { AuthoredSpeakSession } from './data/speak/types.js'
 
@@ -28,6 +26,7 @@ import { glossary, glossLine } from '../services/glossary.service.js'
 import { SPEAK } from './data/speak/index.js'
 import { japaneseLine, teacherLine } from './data/speak/types.js'
 import { listKeys } from './lib/bucket.js'
+import { kanjiWordRanks } from './lib/kanji-word-ranks.js'
 
 const LANGUAGE = 'ja'
 
@@ -50,12 +49,7 @@ export async function checkSpeak(all: AuthoredSpeakSession[], { audio = false } 
   const problems = [...speakWellFormed(all), ...patternsBeforeTaught(SPEAK).filter(p => all.some(s => p.startsWith(`${s.code} `)))]
   const warnings: string[] = []
 
-  const ranks = new Map((await db
-    .select({ character: kanji.character, rank: languageLevels.rank })
-    .from(kanji)
-    .innerJoin(languages, eq(languages.id, kanji.languageId))
-    .leftJoin(languageLevels, eq(languageLevels.id, kanji.levelId))
-    .where(eq(languages.code, LANGUAGE))).map(r => [r.character, r.rank]))
+  const ranks = await kanjiWordRanks(LANGUAGE)
   const g = await glossary(LANGUAGE)
 
   // Words carry over from session to session: the course is cumulative, and a
