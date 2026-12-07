@@ -60,21 +60,31 @@ const { mode, knownKanji } = useFurigana()
  */
 const showEnglish = useLocalStorage('go-lesson-english', true)
 
-/** Which example has a word open, and which word. `null` closes the strip. */
-const picked = ref<{ example: number, token: number } | null>(null)
+/**
+ * The one word open on the card, wherever it was tapped: an example sentence
+ * (`ex:2`) or a stretch of explanation (`nuance`). One at a time, because the
+ * meaning sheet does not close when another word is pressed; it is replaced.
+ */
+const picked = ref<{ where: string, key: string, word: WordGloss } | null>(null)
 
-const pickedWord = computed<WordGloss | null>(() => {
-  if (!picked.value)
-    return null
-  return props.lesson.examples[picked.value.example]?.tokens[picked.value.token]?.w ?? null
-})
+const pickedWord = computed<WordGloss | null>(() => picked.value?.word ?? null)
 
 function pick(example: number, token: number | null): void {
-  picked.value = token === null ? null : { example, token }
+  const word = token === null ? null : props.lesson.examples[example]?.tokens[token]?.w
+  picked.value = word ? { where: `ex:${example}`, key: String(token), word } : null
 }
 
 function selectedIn(example: number): number | null {
-  return picked.value?.example === example ? picked.value.token : null
+  return picked.value?.where === `ex:${example}` ? Number(picked.value.key) : null
+}
+
+/** A word tapped in the explanation named `where`. */
+function pickProse(where: string, key: string | null, word: WordGloss | null): void {
+  picked.value = key && word ? { where, key, word } : null
+}
+
+function proseSelected(where: string): string | null {
+  return picked.value?.where === where ? picked.value.key : null
 }
 
 /**
@@ -203,9 +213,9 @@ function onTouchEnd(e: TouchEvent): void {
           >
             <template v-for="(run, j) in para" :key="j">
               <strong v-if="run.bold" class="text-[var(--color-text)]">
-                <JaProse :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+                <JaProse :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
               </strong>
-              <JaProse v-else :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+              <JaProse v-else :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
             </template>
           </p>
         </div>
@@ -218,10 +228,10 @@ function onTouchEnd(e: TouchEvent): void {
         <ul class="mt-3 space-y-3">
           <li v-for="(f, i) in lesson.formations" :key="i">
             <p class="text-sm" style="font-family: var(--font-jp)">
-              <JaProse :text="f.ruleTemplate" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+              <JaProse :text="f.ruleTemplate" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`rule:${i}`)" @pick="(k, w) => pickProse(`rule:${i}`, k, w)" />
             </p>
             <p v-if="f.example" class="mt-1 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-              <JaProse :text="f.example" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+              <JaProse :text="f.example" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`rule-ex:${i}`)" @pick="(k, w) => pickProse(`rule-ex:${i}`, k, w)" />
             </p>
           </li>
         </ul>
@@ -272,12 +282,6 @@ function onTouchEnd(e: TouchEvent): void {
             </p>
           </li>
         </ul>
-        <WordMeaning
-          v-if="pickedWord"
-          class="mt-4"
-          :word="pickedWord"
-          @close="picked = null"
-        />
       </template>
 
       <template v-else-if="card?.kind === 'nuance'">
@@ -285,7 +289,7 @@ function onTouchEnd(e: TouchEvent): void {
           Worth knowing
         </h3>
         <p class="mt-3 text-base leading-relaxed">
-          <JaProse :text="lesson.nuance ?? ''" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+          <JaProse :text="lesson.nuance ?? ''" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('nuance')" @pick="(k, w) => pickProse('nuance', k, w)" />
         </p>
       </template>
 
@@ -294,16 +298,19 @@ function onTouchEnd(e: TouchEvent): void {
           A common mistake
         </h3>
         <p class="mt-3 text-sm text-[var(--color-danger)]" style="font-family: var(--font-jp)">
-          ✗ <JaProse :text="lesson.mistake.wrong" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+          ✗ <JaProse :text="lesson.mistake.wrong" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('wrong')" @pick="(k, w) => pickProse('wrong', k, w)" />
         </p>
         <p class="mt-1 text-sm text-[var(--color-success)]" style="font-family: var(--font-jp)">
-          ✓ <JaProse :text="lesson.mistake.right" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+          ✓ <JaProse :text="lesson.mistake.right" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('right')" @pick="(k, w) => pickProse('right', k, w)" />
         </p>
         <p class="mt-3 text-base leading-relaxed">
-          <JaProse :text="lesson.mistake.whyWrong" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
+          <JaProse :text="lesson.mistake.whyWrong" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('why')" @pick="(k, w) => pickProse('why', k, w)" />
         </p>
       </template>
     </div>
+
+    <!-- Teleported to the foot of the screen: one sheet for every word on the card. -->
+    <WordMeaning v-if="pickedWord" :word="pickedWord" @close="picked = null" />
 
     <!-- Where you are in the deck. Dots rather than "3 of 5" because the
          question is only ever "is there more", and a lesson is never long. -->

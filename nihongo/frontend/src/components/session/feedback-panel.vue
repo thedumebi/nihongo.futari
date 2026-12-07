@@ -2,12 +2,14 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 
 /**
- * What an answer got: a panel that rises from the bottom once it is checked.
+ * What an answer got: a card that comes up in the middle of the screen once
+ * it is checked, over the choices, which fade behind it.
  *
  * A green header for right, a red one for not quite, then the answer and why,
- * then one wide button to go on. The panel covers the bottom of the screen,
- * where the thumb already is, so going on is the same tap every time; Enter
- * does the same on a keyboard.
+ * then one wide button to go on; Enter does the same on a keyboard. It sat
+ * along the bottom edge before, like a sheet; floating it in the middle, inset
+ * from the sides, keeps the answer where the eye already is (the question),
+ * which is how Bunpo places it.
  */
 interface Props {
   correct: boolean
@@ -41,9 +43,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="feedback-rise fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:pl-3">
+  <!-- The veil fades what is behind the card and swallows taps, so a stray
+       touch on a faded choice cannot land; Continue is the way on. -->
+  <div class="feedback-veil fixed inset-0 z-40 flex items-center justify-center bg-[color-mix(in_srgb,var(--color-bg)_55%,transparent)] px-6 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
     <div
-      class="mx-auto max-w-xl overflow-hidden rounded-2xl border bg-[var(--color-card)] shadow-[0_-8px_30px_rgba(0,0,0,0.12)]"
+      class="feedback-pop w-full max-w-md overflow-hidden rounded-2xl border bg-[var(--color-card)] shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
       :class="props.correct ? 'border-[var(--color-success)]' : 'border-[var(--color-danger)]'"
       role="status"
       aria-live="polite"
@@ -72,21 +76,30 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.feedback-rise {
-  animation: feedback-rise 220ms ease-out;
+.feedback-veil {
+  animation: feedback-fade 160ms ease-out;
 }
 
-@keyframes feedback-rise {
+.feedback-pop {
+  animation: feedback-pop 200ms ease-out;
+}
+
+@keyframes feedback-fade {
   from {
-    transform: translateY(100%);
+    opacity: 0;
   }
-  to {
-    transform: translateY(0);
+}
+
+@keyframes feedback-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feedback-rise {
+  .feedback-veil,
+  .feedback-pop {
     animation: none;
   }
 }

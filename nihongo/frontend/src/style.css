@@ -148,6 +148,10 @@
   /* Room at the end of the page for the answer bar fixed to a phone's screen. */
   body {
     padding-bottom: var(--answer-bar-height, 0px);
+    /* viewport-fit=cover (index.html) lets the page reach under a phone's
+       notch when it is turned sideways; this keeps the page itself clear. */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
   html,

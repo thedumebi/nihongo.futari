@@ -188,7 +188,7 @@ function goBack() {
       </div>
     </header>
 
-    <main class="flex-1" :class="showTabs ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0' : ''">
+    <main class="flex-1" :class="showTabs ? 'pb-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] lg:pb-0' : ''">
       <slot />
     </main>
 
@@ -210,7 +210,7 @@ function goBack() {
          so it floats just above the tab bar. -->
     <div
       v-if="showTabs"
-      class="pointer-events-none fixed right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 lg:hidden"
+      class="pointer-events-none fixed right-3 bottom-[calc(5rem+max(0.5rem,env(safe-area-inset-bottom)))] z-30 lg:hidden"
     >
       <div class="pointer-events-auto rounded-full bg-[var(--color-bg)]">
         <SyncStatus />
@@ -220,7 +220,7 @@ function goBack() {
     <!-- Phone: the tabs along the bottom, under the thumb. -->
     <nav
       v-if="showTabs"
-      class="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border)] bg-[var(--color-bg)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+      class="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border)] bg-[var(--color-bg)] pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
       aria-label="Main"
     >
       <div class="mx-auto flex max-w-xl">

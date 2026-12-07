@@ -12,9 +12,13 @@
  * idea what markup surrounds a fragment. It sends readings keyed by the run
  * itself; this walks the text, hands every Japanese stretch to `TokenLine`, and
  * leaves the English alone.
+ *
+ * Its words are tappable, as a sentence's are: the dotted underline promises
+ * a meaning. A tap is reported up rather than answered here, so one lesson
+ * card with several of these still shows a single meaning at a time.
  */
 import type { FuriganaMode } from '@nihongo/shared/constants'
-import type { GlossedToken } from '@nihongo/shared/types'
+import type { GlossedToken, WordGloss } from '@nihongo/shared/types'
 
 import { computed } from 'vue'
 
@@ -26,6 +30,13 @@ const props = defineProps<{
   prose: Record<string, { text: string, reading: string, tokens: GlossedToken[] }>
   mode: FuriganaMode
   knownKanji?: Set<string>
+  /** The word open in this text, as `run:token`, or null. */
+  selected?: string | null
+}>()
+
+const emit = defineEmits<{
+  /** A word tapped (its key and gloss), or null when the open one is tapped again. */
+  pick: [key: string | null, word: WordGloss | null]
 }>()
 
 // Kana, kanji, the repeat mark 々 and the long vowel ー. Latin, digits, arrows
@@ -60,6 +71,17 @@ const parts = computed(() => {
 function glossed(text: string) {
   return props.prose[text]
 }
+
+/** Which token of run `i` is open, for TokenLine's highlight. */
+function selectedIn(i: number): number | null {
+  const [run, token] = (props.selected ?? '').split(':')
+  return run === String(i) && token !== undefined ? Number(token) : null
+}
+
+function onPick(i: number, text: string, token: number | null) {
+  const word = token === null ? null : glossed(text)?.tokens[token]?.w ?? null
+  emit('pick', word ? `${i}:${token}` : null, word)
+}
 </script>
 
 <template>
@@ -71,7 +93,9 @@ function glossed(text: string) {
       :reading="glossed(part.text)!.reading"
       :mode="mode"
       :known-kanji="knownKanji"
+      :selected="selectedIn(i)"
       class="inline"
+      @pick="t => onPick(i, part.text, t)"
     />
     <template v-else>
       {{ part.text }}

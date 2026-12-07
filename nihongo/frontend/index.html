@@ -6,7 +6,11 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#2f4858" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      viewport-fit=cover, or every env(safe-area-inset-*) in the app reads 0
+      and the tab bar sits on the iPhone's home bar instead of above it.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Learn a language, and learn why it works the way it does. Vocabulary, characters and grammar with sourced explanations."
