@@ -67,12 +67,8 @@ watch(() => route.params.slug, load)
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-6 py-12">
-      <router-link :to="ROUTES.GRAMMAR" class="text-sm text-[var(--color-muted)] underline underline-offset-4">
-        ← All grammar
-      </router-link>
-
+  <AppShell :back-to="ROUTES.GRAMMAR">
+    <div class="mx-auto max-w-2xl px-6 pb-12 pt-2">
       <p v-if="loading" class="mt-8 text-[var(--color-muted)]">
         Loading…
       </p>

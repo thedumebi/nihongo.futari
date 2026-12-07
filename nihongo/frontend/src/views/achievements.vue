@@ -58,11 +58,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
-      <router-link :to="ROUTES.PROGRESS" class="text-sm underline underline-offset-4">
-        &larr; Progress
-      </router-link>
+  <AppShell :back-to="ROUTES.PROGRESS">
+    <div class="mx-auto max-w-2xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4">
       <h1 class="mt-4 text-3xl font-semibold">
         Achievements
       </h1>

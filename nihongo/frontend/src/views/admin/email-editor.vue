@@ -191,12 +191,8 @@ async function remove() {
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <router-link :to="ROUTES.ADMIN_EMAILS" class="text-sm text-[var(--color-muted)] underline underline-offset-4">
-        ← All emails
-      </router-link>
-
+  <AppShell :back-to="ROUTES.ADMIN_EMAILS">
+    <div class="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6">
       <p v-if="loading" class="mt-8 text-[var(--color-muted)]">
         Loading…
       </p>

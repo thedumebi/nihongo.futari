@@ -190,11 +190,8 @@ function backToSetup() {
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
-      <router-link :to="ROUTES.GAMES" class="text-sm underline underline-offset-4">
-        &larr; Games
-      </router-link>
+  <AppShell immersive :back-to="ROUTES.GAMES">
+    <div class="mx-auto max-w-xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4">
       <h1 class="mt-4 text-3xl font-semibold">
         Verb forms
       </h1>

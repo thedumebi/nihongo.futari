@@ -97,12 +97,8 @@ watch(() => route.params.code, load)
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-6 py-12">
-      <router-link :to="ROUTES.CONVERSATIONS" class="text-sm underline underline-offset-4">
-        &larr; All conversations
-      </router-link>
-
+  <AppShell :back-to="ROUTES.CONVERSATIONS">
+    <div class="mx-auto max-w-2xl px-6 pb-12 pt-2">
       <p v-if="loading" class="mt-10 text-center text-[var(--color-muted)]">
         Loading…
       </p>

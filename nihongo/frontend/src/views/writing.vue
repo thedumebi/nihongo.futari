@@ -12,6 +12,7 @@ import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
 import WritingCanvas from '@/components/writing/writing-canvas.vue'
 import { celebrationOpen, useAnswerStreak } from '@/composables/use-answer-streak'
+import { ROUTES } from '@/constants'
 
 /**
  * Handwriting practice.
@@ -250,8 +251,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-4 py-8">
+  <AppShell immersive :back-to="ROUTES.PRACTICE">
+    <div class="mx-auto max-w-2xl px-4 pb-8 pt-2">
       <header class="mb-6 flex items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-3">

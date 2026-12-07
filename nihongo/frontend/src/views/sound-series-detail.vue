@@ -37,12 +37,8 @@ watch(() => route.params.component, load)
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-6 py-12">
-      <router-link :to="ROUTES.SOUND_SERIES" class="text-sm text-[var(--color-muted)] underline underline-offset-4">
-        ← All sound series
-      </router-link>
-
+  <AppShell :back-to="ROUTES.SOUND_SERIES">
+    <div class="mx-auto max-w-2xl px-6 pb-12 pt-2">
       <p v-if="loading" class="mt-8 text-[var(--color-muted)]">
         Loading…
       </p>

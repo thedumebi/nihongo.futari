@@ -20,6 +20,7 @@ import { playAudio, prefetchAudio } from '@/composables/use-audio'
 import { useCrossword } from '@/composables/use-crossword'
 import { useInputLog } from '@/composables/use-input-log'
 import { useLevel } from '@/composables/use-level'
+import { ROUTES } from '@/constants'
 import { useLanguageStore } from '@/store/language'
 
 /**
@@ -395,8 +396,8 @@ const kanjiVisible = computed(() => Boolean(current.value && kanjiShown.value.ha
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
+  <AppShell immersive :back-to="ROUTES.GAMES">
+    <div class="mx-auto max-w-xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-3xl font-semibold">
           Crossword

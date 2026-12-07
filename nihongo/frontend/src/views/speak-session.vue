@@ -150,12 +150,8 @@ function again() {
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
-      <router-link :to="ROUTES.SPEAK" class="text-sm underline underline-offset-4">
-        &larr; All sessions
-      </router-link>
-
+  <AppShell immersive :back-to="ROUTES.SPEAK">
+    <div class="mx-auto max-w-2xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4">
       <p v-if="loading" class="mt-10 text-center text-[var(--color-muted)]">
         Loading…
       </p>
