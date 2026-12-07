@@ -1,19 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A sprig of cherry blossom">
-  <!-- A sakura sprig: a branch with three open blossoms and a bud. -->
+  <!-- A sakura sprig: a branch with two open blossoms and a bud. Each petal
+       has the small notch at its tip that makes a cherry blossom a cherry
+       blossom, rather than plum or a generic flower. -->
   <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
     <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
-    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
-      <path d="M18 98 Q40 76 54 64 Q70 50 100 22" stroke-width="4"/>
-      <path d="M54 64 Q50 46 40 36" stroke-width="3"/>
-      <g fill="#F2EBDD">
-        <circle cx="40" cy="26" r="7"/><circle cx="50" cy="32" r="7"/><circle cx="46" cy="44" r="7"/><circle cx="32" cy="44" r="7"/><circle cx="28" cy="32" r="7"/>
-      </g>
+      <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M18 98 Q40 76 54 64 Q70 50 100 22"/>
+      <path d="M54 64 Q50 46 40 36"/>
+      <g transform="translate(39 36)" fill="#F2EBDD"><path d="M0 0 C-11.0 -4.9 -8.2 -14.0 -2.4 -14.0 L0 -12.0 L2.4 -14.0 C8.2 -14.0 11.0 -4.9 0 0 Z" transform="rotate(0)"/><path d="M0 0 C-11.0 -4.9 -8.2 -14.0 -2.4 -14.0 L0 -12.0 L2.4 -14.0 C8.2 -14.0 11.0 -4.9 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-11.0 -4.9 -8.2 -14.0 -2.4 -14.0 L0 -12.0 L2.4 -14.0 C8.2 -14.0 11.0 -4.9 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-11.0 -4.9 -8.2 -14.0 -2.4 -14.0 L0 -12.0 L2.4 -14.0 C8.2 -14.0 11.0 -4.9 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-11.0 -4.9 -8.2 -14.0 -2.4 -14.0 L0 -12.0 L2.4 -14.0 C8.2 -14.0 11.0 -4.9 0 0 Z" transform="rotate(288)"/></g>
       <circle cx="39" cy="36" r="4" fill="#D8A7A0"/>
-      <g fill="#FBFAF7">
-        <circle cx="78" cy="42" r="8"/><circle cx="89" cy="49" r="8"/><circle cx="85" cy="62" r="8"/><circle cx="70" cy="62" r="8"/><circle cx="66" cy="49" r="8"/>
-      </g>
-      <circle cx="78" cy="53" r="4" fill="#E3D8C6"/>
+      <g transform="translate(78 53)" fill="#FBFAF7"><path d="M0 0 C-12.5 -5.6 -9.4 -16.0 -2.8 -16.0 L0 -13.8 L2.8 -16.0 C9.4 -16.0 12.5 -5.6 0 0 Z" transform="rotate(0)"/><path d="M0 0 C-12.5 -5.6 -9.4 -16.0 -2.8 -16.0 L0 -13.8 L2.8 -16.0 C9.4 -16.0 12.5 -5.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-12.5 -5.6 -9.4 -16.0 -2.8 -16.0 L0 -13.8 L2.8 -16.0 C9.4 -16.0 12.5 -5.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-12.5 -5.6 -9.4 -16.0 -2.8 -16.0 L0 -13.8 L2.8 -16.0 C9.4 -16.0 12.5 -5.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-12.5 -5.6 -9.4 -16.0 -2.8 -16.0 L0 -13.8 L2.8 -16.0 C9.4 -16.0 12.5 -5.6 0 0 Z" transform="rotate(288)"/></g>
+      <circle cx="78" cy="53" r="3.5" fill="#E3D8C6"/>
       <path d="M100 22 Q108 18 106 10 Q98 12 100 22 Z" fill="#B7C5AE"/>
       <ellipse cx="26" cy="78" rx="5" ry="7" fill="#F2EBDD" transform="rotate(-30 26 78)"/>
     </g>

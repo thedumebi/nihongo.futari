@@ -1,18 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A bowl of ramen">
-  <!-- Ramen: a deep bowl of noodles with an egg, a fish cake swirl and chopsticks. -->
+  <!-- Ramen: a deep bowl of noodles with a halved egg, a fish cake swirl, a
+       sheet of nori standing at the back and chopsticks. The egg and the
+       swirl sit at different heights and shapes so they never read as eyes. -->
   <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
     <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
-    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
-      <line x1="70" y1="14" x2="40" y2="58" stroke-width="3.5"/>
-      <line x1="80" y1="16" x2="52" y2="58" stroke-width="3.5"/>
+      <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <line x1="70" y1="14" x2="40" y2="58"/>
+      <line x1="80" y1="16" x2="52" y2="58"/>
       <path d="M12 54 L108 54 Q106 92 60 96 Q14 92 12 54 Z" fill="#7FA5C0"/>
       <ellipse cx="60" cy="54" rx="48" ry="10" fill="#F2EBDD"/>
-      <g stroke="#E3D8C6" stroke-width="2.5"><path d="M24 54 Q34 48 44 54 Q54 60 64 54"/><path d="M60 58 Q70 52 80 58"/></g>
-      <ellipse cx="80" cy="52" rx="9" ry="6" fill="#FBFAF7"/>
-      <ellipse cx="80" cy="53" rx="4" ry="3" fill="#E3D8C6"/>
-      <circle cx="38" cy="54" r="7" fill="#FBFAF7"/>
-      <path d="M38 54 Q41 51 38 49 Q34 50 35 55 Q38 59 42 56" stroke="#D8A7A0" stroke-width="2"/>
+      <rect x="84" y="34" width="13" height="20" rx="1" fill="#2F4858"/>
+      <g stroke="#B3BEC4" stroke-width="2.5"><path d="M22 56 Q30 51 38 56 Q46 61 54 56"/><path d="M58 60 Q66 55 74 60 Q80 63 86 60"/></g>
+      <path d="M60 56 Q68 42 78 56 Z" fill="#FBFAF7"/>
+      <circle cx="69" cy="52" r="3.5" fill="#E3D8C6" stroke="none"/>
+      <circle cx="40" cy="48" r="6" fill="#FBFAF7"/>
+      <path d="M40 48 Q42 46 40 45 Q37 45.5 38 49 Q40 51 43 49" stroke="#D8A7A0" stroke-width="1.6"/>
       <path d="M22 70 L98 70" stroke="#A9C6DC" stroke-width="2"/>
     </g>
   </g>

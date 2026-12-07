@@ -279,7 +279,7 @@ onMounted(async () => {
         <p class="mt-1 text-sm text-[var(--color-muted)]">
           {{ achievements.filter(a => a.unlockedAt).length }} of {{ achievements.length }} unlocked.
         </p>
-        <ul class="mt-4 grid grid-cols-1 gap-3">
+        <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <li v-for="a in shelf" :key="a.code">
             <AchievementCard :achievement="a" />
           </li>

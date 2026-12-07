@@ -2,13 +2,14 @@
 import type { AchievementView, LeagueView } from '@nihongo/shared/types'
 
 import { LEAGUE_TIERS } from '@nihongo/shared/constants'
-import { Award, ChevronRight, Flower2, Lock, Medal, Settings, Sparkles, TrendingUp, Users } from 'lucide-vue-next'
+import { ChevronRight, Flower2, Medal, Settings, Sparkles, TrendingUp, Users } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
 
 import { getLeague } from '@/api/leagues'
 import { listAchievements } from '@/api/progress'
 import AppShell from '@/components/layout/app-shell.vue'
 import LeagueShield from '@/components/leagues/league-shield.vue'
+import AchievementCard from '@/components/progress/achievement-card.vue'
 import { ROUTES } from '@/constants'
 import { useAuthStore } from '@/store/auth'
 import { useLanguageStore } from '@/store/language'
@@ -143,16 +144,9 @@ onMounted(async () => {
           v-for="a in shelf"
           :key="a.code"
           :to="ROUTES.ACHIEVEMENTS"
-          class="flex w-32 shrink-0 snap-start flex-col items-center rounded-2xl border border-[var(--color-border)] p-4 text-center"
+          class="w-32 shrink-0 snap-start"
         >
-          <span
-            class="flex h-14 w-14 items-center justify-center rounded-full"
-            :class="a.unlockedAt ? 'bg-[var(--color-sun-soft)] text-[var(--color-sun)]' : 'bg-[var(--color-surface)] text-[var(--color-muted)]'"
-          >
-            <component :is="a.unlockedAt ? Award : Lock" class="h-7 w-7" />
-          </span>
-          <span class="mt-2 text-sm font-semibold leading-tight">{{ a.title }}</span>
-          <span v-if="!a.unlockedAt" class="mt-1 text-xs tabular-nums text-[var(--color-muted)]">{{ a.progress }} / {{ a.threshold }}</span>
+          <AchievementCard :achievement="a" compact />
         </router-link>
       </div>
 

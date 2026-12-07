@@ -84,7 +84,7 @@ onMounted(async () => {
           <h2 class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
             {{ g.category }}
           </h2>
-          <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <li v-for="a in g.items" :key="a.code">
               <AchievementCard :achievement="a" />
             </li>
