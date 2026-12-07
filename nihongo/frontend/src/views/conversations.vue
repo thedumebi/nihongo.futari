@@ -145,34 +145,39 @@ onMounted(load)
         <h2 class="text-sm uppercase tracking-wide text-[var(--color-muted)]">
           {{ group.title }}
         </h2>
-        <ul class="mt-3 divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)]">
+        <!-- Picture first, two to a row on a phone: a conversation is found by
+             its scene before its title, and a list row left the title and
+             situation a sliver beside the level and turns. -->
+        <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <li v-for="d in group.items" :key="d.code">
             <router-link
               :to="ROUTES.CONVERSATION_DETAIL(d.code)"
-              class="flex items-center gap-4 p-4 transition hover:bg-[var(--color-card)]"
+              class="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] transition hover:bg-[var(--color-card)]"
             >
               <!--
                 This conversation's own drawing, contained rather than cropped:
                 these have breathing room designed in, and filling the box would
-                cut it off. `aria-hidden` because the row's title and situation
+                cut it off. `aria-hidden` because the card's title and situation
                 already say what it is.
               -->
-              <img
-                v-if="d.image"
-                :src="d.image"
-                alt=""
-                aria-hidden="true"
-                class="aspect-[4/3] h-16 w-auto shrink-0 rounded-md border border-[var(--color-border)] object-contain"
-                loading="lazy"
-              >
-              <span class="min-w-0 flex-1">
-                <span class="block font-medium">{{ d.title }}</span>
-                <span class="block text-sm text-[var(--color-muted)]">{{ d.situation }}</span>
-                <CoverageBadge class="mt-1" :coverage="d.coverage" />
+              <span class="relative block aspect-[4/3] bg-[var(--color-card)]">
+                <img
+                  v-if="d.image"
+                  :src="d.image"
+                  alt=""
+                  aria-hidden="true"
+                  class="h-full w-full object-contain"
+                  loading="lazy"
+                >
+                <span v-if="d.learned || d.practised" class="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-[var(--color-success-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-success)]">
+                  <Check class="h-3.5 w-3.5" aria-hidden="true" /> {{ d.learned ? 'Learned' : 'Practised' }}
+                </span>
               </span>
-              <span class="shrink-0 text-xs text-[var(--color-muted)]">{{ d.level ? `${d.level} · ` : '' }}{{ d.turnCount }} turns</span>
-              <span v-if="d.learned || d.practised" class="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-card)] px-2 py-0.5 text-xs text-[var(--color-success)]">
-                <Check class="h-3.5 w-3.5" aria-hidden="true" /> {{ d.learned ? 'Learned' : 'Practised' }}
+              <span class="flex flex-1 flex-col p-3">
+                <span class="block font-semibold leading-tight">{{ d.title }}</span>
+                <span class="mt-1 line-clamp-2 block text-xs text-[var(--color-muted)]">{{ d.situation }}</span>
+                <span class="mt-auto pt-2 text-xs text-[var(--color-muted)]">{{ d.level ? `${d.level} · ` : '' }}{{ d.turnCount }} turns</span>
+                <CoverageBadge class="mt-0.5" :coverage="d.coverage" />
               </span>
             </router-link>
           </li>
