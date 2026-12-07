@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="A learner giving a thumbs up beside their books, a shoji screen behind">
+  <!-- Encouragement without fuss: a small learner, thumbs up, beside the books they are working through, in a room with a shoji screen. Small figure, the scene around it. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="80" cy="80" r="70" fill="#DCE6EC" stroke="none"/>
+    <path d="M14 112 Q80 96 146 112 Q140 140 80 150 Q20 140 14 112 Z" fill="#B7C5AE" stroke="none"/>
+    <rect x="86" y="30" width="56" height="74" fill="#E3D8C6"/>
+    <rect x="91" y="35" width="46" height="64" fill="#FBFAF7" stroke="none"/>
+    <g stroke="#E3D8C6" stroke-width="2"><line x1="106" y1="35" x2="106" y2="99"/><line x1="122" y1="35" x2="122" y2="99"/><line x1="91" y1="56" x2="137" y2="56"/><line x1="91" y1="78" x2="137" y2="78"/></g>
+    <rect x="94" y="100" width="46" height="12" rx="2" fill="#7FA5C0"/>
+    <rect x="98" y="88" width="40" height="12" rx="2" fill="#F2EBDD"/>
+    <rect x="92" y="76" width="44" height="12" rx="2" fill="#A9C6DC"/>
+    <path d="M96 64 Q106 60 114 64 L114 76 Q106 72 96 76 Z" fill="#FBFAF7"/>
+    <path d="M132 64 Q122 60 114 64 L114 76 Q122 72 132 76 Z" fill="#FBFAF7"/>
+    <g stroke="#B3BEC4" stroke-width="1.6"><line x1="100" y1="82" x2="128" y2="82"/><line x1="104" y1="94" x2="132" y2="94"/></g>
+    <g transform="translate(18 42) scale(0.62)" stroke-width="4.03">
+      <path d="M62 70 L52 92 L64 98 L70 80 Z" fill="#A9C6DC"/>
+      <path d="M98 70 L114 54 L108 46 L92 62 Z" fill="#A9C6DC"/>
+      <path d="M106 48 Q104 38 112 36 L114 44 L120 44 Q124 46 122 52 L120 58 Q118 62 112 60 Z" fill="#F2EBDD"/>
+      <path d="M62 66 Q62 56 80 56 Q98 56 98 66 L98 104 L62 104 Z" fill="#A9C6DC"/>
+      <circle cx="56" cy="96" r="6" fill="#F2EBDD"/>
+      <path d="M66 104 L64 134 L76 134 L78 106 Z" fill="#7FA5C0"/>
+      <path d="M94 104 L96 134 L84 134 L82 106 Z" fill="#7FA5C0"/>
+      <path d="M64 134 L56 136 L56 141 L76 140 L76 134 Z" fill="#2F4858"/>
+      <path d="M96 134 L104 136 L104 141 L84 140 L84 134 Z" fill="#2F4858"/>
+      <circle cx="80" cy="40" r="14" fill="#F2EBDD"/>
+      <path d="M66 38 Q68 24 80 24 Q92 24 94 38 Q86 32 80 34 Q72 32 66 38 Z" fill="#2F4858"/>
+      <path d="M75 45 Q80 49 85 45"/>
+      <path d="M72 74 L88 74" stroke="#7FA5C0" stroke-width="2"/>
+      <circle cx="80" cy="64" r="3" fill="#D8A7A0" stroke="none"/>
+    </g>
+  </g>
+</svg>

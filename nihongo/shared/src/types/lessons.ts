@@ -56,7 +56,13 @@ export type LessonLevel = z.infer<typeof lessonLevelSchema>
 export const lessonListResponseSchema = z.object({
   levels: z.array(lessonLevelSchema),
   /** The first unstarted lesson, for the "continue" card. */
-  next: z.object({ level: z.string(), slug: z.string(), title: z.string() }).nullish()
+  next: z.object({ level: z.string(), slug: z.string(), title: z.string() }).nullish(),
+  /**
+   * Checkpoints passed on the course path, by the `refId` they were recorded
+   * under (`checkpoint` activities). The path draws a chapter's flag green once
+   * its checkpoint is in here.
+   */
+  checkpoints: z.array(z.string()).default([])
 }).openapi('LessonList')
 
 export type LessonListResponse = z.infer<typeof lessonListResponseSchema>
@@ -164,7 +170,9 @@ export const completeLessonResultSchema = z.object({
   completedAt: z.iso.datetime(),
   score: z.number().int(),
   /** True when this completion is what admitted the topic to review. */
-  addedToReview: z.boolean()
+  addedToReview: z.boolean(),
+  /** XP this completion earned: 0 when the lesson already counted today. */
+  xp: z.number().int().default(0)
 }).openapi('CompleteLessonResult')
 
 export type CompleteLessonResult = z.infer<typeof completeLessonResultSchema>

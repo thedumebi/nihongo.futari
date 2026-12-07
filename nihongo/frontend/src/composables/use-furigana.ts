@@ -39,6 +39,8 @@ let writing = false
 
 /** One shared preference; every caller reads and writes the same ref. */
 const mode = useLocalStorage<FuriganaMode>('go-furigana', DEFAULT_FURIGANA_MODE)
+/** The mode the eye in a session's bar brings back after turning readings off. */
+const lastShown = useLocalStorage<FuriganaMode>('go-furigana-shown', DEFAULT_FURIGANA_MODE === 'off' ? 'always' : DEFAULT_FURIGANA_MODE)
 
 /**
  * Read the stored preference from the server, every time it is called.
@@ -120,5 +122,18 @@ export function useFurigana() {
     return knownLoaded
   }
 
-  return { mode, knownKanji, loadKnownKanji, loadSettings }
+  /**
+   * The eye in a session's bar: readings off, or back to how they were. Off
+   * is a setting like any other, so it follows the learner to other devices.
+   */
+  function toggleReadings() {
+    if (mode.value === 'off') {
+      mode.value = lastShown.value === 'off' ? 'always' : lastShown.value
+    } else {
+      lastShown.value = mode.value
+      mode.value = 'off'
+    }
+  }
+
+  return { mode, knownKanji, loadKnownKanji, loadSettings, toggleReadings }
 }

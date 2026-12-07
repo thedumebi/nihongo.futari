@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A paper lantern">
+  <!-- A chōchin: a round paper lantern with its ribs, caps and a tassel. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <line x1="60" y1="10" x2="60" y2="20"/>
+      <rect x="44" y="20" width="32" height="8" rx="2" fill="#2F4858"/>
+      <ellipse cx="60" cy="56" rx="30" ry="30" fill="#F2EBDD"/>
+      <g stroke="#E3D8C6" stroke-width="2"><path d="M33 44 Q60 50 87 44"/><path d="M30 56 Q60 62 90 56"/><path d="M33 68 Q60 74 87 68"/></g>
+      <path d="M50 30 Q42 56 50 82" stroke="#B3BEC4" stroke-width="2"/><path d="M70 30 Q78 56 70 82" stroke="#B3BEC4" stroke-width="2"/>
+      <rect x="44" y="82" width="32" height="8" rx="2" fill="#2F4858"/>
+      <path d="M56 90 L56 100 L64 100 L64 90" fill="#D8A7A0"/>
+    </g>
+  </g>
+</svg>

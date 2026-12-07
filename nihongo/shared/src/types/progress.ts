@@ -114,7 +114,8 @@ export const XP_FOR_ACTIVITY: Record<ActivityKind, number> = {
   'ghost-boss': 8,
   'story': 8,
   'verb-forms': 5,
-  'particles': 5
+  'particles': 5,
+  'checkpoint': 15
 }
 
 export function xpForReview(event: Pick<AggregateEvent, 'rating' | 'stateBefore'>): number {

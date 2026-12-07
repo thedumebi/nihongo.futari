@@ -5,7 +5,18 @@ export const ROUTES = {
   /** The course: where you are and what comes next. */
   COURSE: '/course',
   STUDY: '/study',
+  /** Home: the course as a path of chapters and lessons. */
   TODAY: '/today',
+  /** Reviews, games, speaking and reading: everything that uses what you know. */
+  PRACTICE: '/practice',
+  /** This week's league: everyone who studied, ranked by the XP they earned. */
+  LEAGUES: '/leagues',
+  /** You: stats, achievements, your progress through each course. */
+  PROFILE: '/profile',
+  /** This month's challenges, and the medals from months before. */
+  CHALLENGES: '/challenges',
+  /** A chapter's checkpoint: its lessons' questions, mixed. `?ref=&lessons=` say which. */
+  CHECKPOINT: '/checkpoint',
   WELCOME: '/welcome',
   LEARN: '/study?mode=new',
   REVIEW: '/study?mode=due',

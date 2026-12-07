@@ -31,6 +31,7 @@ const router = useRouter()
 const BUSY_ROUTES = new Set([
   'study',
   'lesson-detail',
+  'checkpoint',
   'speak-session',
   'conversation-detail',
   'reading-detail',

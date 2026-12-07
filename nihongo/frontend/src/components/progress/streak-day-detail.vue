@@ -38,7 +38,8 @@ const ACTIVITY_NAMES: Record<ActivityKind, [string, string]> = {
   'ghost-boss': ['ghost boss fight', 'ghost boss fights'],
   'story': ['Speak story', 'Speak stories'],
   'verb-forms': ['round of Verb forms', 'rounds of Verb forms'],
-  'particles': ['round of Particles', 'rounds of Particles']
+  'particles': ['round of Particles', 'rounds of Particles'],
+  'checkpoint': ['checkpoint passed', 'checkpoints passed']
 }
 
 // ============ Computed Properties ============

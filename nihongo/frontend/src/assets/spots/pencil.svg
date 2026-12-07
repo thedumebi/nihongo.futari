@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A pencil">
+  <!-- A pencil laid on the diagonal, sharpened, with its eraser. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M28 86 L82 32 L96 46 L42 100 Z" fill="#A9C6DC"/>
+      <path d="M28 86 L42 100 L20 106 Z" fill="#E3D8C6"/>
+      <path d="M22 99 L27 104 L19 106 Z" fill="#2F4858"/>
+      <path d="M82 32 L96 46 L100 42 L86 28 Z" fill="#CFD6D9"/>
+      <path d="M86 28 L100 42 L106 36 Q108 30 102 24 Q96 18 90 20 Z" fill="#D8A7A0"/>
+      <path d="M35 93 L89 39" stroke="#7FA5C0" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

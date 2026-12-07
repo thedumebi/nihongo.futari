@@ -30,6 +30,7 @@ import { inRequestScope, perRequest } from '@/lib/request-scope.js'
 import { recomputeAchievements } from './achievements.service.js'
 import { catalogue, charactersOf, itemCharacters, languageByCode } from './catalogue.service.js'
 import { ghostBossHasCards } from './games.service.js'
+import { joinLeague } from './leagues.service.js'
 import { learnerState } from './learner-state.service.js'
 import { countDue, loadPolicy, newWordsToday } from './srs.service.js'
 
@@ -263,6 +264,11 @@ export async function recomputeHabit(userId: string, languageId: string, days: I
   const { streak, studyDates, freezesAvailable } = await persistStreak(userId, languageId, timezone, dayBoundaryHour)
   // Past days arriving can move an unlock earlier.
   await recomputeAchievements(userId, languageId, { studyDates, freezesAvailable, timezone, dayBoundaryHour }, { redate: [...days].some(d => d < today) })
+  // XP earned this week puts the learner into this week's league. A failure
+  // here must never cost the rebuild above, so it is logged and left.
+  await joinLeague(userId).catch((err: unknown) => {
+    pino.error({ err, userId }, '[leagues] join failed')
+  })
   return streak
 }
 

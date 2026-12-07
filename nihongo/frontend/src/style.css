@@ -7,9 +7,11 @@
  * overriding the same custom properties under [data-theme='dark'] — the
  * utilities reference the variables, so the whole UI recolors on toggle.
  *
- * Palette: warm paper, ink-blue text and a slate accent. Deliberately quiet —
+ * Palette: warm paper, ink-blue text and a slate accent. Deliberately quiet:
  * this is a page you stare at for twenty minutes a day, so the Japanese itself
- * should be the only thing with any visual weight.
+ * should be the only thing with any visual weight. The state colours below
+ * (right, wrong, a checkpoint, the streak) come from the same family as the
+ * drawings (.claude/rules/media.md), so nothing on screen shouts.
  */
 @theme {
   --color-primary: #2f4858;
@@ -18,14 +20,32 @@
   --color-text: #1b2a33;
   --color-muted: #6b7c86;
   --color-bg: #fbfaf7; /* warm paper */
+  /* A quieter panel on the paper: stat blocks, the current row of a table. */
+  --color-surface: #f3f0e8;
   --color-card: #ffffff;
   --color-border: #e3e6e4;
   --color-line: #e3e6e4;
   --color-success: #3f8f5b;
+  --color-success-soft: #e6f0e8;
   --color-danger: #c0392b;
+  --color-danger-soft: #f6e4e1;
+  /* Checkpoints, tips, a chapter's banner: the drawings' sand. */
+  --color-sun: #8f7a55;
+  --color-sun-soft: #f2ebdd;
+  /* The streak flower, and anything that celebrates a day kept: the drawings' rose. */
+  --color-streak: #c4685a;
+  --color-xp: #3d6b85;
   /* Your own voice in shadowing, against the speaker's grey: warm, so the two
      curves can never be mistaken for each other. */
   --color-you: #c4685a;
+
+  /* The drawings' sky and sage, for level badges and avatars. */
+  --color-sky: #7fa5c0;
+  --color-sage: #8fa394;
+  --color-plum: #9a7f99;
+  --color-blossom: #d8a7a0;
+  /* Something not reached yet: a locked league, a level to come. */
+  --color-locked: #cfd6d9;
 
   /* Decorative accent tokens. */
   --color-cloud: #dce6ec;
@@ -59,6 +79,9 @@
   --input-txt: #1b2a33;
   --input-shadow-up: #e3e6e4;
   --input-shadow-down: #ffffff;
+
+  /* The tab bar's height on a phone, so a page can leave room under it. */
+  --tab-bar-height: 0px;
 }
 
 /* Dark: deep slate paper, cool off-white text. Same quiet intent. */
@@ -71,9 +94,18 @@
   --color-muted: #93a3ad;
   --color-you: #e8a093;
   --color-bg: #16212a;
+  --color-surface: #1b2731;
   --color-card: #1e2b35;
   --color-border: rgba(238, 242, 244, 0.14);
   --color-line: rgba(238, 242, 244, 0.14);
+  --color-success: #6fbf8a;
+  --color-success-soft: rgba(111, 191, 138, 0.16);
+  --color-danger: #e0796c;
+  --color-danger-soft: rgba(224, 121, 108, 0.16);
+  --color-sun: #d6c3a0;
+  --color-sun-soft: rgba(242, 235, 221, 0.1);
+  --color-streak: #e8a093;
+  --color-xp: #8fb4c8;
   --color-heading: #eef2f4;
   --color-doodle: #93a3ad;
   --color-toggle: #eef2f4;
@@ -81,6 +113,11 @@
   --color-washi: #2b3d49;
   --color-ink: #8fb4c8;
   --color-cloud: #2b3d49;
+  --color-sky: #6f93ac;
+  --color-sage: #7d917f;
+  --color-plum: #8a7089;
+  --color-blossom: #c0928b;
+  --color-locked: #3a4b56;
   --btn-text: #16212a;
 
   --input-bg: #1e2b35;
@@ -447,8 +484,9 @@ textarea.neu-input {
   }
 }
 
-/* Flat button (clone style): accent-outlined pill that fills on hover. The
- * `.btn-*` modifiers map to the Button component's `variant` prop. */
+/* Pill buttons. Primary is the one thing to do next, solid ink; ghost is a
+ * paper pill with a hairline; danger says so in red. The `.btn-*` modifiers
+ * map to the Button component's `variant` prop. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -459,41 +497,52 @@ textarea.neu-input {
      text — "Save draft" over two lines. */
   white-space: nowrap;
   flex-shrink: 0;
-  padding: 0.625rem 1.25rem;
-  border-radius: 0.625rem;
-  font-weight: 500;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 160ms ease,
     color 160ms ease,
-    border-color 160ms ease;
+    border-color 160ms ease,
+    transform 80ms ease;
+}
+
+.btn:active:not([disabled]) {
+  transform: scale(0.98);
 }
 
 .btn-primary {
-  border-color: var(--color-hover);
-  background: color-mix(in srgb, var(--color-hover) 12%, transparent);
-  color: var(--color-hover);
+  background: var(--color-primary);
+  color: var(--btn-text);
 }
 .btn-primary:hover {
   background: var(--color-hover);
-  color: var(--color-bg);
+}
+
+.btn-success {
+  background: var(--color-success);
+  color: var(--btn-text);
+}
+.btn-success:hover {
+  background: color-mix(in srgb, var(--color-success) 88%, #000);
 }
 
 .btn-ghost {
-  border-color: color-mix(in srgb, var(--color-text) 16%, transparent);
-  background: color-mix(in srgb, var(--color-text) 5%, transparent);
-  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  border-color: var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text);
 }
 .btn-ghost:hover {
-  background: color-mix(in srgb, var(--color-text) 10%, transparent);
-  color: var(--color-text);
+  background: var(--color-surface);
 }
 
 .btn-danger {
   border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
-  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  background: var(--color-danger-soft);
   color: var(--color-danger);
 }
 .btn-danger:hover {
@@ -503,7 +552,7 @@ textarea.neu-input {
 
 .btn[disabled] {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 /* Circular icon variant (back-to-top button). */

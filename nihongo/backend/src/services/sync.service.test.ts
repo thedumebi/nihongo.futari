@@ -42,7 +42,7 @@ describe('applyMutations', () => {
   it('hands every answer and action the same collector, then rebuilds once', async () => {
     vi.mocked(submitAnswer).mockImplementation(async (_userId, input) => ({ applied: true, cardId: `card-${input.id}` }) as never)
     vi.mocked(recordActivityFor).mockResolvedValue({ recorded: true, xp: 5 })
-    vi.mocked(completeLesson).mockResolvedValue({ studyItemId: 'si', completedAt: '2026-10-26T10:00:00.000Z', score: 90, addedToReview: false })
+    vi.mocked(completeLesson).mockResolvedValue({ studyItemId: 'si', completedAt: '2026-10-26T10:00:00.000Z', score: 90, addedToReview: false, xp: 0 })
 
     await applyMutations('user-1', {
       deviceId: 'phone',

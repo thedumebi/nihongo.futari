@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A paper umbrella">
+  <!-- A wagasa: an open oiled-paper umbrella, its panels, ribs and handle. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M12 58 Q60 2 108 58 Z" fill="#C7DAE8"/>
+      <path d="M60 16 Q44 30 36 58 L60 58 Z" fill="#A9C6DC"/>
+      <path d="M60 16 Q76 30 84 58 L108 58 Q92 30 60 16 Z" fill="#A9C6DC"/>
+      <path d="M12 58 Q60 2 108 58" />
+      <line x1="60" y1="16" x2="60" y2="58"/>
+      <path d="M60 58 L60 96 Q60 102 54 102" stroke-width="3.5"/>
+      <circle cx="60" cy="14" r="4" fill="#D8A7A0"/>
+      <g stroke="#7FA5C0" stroke-width="1.8"><line x1="60" y1="58" x2="40" y2="70"/><line x1="60" y1="58" x2="80" y2="70"/></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A daruma doll">
+  <!-- A daruma: the round wish doll, painted blue, one eye filled in. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M60 18 Q96 18 96 62 Q96 98 60 98 Q24 98 24 62 Q24 18 60 18 Z" fill="#7FA5C0"/>
+      <ellipse cx="60" cy="52" rx="22" ry="20" fill="#FBFAF7"/>
+      <circle cx="51" cy="50" r="6" fill="#FBFAF7"/><circle cx="51" cy="50" r="3" fill="#2F4858"/>
+      <circle cx="69" cy="50" r="6" fill="#FBFAF7"/>
+      <path d="M44 40 Q50 36 56 40" /><path d="M64 40 Q70 36 76 40"/>
+      <path d="M54 64 Q60 68 66 64"/>
+      <path d="M36 80 Q60 90 84 80" stroke="#C7DAE8" stroke-width="2"/>
+      <circle cx="60" cy="84" r="4" fill="#D8A7A0"/>
+    </g>
+  </g>
+</svg>

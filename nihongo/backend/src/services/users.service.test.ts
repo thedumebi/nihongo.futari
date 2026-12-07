@@ -5,6 +5,8 @@ import { UNCONFIRMED_ACCOUNT_TTL_HOURS, unconfirmedAccountsFilter } from './user
 
 // The filter is built from the schema alone; no connection is needed.
 vi.mock('@nihongo/shared/db', () => ({ default: {} }))
+// Leaving a league is tested against a real database (leagues.db.test.ts).
+vi.mock('./leagues.service.js', () => ({ leaveLeague: vi.fn() }))
 
 const dialect = new PgDialect()
 

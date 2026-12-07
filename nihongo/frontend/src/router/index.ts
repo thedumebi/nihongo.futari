@@ -160,6 +160,36 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
+      path: ROUTES.PRACTICE,
+      name: 'practice',
+      component: () => import('@/views/practice.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: ROUTES.LEAGUES,
+      name: 'leagues',
+      component: () => import('@/views/leagues.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: ROUTES.PROFILE,
+      name: 'profile',
+      component: () => import('@/views/profile.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: ROUTES.CHALLENGES,
+      name: 'challenges',
+      component: () => import('@/views/challenges.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: ROUTES.CHECKPOINT,
+      name: 'checkpoint',
+      component: () => import('@/views/checkpoint.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
       path: ROUTES.STREAK,
       name: 'streak',
       component: () => import('@/views/streak.vue'),

@@ -49,7 +49,9 @@ export const studySettingsSchema = z.object({
   /** The local hour a new study day starts: 0 (midnight) by default, up to 6am. */
   dayBoundaryHour: z.number().int().min(0).max(6),
   /** A celebration at 5, 10, 15… answers right in a row. */
-  streakCelebrations: z.boolean()
+  streakCelebrations: z.boolean(),
+  /** Taking part in the weekly leagues, where other learners see your name and XP. */
+  leaguesEnabled: z.boolean()
 }).openapi('StudySettings')
 
 export type StudySettings = z.infer<typeof studySettingsSchema>

@@ -42,7 +42,11 @@ const props = withDefaults(defineProps<{
   prose?: Record<string, { text: string, reading: string, tokens: GlossedToken[] }>
 }>(), { prose: () => ({}) })
 
-const emit = defineEmits<{ (e: 'done'): void }>()
+const emit = defineEmits<{
+  (e: 'done'): void
+  /** Which card is showing, of how many, so a session bar can fill as the deck is read. */
+  (e: 'step', index: number, total: number): void
+}>()
 
 const { mode, knownKanji } = useFurigana()
 
@@ -111,6 +115,8 @@ watch(() => props.lesson.slug, () => {
   picked.value = null
 })
 
+watch([index, () => cards.value.length], ([i, n]) => emit('step', i, n), { immediate: true })
+
 function next(): void {
   if (last.value) {
     emit('done')
@@ -165,7 +171,7 @@ function onTouchEnd(e: TouchEvent): void {
 
 <template>
   <div
-    class="mx-auto flex max-w-md flex-col"
+    class="mx-auto flex max-w-xl flex-col"
     @touchstart.passive="onTouchStart"
     @touchend.passive="onTouchEnd"
   >
@@ -184,7 +190,7 @@ function onTouchEnd(e: TouchEvent): void {
       </p>
     </div>
 
-    <div class="mt-6 min-h-[13rem] text-left">
+    <div class="mt-6 min-h-[16rem] rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 text-left shadow-[0_2px_0_var(--color-border)]">
       <template v-if="card?.kind === 'meaning'">
         <p class="text-center text-xl">
           {{ lesson.meaningShort }}
@@ -193,7 +199,7 @@ function onTouchEnd(e: TouchEvent): void {
           <p
             v-for="(para, i) in paragraphs(lesson.meaningLong)"
             :key="i"
-            class="text-sm leading-relaxed text-[var(--color-muted)]"
+            class="text-base leading-relaxed text-[var(--color-text)]"
           >
             <template v-for="(run, j) in para" :key="j">
               <strong v-if="run.bold" class="text-[var(--color-text)]">
@@ -278,7 +284,7 @@ function onTouchEnd(e: TouchEvent): void {
         <h3 class="text-sm font-medium">
           Worth knowing
         </h3>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+        <p class="mt-3 text-base leading-relaxed">
           <JaProse :text="lesson.nuance ?? ''" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
         </p>
       </template>
@@ -293,7 +299,7 @@ function onTouchEnd(e: TouchEvent): void {
         <p class="mt-1 text-sm text-[var(--color-success)]" style="font-family: var(--font-jp)">
           ✓ <JaProse :text="lesson.mistake.right" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
         </p>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+        <p class="mt-3 text-base leading-relaxed">
           <JaProse :text="lesson.mistake.whyWrong" :prose="prose" :mode="mode" :known-kanji="knownKanji" />
         </p>
       </template>
@@ -315,8 +321,8 @@ function onTouchEnd(e: TouchEvent): void {
         <span
           v-for="(_, i) in cards"
           :key="i"
-          class="h-1.5 w-1.5 rounded-full transition"
-          :class="i === index ? 'bg-[var(--color-text)]' : 'bg-[var(--color-border)]'"
+          class="h-2 rounded-full transition-all"
+          :class="i === index ? 'w-5 bg-[var(--color-primary)]' : 'w-2 bg-[var(--color-border)]'"
         />
       </div>
       <button
@@ -331,8 +337,8 @@ function onTouchEnd(e: TouchEvent): void {
     </div>
 
     <div class="mt-8 text-center">
-      <Button variant="primary" @click="next">
-        {{ last ? (finishLabel ?? 'Got it, quiz me') : 'Next' }}
+      <Button variant="primary" block @click="next">
+        {{ last ? (finishLabel ?? 'Got it, quiz me') : 'Continue' }}
       </Button>
       <p class="mt-4">
         <RouterLink

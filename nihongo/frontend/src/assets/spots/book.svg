@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="An open book">
+  <!-- An open textbook: two pages of lines, and a ribbon bookmark. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M14 30 Q36 24 58 32 L58 96 Q36 88 14 94 Z" fill="#FBFAF7"/>
+      <path d="M106 30 Q84 24 62 32 L62 96 Q84 88 106 94 Z" fill="#F2EBDD"/>
+      <path d="M58 32 Q60 30 62 32 L62 96 Q60 98 58 96 Z" fill="#7FA5C0"/>
+      <g stroke="#B3BEC4" stroke-width="2">
+        <path d="M22 44 Q36 40 50 46"/><path d="M22 56 Q36 52 50 58"/><path d="M22 68 Q36 64 50 70"/><path d="M22 80 Q32 77 42 81"/>
+        <path d="M70 46 Q84 40 98 44"/><path d="M70 58 Q84 52 98 56"/><path d="M70 70 Q84 64 98 68"/>
+      </g>
+      <path d="M88 26 L88 46 L93 41 L98 46 L98 27" fill="#D8A7A0"/>
+    </g>
+  </g>
+</svg>

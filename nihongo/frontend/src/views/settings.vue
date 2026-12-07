@@ -2,7 +2,9 @@
 import type { NotificationPrefs, PushDevice } from '@nihongo/shared/types'
 
 import { FURIGANA_MODES, STAGE_PASS } from '@nihongo/shared/constants'
+import { ChevronRight, FileText, LogOut, Shield, Sparkles } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import { getPrefs, listPushDevices, removePushDevice, savePrefs } from '@/api/notifications'
 import { getStudySettings, updateStudySettings } from '@/api/settings'
@@ -14,7 +16,9 @@ import CollapsibleCard from '@/components/ui/collapsible-card.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Input from '@/components/ui/input.vue'
 import Segmented from '@/components/ui/segmented.vue'
+import SwitchRow from '@/components/ui/switch-row.vue'
 import { setStreakCelebrations, streakCelebrationsOn } from '@/composables/use-answer-streak'
+import { chimesEnabled, playChime } from '@/composables/use-chime'
 import { FURIGANA_MODE_LABELS, useFurigana } from '@/composables/use-furigana'
 import { useToast } from '@/composables/use-toast'
 import { ROUTES, SUPPORT_URL } from '@/constants'
@@ -29,6 +33,39 @@ const toast = useToast()
 const auth = useAuthStore()
 const lang = useLanguageStore()
 const todayStore = useTodayStore()
+const router = useRouter()
+
+// --- Sound and leagues -----------------------------------------------------
+/** The answer chimes, per device. Turning them on plays one, so you hear what you chose. */
+const chimes = computed({
+  get: () => chimesEnabled.value,
+  set: (on: boolean) => {
+    chimesEnabled.value = on
+    if (on)
+      playChime(true)
+  }
+})
+
+/**
+ * Leagues, per account: on puts the learner into a weekly group with their
+ * first name and XP shown to its other members; off takes them out at once.
+ */
+const leaguesOn = ref<boolean | null>(null)
+async function setLeagues(on: boolean) {
+  const before = leaguesOn.value
+  leaguesOn.value = on
+  try {
+    await updateStudySettings({ leaguesEnabled: on })
+  } catch {
+    leaguesOn.value = before
+    toast.error('Could not save that. Try again.')
+  }
+}
+
+async function signOut() {
+  await auth.logout()
+  await router.push(ROUTES.LOGIN)
+}
 
 // --- Account ---------------------------------------------------------------
 //
@@ -231,6 +268,7 @@ onMounted(() => {
     extraPracticeMultiple.value = s.extraPracticeMultiple
     dayBoundaryHour.value = s.dayBoundaryHour
     setStreakCelebrations(s.streakCelebrations)
+    leaguesOn.value = s.leaguesEnabled
   }).catch(() => {})
 })
 
@@ -386,11 +424,19 @@ async function turnOnPush() {
 </script>
 
 <template>
-  <AppShell>
-    <div class="mx-auto max-w-2xl px-6 py-12">
-      <h1 class="text-3xl font-semibold">
-        Settings
-      </h1>
+  <AppShell title="Settings">
+    <div class="mx-auto max-w-xl px-4 pt-4 pb-12">
+      <div class="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)]">
+        <SwitchRow v-model="chimes" title="Sound effects" text="A chime for a right answer, and a softer one for a wrong one. On this device." />
+        <SwitchRow
+          id="leagues"
+          :model-value="leaguesOn ?? false"
+          :disabled="leaguesOn === null"
+          title="Leagues"
+          text="Join a weekly league when you study. Others in your group see your first name and XP."
+          @update:model-value="setLeagues"
+        />
+      </div>
 
       <!-- The welcome questions, again: new answers re-tailor everything below. -->
       <router-link
@@ -686,6 +732,28 @@ async function turnOnPush() {
           Leave a tip on Ko-fi
         </a>
       </CollapsibleCard>
+
+      <div class="mt-8 divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)]">
+        <router-link v-if="auth.isAdmin" :to="ROUTES.ADMIN" class="flex items-center gap-3 p-4">
+          <Shield class="h-5 w-5 text-[var(--color-muted)]" />
+          <span class="flex-1 font-semibold">Admin</span>
+          <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
+        </router-link>
+        <router-link :to="ROUTES.ATTRIBUTION" class="flex items-center gap-3 p-4">
+          <Sparkles class="h-5 w-5 text-[var(--color-muted)]" />
+          <span class="flex-1 font-semibold">Sources and credits</span>
+          <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
+        </router-link>
+        <router-link :to="ROUTES.PRIVACY" class="flex items-center gap-3 p-4">
+          <FileText class="h-5 w-5 text-[var(--color-muted)]" />
+          <span class="flex-1 font-semibold">Privacy</span>
+          <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
+        </router-link>
+        <button type="button" class="flex w-full items-center gap-3 p-4 text-left text-[var(--color-danger)]" @click="signOut">
+          <LogOut class="h-5 w-5" />
+          <span class="flex-1 font-semibold">Sign out</span>
+        </button>
+      </div>
 
       <DeleteAccount :has-password="hasPassword" />
     </div>

@@ -23,7 +23,7 @@ const open = ref(props.defaultOpen)
 </script>
 
 <template>
-  <section class="rounded-xl border border-[var(--color-border)]">
+  <section class="rounded-2xl border border-[var(--color-border)]">
     <button
       type="button"
       class="flex w-full items-center gap-3 p-5 text-left"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A bento box">
+  <!-- A bento: rice with a pickled plum, greens, rolled omelette and a divider. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <rect x="14" y="34" width="92" height="62" rx="8" fill="#7FA5C0"/>
+      <rect x="20" y="40" width="42" height="50" rx="4" fill="#FBFAF7"/>
+      <rect x="66" y="40" width="34" height="24" rx="4" fill="#B7C5AE"/>
+      <rect x="66" y="68" width="34" height="22" rx="4" fill="#F2EBDD"/>
+      <circle cx="41" cy="65" r="7" fill="#D8A7A0"/>
+      <g stroke="#E3D8C6" stroke-width="2"><circle cx="30" cy="50" r="1.5"/><circle cx="52" cy="80" r="1.5"/><circle cx="50" cy="50" r="1.5"/><circle cx="28" cy="80" r="1.5"/></g>
+      <path d="M72 52 Q78 44 84 52 Q90 44 96 52" stroke="#8FA394"/>
+      <line x1="77" y1="68" x2="77" y2="90"/><line x1="89" y1="68" x2="89" y2="90"/>
+    </g>
+  </g>
+</svg>

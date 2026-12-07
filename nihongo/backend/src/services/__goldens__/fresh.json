@@ -6303,7 +6303,8 @@
       "level": "N5",
       "slug": "kana-hiragana-base-vowel",
       "title": "あいうえお"
-    }
+    },
+    "checkpoints": []
   },
   "summary": {
     "totalXp": 0,

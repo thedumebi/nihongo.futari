@@ -18,9 +18,11 @@ interface Props {
   open: boolean
   /** Read by screen readers as the sheet's name. */
   label: string
+  /** Half the screen (a word's entry) or most of it (a list to choose from). */
+  size?: 'half' | 'tall'
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { size: 'half' })
 
 const emit = defineEmits<{ close: [] }>()
 
@@ -47,7 +49,7 @@ onBeforeUnmount(() => {
   <VueFinalModal
     :model-value="open"
     class="flex items-end justify-center"
-    content-class="flex h-[50dvh] w-full max-w-xl flex-col rounded-t-2xl border border-b-0 border-[var(--color-border)] bg-[var(--color-card)] shadow-xl"
+    :content-class="[size === 'tall' ? 'h-[88dvh]' : 'h-[50dvh]', 'flex w-full max-w-xl flex-col rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-card)] shadow-xl']"
     overlay-class="bg-black/40"
     content-transition="sheet-rise"
     :click-to-close="true"

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="A learner cheering under a cherry tree">
+  <!-- The end of a session that went well: a small learner, arms up, under a sakura tree, a few petals in the air. Small figure, the scene around it, as the art direction asks. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="80" cy="80" r="70" fill="#DCE6EC" stroke="none"/>
+    <path d="M14 112 Q80 96 146 112 Q140 140 80 150 Q20 140 14 112 Z" fill="#B7C5AE" stroke="none"/>
+    <path d="M112 116 L114 74 L120 74 L122 116 Z" fill="#E3D8C6"/>
+    <path d="M117 82 L104 70" /><path d="M118 80 L130 68"/>
+    <path d="M92 64 Q90 46 106 44 Q110 30 126 34 Q142 32 142 48 Q152 58 140 68 Q132 76 118 70 Q102 76 92 64 Z" fill="#F2EBDD"/>
+    <circle cx="116" cy="52" r="3" fill="#D8A7A0" stroke="none"/>
+    <g transform="translate(22 42) scale(0.62)" stroke-width="4.03">
+      <path d="M62 70 L44 34 L52 30 L70 62 Z" fill="#A9C6DC"/>
+      <path d="M98 70 L116 34 L108 30 L90 62 Z" fill="#A9C6DC"/>
+      <circle cx="47" cy="29" r="6" fill="#F2EBDD"/>
+      <circle cx="113" cy="29" r="6" fill="#F2EBDD"/>
+      <path d="M62 66 Q62 56 80 56 Q98 56 98 66 L98 104 L62 104 Z" fill="#A9C6DC"/>
+      <path d="M66 104 L62 134 L74 134 L78 106 Z" fill="#7FA5C0"/>
+      <path d="M94 104 L98 134 L86 134 L82 106 Z" fill="#7FA5C0"/>
+      <path d="M62 134 L54 136 L54 141 L74 140 L74 134 Z" fill="#2F4858"/>
+      <path d="M98 134 L106 136 L106 141 L86 140 L86 134 Z" fill="#2F4858"/>
+      <circle cx="80" cy="40" r="14" fill="#F2EBDD"/>
+      <path d="M66 38 Q68 24 80 24 Q92 24 94 38 Q86 32 80 34 Q72 32 66 38 Z" fill="#2F4858"/>
+      <path d="M74 44 Q80 50 86 44"/>
+    </g>
+    <g stroke="none">
+      <ellipse cx="34" cy="36" rx="3" ry="4.5" fill="#FBFAF7" transform="rotate(30 34 36)"/>
+      <ellipse cx="80" cy="30" rx="3" ry="4.5" fill="#F2EBDD" transform="rotate(-20 80 30)"/>
+      <ellipse cx="94" cy="92" rx="3" ry="4.5" fill="#FBFAF7" transform="rotate(50 94 92)"/>
+      <ellipse cx="24" cy="72" rx="3" ry="4.5" fill="#F2EBDD" transform="rotate(-40 24 72)"/>
+    </g>
+  </g>
+</svg>

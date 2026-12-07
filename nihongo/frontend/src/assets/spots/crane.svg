@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A paper crane">
+  <!-- An origami crane seen from the side: a diamond body, two broad wings
+       raised behind it, the neck and tail as long points, the head folded down. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M58 68 L40 18 L76 58 Z" fill="#A9C6DC"/>
+      <path d="M62 66 L96 24 L80 64 Z" fill="#C7DAE8"/>
+      <path d="M36 70 L60 56 L84 70 L60 90 Z" fill="#FBFAF7"/>
+      <path d="M60 56 L60 90" stroke="#B3BEC4" stroke-width="2"/>
+      <path d="M36 70 L14 40 L46 74 Z" fill="#F2EBDD"/>
+      <path d="M14 40 L8 50 L20 47 Z" fill="#D8A7A0"/>
+      <path d="M84 70 L110 52 L78 80 Z" fill="#F2EBDD"/>
+    </g>
+  </g>
+</svg>

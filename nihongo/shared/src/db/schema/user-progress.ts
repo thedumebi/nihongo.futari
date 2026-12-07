@@ -48,6 +48,12 @@ export const userSettings = learnerSchema.table('user_settings', {
   autoplayAudio: boolean('autoplay_audio').notNull().default(true),
   /** A celebration at every 5 answers right in a row. On unless the learner turns it off. */
   streakCelebrations: boolean('streak_celebrations').notNull().default(true),
+  /**
+   * Whether this learner takes part in the weekly leagues. On by default, as
+   * a study app's league is; off keeps them out of every group, so no other
+   * learner sees their name or XP.
+   */
+  leaguesEnabled: boolean('leagues_enabled').notNull().default(true),
   audioSpeed: numeric('audio_speed', { precision: 3, scale: 2 }).notNull().default('1.00'),
   theme: text('theme').notNull().default('system'),
   /**

@@ -11,13 +11,15 @@ const props = defineProps<{
   loading?: boolean
   to?: RouteLocationRaw
   round?: boolean
-  variant?: 'primary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'ghost' | 'danger' | 'success'
+  /** Stretch to the width of its container, as a session's bottom button does. */
+  block?: boolean
 }>()
 
 const classes = computed(() => [
   'btn',
   `btn-${props.variant ?? 'primary'}`,
-  { round: props.round }
+  { 'round': props.round, 'w-full': props.block }
 ])
 </script>
 

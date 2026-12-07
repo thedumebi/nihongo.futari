@@ -74,7 +74,8 @@ const ACTIVITY_BUCKET: Record<ActivityKind, keyof ActivityCounts> = {
   'kanji-build': 'games',
   'ghost-boss': 'games',
   'verb-forms': 'games',
-  'particles': 'games'
+  'particles': 'games',
+  'checkpoint': 'lessons'
 }
 
 export function emptyActivityCounts(): ActivityCounts {

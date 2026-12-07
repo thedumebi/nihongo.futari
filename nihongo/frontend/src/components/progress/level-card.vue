@@ -35,7 +35,8 @@ const ACTIVITY_LABELS: Partial<Record<ActivityKind, string>> = {
   'kanji-build': 'Play Build a kanji',
   'verb-forms': 'Play Verb forms',
   'particles': 'Play Particles',
-  'story': 'Say a Speak story'
+  'story': 'Say a Speak story',
+  'checkpoint': 'Pass a chapter checkpoint'
 }
 
 const showHow = ref(props.open)

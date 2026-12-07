@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A shrine gate">
+  <!-- A torii: two posts, the curved top beam and the tie beam below it, filled flat. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M38 40 L34 100 L44 100 L46 40 Z" fill="#A9C6DC"/>
+      <path d="M74 40 L76 100 L86 100 L82 40 Z" fill="#A9C6DC"/>
+      <rect x="26" y="50" width="68" height="8" rx="1" fill="#7FA5C0"/>
+      <path d="M14 26 Q60 36 106 26 L104 36 Q60 44 16 36 Z" fill="#7FA5C0"/>
+      <rect x="20" y="36" width="80" height="6" fill="#2F4858"/>
+      <rect x="56" y="42" width="8" height="8" fill="#F2EBDD"/>
+      <rect x="32" y="96" width="14" height="6" rx="1" fill="#2F4858"/>
+      <rect x="74" y="96" width="14" height="6" rx="1" fill="#2F4858"/>
+    </g>
+  </g>
+</svg>

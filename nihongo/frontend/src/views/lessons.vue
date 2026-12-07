@@ -21,7 +21,7 @@ import { useLanguageStore } from '@/store/language'
  * confusion already.
  */
 const lang = useLanguageStore()
-const data = ref<LessonListResponse>({ levels: [], next: null })
+const data = ref<LessonListResponse>({ levels: [], next: null, checkpoints: [] })
 const loading = ref(true)
 
 /**

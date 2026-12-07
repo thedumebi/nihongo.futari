@@ -39,6 +39,8 @@ export const ROUTE_BASE_PATHS = {
   RECALL: '/recall',
   GAMES: '/games',
   FRIENDS: '/friends',
+  /** This week's league: automatic, by XP. */
+  LEAGUES: '/leagues',
   STUDY: '/study',
   SYNC: '/sync',
   PROGRESS: '/progress',
@@ -324,7 +326,9 @@ export const ACTIVITY_KINDS = [
   'ghost-boss',
   'story',
   'verb-forms',
-  'particles'
+  'particles',
+  /** A chapter's checkpoint on the course path: its lessons' questions, mixed. */
+  'checkpoint'
 ] as const
 export type ActivityKind = typeof ACTIVITY_KINDS[number]
 
@@ -405,6 +409,32 @@ export const ONBOARDING_ROUTES = {
 export const TODAY_ROUTES = {
   GET: '/'
 } as const
+
+export const LEAGUE_ROUTES = {
+  GET: '/'
+} as const
+
+/**
+ * The league tiers, lowest first. Everyone starts in the first; the top of a
+ * group moves up a tier for the next week, the bottom drops one.
+ */
+export const LEAGUE_TIERS = [
+  { name: 'Bamboo', colour: '#8fa394' },
+  { name: 'Plum', colour: '#9a7f99' },
+  { name: 'Camellia', colour: '#c4685a' },
+  { name: 'Cherry', colour: '#d8a7a0' },
+  { name: 'Wisteria', colour: '#7fa5c0' },
+  { name: 'Chrysanthemum', colour: '#2f4858' }
+] as const
+
+/** The most learners in one league group. */
+export const LEAGUE_GROUP_SIZE = 30
+/** How many at the top of a group move up a tier. */
+export const LEAGUE_PROMOTE = 7
+/** How many at the bottom drop a tier, in a group big enough to have a bottom. */
+export const LEAGUE_DEMOTE = 5
+/** The smallest group that sends anyone down: below it, nobody drops. */
+export const LEAGUE_DEMOTE_MIN_GROUP = 12
 
 export const CROSSWORD_ROUTES = {
   GET: '/',
@@ -695,6 +725,9 @@ export const API_ENDPOINTS = {
   },
   TODAY: {
     GET: `${ROUTE_BASE_PATHS.TODAY}${TODAY_ROUTES.GET}`
+  },
+  LEAGUES: {
+    GET: `${ROUTE_BASE_PATHS.LEAGUES}${LEAGUE_ROUTES.GET}`
   },
   CROSSWORD: {
     GET: `${ROUTE_BASE_PATHS.CROSSWORD}${CROSSWORD_ROUTES.GET}`,

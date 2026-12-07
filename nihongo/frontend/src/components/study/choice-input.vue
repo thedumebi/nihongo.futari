@@ -31,17 +31,17 @@ defineEmits<{ (e: 'choose', option: string): void }>()
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
+  <div class="flex flex-col gap-3">
     <button
       v-for="option in options"
       :key="option"
       type="button"
-      class="rounded-lg border px-4 py-3 text-left transition"
+      class="min-h-[3.25rem] rounded-xl border-2 bg-[var(--color-card)] px-4 py-3 text-center text-lg transition active:scale-[0.99]"
       :class="[
-        !revealed ? 'border-[var(--color-border)] hover:border-[var(--color-text)]' : '',
-        revealed && option === correct ? 'border-[var(--color-success)] text-[var(--color-success)]' : '',
-        revealed && option === chosen && option !== correct ? 'border-[var(--color-danger)] text-[var(--color-danger)]' : '',
-        revealed && option !== correct && option !== chosen ? 'border-[var(--color-border)] opacity-50' : '',
+        !revealed ? 'border-[var(--color-border)] hover:border-[color-mix(in_srgb,var(--color-primary)_50%,transparent)]' : '',
+        revealed && option === correct ? 'border-[var(--color-success)] bg-[var(--color-success-soft)] font-semibold text-[var(--color-text)]' : '',
+        revealed && option === chosen && option !== correct ? 'border-[var(--color-danger)] bg-[var(--color-danger-soft)] text-[var(--color-text)]' : '',
+        revealed && option !== correct && option !== chosen ? 'border-[var(--color-border)] opacity-40' : '',
       ]"
       :disabled="revealed"
       @click="$emit('choose', option)"

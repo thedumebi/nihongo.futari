@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A cup of green tea">
+  <!-- A yunomi: a tall handleless cup of green tea on a wooden saucer, steaming. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <ellipse cx="60" cy="96" rx="36" ry="7" fill="#E3D8C6"/>
+      <path d="M36 44 L40 90 Q60 98 80 90 L84 44 Z" fill="#B7C5AE"/>
+      <ellipse cx="60" cy="44" rx="24" ry="7" fill="#8FA394"/>
+      <path d="M40 66 Q60 72 82 66" stroke="#8FA394" stroke-width="2"/>
+      <g stroke="#B3BEC4">
+        <path d="M50 30 Q46 22 52 14"/><path d="M62 30 Q58 20 64 10"/><path d="M74 30 Q70 22 76 16"/>
+      </g>
+    </g>
+  </g>
+</svg>

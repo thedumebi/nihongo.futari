@@ -41,6 +41,11 @@ import { CONTACT_EMAIL, ROUTES, SUPPORT_URL } from '@/constants'
           <li>Your timezone and when your day starts, so streaks and reminders follow your own day.</li>
           <li>Your reminder choices, and for push notifications, an address for each device you turn them on for.</li>
           <li>Friends, only if you turn them on, and only what you choose to share with them.</li>
+          <li>
+            Leagues: once you study in a week, you join a group of up to 30 learners. They see your first name (or
+            your friends display name) and the XP you earned that week, nothing else. Turn leagues off in Settings
+            and you leave your group at once.
+          </li>
         </ul>
         <p class="mt-3 text-[var(--color-muted)]">
           It is used to run go for you and nothing else. There are no ads, no tracking scripts, and nothing is

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A rice ball">
+  <!-- An onigiri: a triangle of rice with a band of nori. -->
+  <g fill="none" stroke="#2F4858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="120" height="120" fill="#FBFAF7" stroke="none"/>
+    <g data-room="1" transform="translate(13.2 13.2) scale(0.78)" stroke-width="3.205">
+    <ellipse cx="60" cy="102" rx="40" ry="7" fill="#DCE6EC" stroke="none"/>
+      <path d="M60 20 Q66 20 72 30 L102 82 Q108 96 94 96 L26 96 Q12 96 18 82 L48 30 Q54 20 60 20 Z" fill="#FBFAF7"/>
+      <path d="M42 70 L78 70 L80 96 L40 96 Z" fill="#2F4858"/>
+      <g stroke="#CFD6D9" stroke-width="2"><circle cx="52" cy="44" r="1.5"/><circle cx="68" cy="50" r="1.5"/><circle cx="34" cy="74" r="1.5"/><circle cx="88" cy="78" r="1.5"/></g>
+    </g>
+  </g>
+</svg>

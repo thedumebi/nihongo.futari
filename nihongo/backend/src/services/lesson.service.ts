@@ -20,6 +20,7 @@ import {
   grammarPoints,
   languageLevels,
   languages,
+  learningActivities,
   lessonMisses,
   lessonViews,
   srsCards,
@@ -167,7 +168,7 @@ async function lessonRows(languageId: string) {
 export async function listLessons(userId: string, languageCode: string, state?: LearnerState): Promise<LessonListResponse> {
   const language = await languageByCode(languageCode)
   if (!language)
-    return { levels: [], next: null }
+    return { levels: [], next: null, checkpoints: [] }
 
   const [topics, learner] = await Promise.all([
     cachedContent(`lessons:${language.id}`, () => lessonRows(language.id)),
@@ -241,7 +242,17 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   // Furigana IS kana, so every other lesson in the app assumes this one. A
   // reader who has not met あ cannot use the ruby that makes the kanji legible,
   // and Lessons used to open at です.
-  const kanaLessons = await kanaLessonSummaries(userId, language.id)
+  const [kanaLessons, passed] = await Promise.all([
+    kanaLessonSummaries(userId, language.id),
+    // Checkpoints passed on the course path: any day counts, once is enough.
+    db.selectDistinct({ refId: learningActivities.refId })
+      .from(learningActivities)
+      .where(and(
+        eq(learningActivities.userId, userId),
+        eq(learningActivities.languageId, language.id),
+        eq(learningActivities.kind, 'checkpoint')
+      ))
+  ])
   const first = [...levels.values()].sort((a, b) => a.sort - b.sort)[0]
   if (first && kanaLessons.length > 0) {
     first.groups = new Map([
@@ -264,7 +275,8 @@ export async function listLessons(userId: string, languageCode: string, state?: 
           .reduce((n, g) => n + g.lessons.filter(x => x.status === 'learned' || x.status === 'known').length, 0),
         groups: [...l.groups.values()]
       })),
-    next
+    next,
+    checkpoints: passed.map(p => p.refId)
   }
 }
 
@@ -431,12 +443,13 @@ export async function completeLesson(
       const saved = await saveStudyItem(userId, studyItemId, 'kana-lesson')
       added ||= saved?.added ?? false
     }
-    await recordActivity(userId, language!.id, { kind: 'kana-lesson', refId: slug, score: input.score }, { deferred })
+    const { xp } = await recordActivity(userId, language!.id, { kind: 'kana-lesson', refId: slug, score: input.score }, { deferred })
     return {
       studyItemId: items[0]!,
       completedAt: new Date().toISOString(),
       score: input.score,
-      addedToReview: added
+      addedToReview: added,
+      xp
     }
   }
 
@@ -475,13 +488,14 @@ export async function completeLesson(
   }
 
   const addedToReview = await enterReview(userId, point.studyItemId, input, now)
-  await recordActivity(userId, point.languageId, { kind: 'lesson', refId: slug, score: input.score }, { now, deferred })
+  const { xp } = await recordActivity(userId, point.languageId, { kind: 'lesson', refId: slug, score: input.score }, { now, deferred })
 
   return {
     studyItemId: row!.studyItemId,
     completedAt: row!.completedAt!.toISOString(),
     score: input.score,
-    addedToReview
+    addedToReview,
+    xp
   }
 }
 

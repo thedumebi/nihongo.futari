@@ -20,6 +20,7 @@ import index from './routes/index/index.route.js'
 import invites from './routes/invites/invites.index.js'
 import kanjiRoutes from './routes/kanji/kanji.index.js'
 import languages from './routes/languages/languages.index.js'
+import leagues from './routes/leagues/leagues.index.js'
 import lessons from './routes/lessons/lessons.index.js'
 import mnemonics from './routes/mnemonics/mnemonics.index.js'
 import notifications from './routes/notifications/notifications.index.js'
@@ -74,6 +75,7 @@ const routes = [
   recall,
   games,
   friends,
+  leagues,
   today,
   onboarding,
   emailCampaigns,

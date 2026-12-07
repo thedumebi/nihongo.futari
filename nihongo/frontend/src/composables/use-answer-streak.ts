@@ -1,6 +1,8 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref } from 'vue'
 
+import { playChime } from './use-chime'
+
 /**
  * Answers right in a row, and the celebration at every 5th.
  *
@@ -56,6 +58,8 @@ function cancelPending(): void {
  * screen holds; nothing should open over the answer itself.
  */
 export function recordAnswer(correct: boolean, options: { hold?: boolean } = {}): void {
+  // Every graded answer in the app passes through here, so the chime does too.
+  playChime(correct)
   if (!correct) {
     count.value = 0
     cancelPending()

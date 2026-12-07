@@ -38,14 +38,14 @@ defineEmits<{
     <!-- The line being built. Empty slots make it obvious this is an
          arrangement rather than a text field. -->
     <div
-      class="flex min-h-14 flex-wrap items-center gap-1.5 rounded-lg border border-dashed border-[var(--color-border)] p-3 text-xl"
+      class="flex min-h-16 flex-wrap items-end gap-2 border-b-2 border-[var(--color-border)] pb-2 text-xl"
       style="font-family: var(--font-jp)"
     >
       <button
         v-for="(tileIndex, position) in placed"
         :key="`placed-${position}`"
         type="button"
-        class="rounded-md bg-[var(--color-washi)] px-2.5 py-1 transition hover:opacity-70"
+        class="rounded-xl border-2 border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2 shadow-[0_2px_0_var(--color-border)] transition hover:opacity-70"
         :disabled="revealed"
         @click="$emit('remove', position)"
       >
@@ -61,13 +61,15 @@ defineEmits<{
       </span>
     </div>
 
-    <div class="flex flex-wrap gap-1.5" style="font-family: var(--font-jp)">
+    <div class="mt-6 flex flex-wrap justify-center gap-2" style="font-family: var(--font-jp)">
       <button
         v-for="(tile, tileIndex) in tiles"
         :key="`tile-${tileIndex}`"
         type="button"
-        class="rounded-md border border-[var(--color-border)] px-3 py-2 text-xl transition"
-        :class="placed.includes(tileIndex) ? 'invisible' : 'hover:border-[var(--color-text)]'"
+        class="rounded-xl border-2 px-3 py-2 text-xl transition"
+        :class="placed.includes(tileIndex)
+          ? 'border-transparent bg-[var(--color-surface)] text-transparent [&_*]:text-transparent'
+          : 'border-[var(--color-border)] bg-[var(--color-card)] shadow-[0_2px_0_var(--color-border)] hover:border-[color-mix(in_srgb,var(--color-primary)_50%,transparent)]'"
         :disabled="revealed || placed.includes(tileIndex)"
         @click="$emit('place', tileIndex)"
       >

@@ -8,6 +8,8 @@ import { users, userSettings } from '@nihongo/shared/db/schema'
 import { DEFAULT_DAY_BOUNDARY_HOUR } from '@nihongo/shared/lib'
 import { and, eq, lt, ne } from 'drizzle-orm'
 
+import { leaveLeague } from './leagues.service.js'
+
 /**
  * Study preferences.
  *
@@ -47,7 +49,8 @@ export async function getSettings(userId: string): Promise<StudySettings> {
       dailyNewLimit: userSettings.dailyNewLimit,
       extraPracticeMultiple: userSettings.extraPracticeMultiple,
       dayBoundaryHour: userSettings.dayBoundaryHour,
-      streakCelebrations: userSettings.streakCelebrations
+      streakCelebrations: userSettings.streakCelebrations,
+      leaguesEnabled: userSettings.leaguesEnabled
     })
     .from(userSettings)
     .where(eq(userSettings.userId, userId))
@@ -61,7 +64,8 @@ export async function getSettings(userId: string): Promise<StudySettings> {
     dailyNewLimit: row?.dailyNewLimit ?? 10,
     extraPracticeMultiple: row?.extraPracticeMultiple ?? 2,
     dayBoundaryHour: row?.dayBoundaryHour ?? DEFAULT_DAY_BOUNDARY_HOUR,
-    streakCelebrations: row?.streakCelebrations ?? true
+    streakCelebrations: row?.streakCelebrations ?? true,
+    leaguesEnabled: row?.leaguesEnabled ?? true
   }
 }
 
@@ -80,7 +84,8 @@ export async function updateSettings(userId: string, patch: StudySettingsPatch):
     ...(patch.dailyNewLimit !== undefined ? { dailyNewLimit: patch.dailyNewLimit } : {}),
     ...(patch.extraPracticeMultiple !== undefined ? { extraPracticeMultiple: patch.extraPracticeMultiple } : {}),
     ...(patch.dayBoundaryHour !== undefined ? { dayBoundaryHour: patch.dayBoundaryHour } : {}),
-    ...(patch.streakCelebrations !== undefined ? { streakCelebrations: patch.streakCelebrations } : {})
+    ...(patch.streakCelebrations !== undefined ? { streakCelebrations: patch.streakCelebrations } : {}),
+    ...(patch.leaguesEnabled !== undefined ? { leaguesEnabled: patch.leaguesEnabled } : {})
   }
 
   // An empty patch is a read, not a write. Without this the insert below would
@@ -95,6 +100,9 @@ export async function updateSettings(userId: string, patch: StudySettingsPatch):
       target: userSettings.userId,
       set: { ...changes, updatedAt: new Date() }
     })
+  // Out of the leagues means out of this week's group now, not from Monday.
+  if (patch.leaguesEnabled === false)
+    await leaveLeague(userId)
 
   return getSettings(userId)
 }

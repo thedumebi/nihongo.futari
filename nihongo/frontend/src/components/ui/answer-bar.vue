@@ -48,9 +48,15 @@ function reserve(id: symbol, px: number | null) {
 
 interface Props {
   contentClass?: string
+  /**
+   * Once an answer is checked, the bar says how it went: tinted green with
+   * "Correct", or red with "Not quite", above its buttons. Left out while
+   * the question is still open.
+   */
+  verdict?: 'right' | 'wrong' | null
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { contentClass: '', verdict: null })
 
 // ============ Composables ============
 /** Tailwind's `sm` breakpoint, below which the bar is fixed. */
@@ -75,10 +81,19 @@ onBeforeUnmount(() => reserve(id, null))
   <div ref="place" class="sm:sticky sm:bottom-0 sm:z-20 sm:bg-[var(--color-bg)]" @click.stop>
     <div
       ref="bar"
-      class="answer-bar touch-manipulation select-none bg-[var(--color-bg)] pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-30 max-sm:border-t max-sm:border-[var(--color-border)] max-sm:px-4"
+      class="answer-bar touch-manipulation select-none pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-30 max-sm:border-t max-sm:px-4"
+      :class="verdict === 'right' ? 'bg-[var(--color-success-soft)] max-sm:border-[var(--color-success)] sm:rounded-2xl sm:px-4' : verdict === 'wrong' ? 'bg-[var(--color-danger-soft)] max-sm:border-[var(--color-danger)] sm:rounded-2xl sm:px-4' : 'bg-[var(--color-bg)] max-sm:border-[var(--color-border)]'"
     >
       <!-- Fixed, the bar spans the screen; its buttons keep the width of the
            space they sit in, so they are the size they were in the page. -->
+      <p
+        v-if="verdict"
+        class="mx-auto mb-3 max-w-xl text-lg font-bold"
+        :class="verdict === 'right' ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'"
+        role="status"
+      >
+        {{ verdict === 'right' ? 'Correct' : 'Not quite' }}
+      </p>
       <div class="mx-auto max-w-xl" :class="contentClass" :style="phone && width ? { width: `${width}px` } : undefined">
         <slot />
       </div>

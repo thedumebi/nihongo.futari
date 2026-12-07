@@ -21,7 +21,7 @@ import type {
 
 import { ANSWER_SCRIPT_INFO, answerScriptFor, gradeHandwriting, gradeWithTwins, looksLikeRomaji, ratingFromGrade, romajiToHiragana, samplePath, scriptOf, seriesReading, takesRomaji, uuidv7, VERB_CLASS_NOTE, VERB_FORM_INFO } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
-import { GraduationCap, Layers } from 'lucide-vue-next'
+import { GraduationCap, Layers, Settings as SettingsIcon } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { VueFinalModal } from 'vue-final-modal'
 import { useRoute, useRouter } from 'vue-router'
@@ -33,6 +33,7 @@ import { getDecks, getQueue, markLessonSeen } from '@/api/study'
 import FuriganaText from '@/components/ja/furigana-text.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import SessionSettings from '@/components/session/session-settings.vue'
 import AnswerCue from '@/components/study/answer-cue.vue'
 import ChoiceInput from '@/components/study/choice-input.vue'
 import ClozePrompt from '@/components/study/cloze-prompt.vue'
@@ -380,6 +381,8 @@ const loading = ref(true)
 const errorMsg = ref('')
 
 const answer = ref('')
+/** The gear's sheet: reading mode, sound and celebrations, mid-review. */
+const sessionSettingsOpen = ref(false)
 const revealed = ref(false)
 const wasCorrect = ref(false)
 /**
@@ -1719,7 +1722,20 @@ watch(() => lang.code, loadDecksAndQueue)
 </script>
 
 <template>
-  <AppShell>
+  <AppShell immersive>
+    <!-- The session's settings, as in a lesson: how Japanese is written,
+         sound, celebrations, without leaving the review. -->
+    <template #bar-end>
+      <button
+        type="button"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition hover:bg-[var(--color-surface)]"
+        aria-label="Session settings"
+        @click="sessionSettingsOpen = true"
+      >
+        <SettingsIcon class="h-5 w-5" :stroke-width="1.8" />
+      </button>
+    </template>
+    <SessionSettings :open="sessionSettingsOpen" @close="sessionSettingsOpen = false" />
     <div class="mx-auto max-w-xl px-6 py-12">
       <div class="mb-6 flex flex-wrap items-center gap-3">
         <!--
@@ -2467,7 +2483,8 @@ watch(() => lang.code, loadDecksAndQueue)
               <Button
                 v-if="!revealed && !isChoice"
                 type="submit"
-                variant="primary"
+                variant="success"
+                block
                 :disabled="isOrdering && placed.length !== orderTiles.length"
               >
                 Check
@@ -2501,14 +2518,14 @@ watch(() => lang.code, loadDecksAndQueue)
                  ratings, or Next after a miss. Outside the form, in the card
                  itself, so it holds from the top of the card down; Next still
                  submits the form through form="study-answer". -->
-            <AnswerBar v-if="!isDialogue && !isSpeak && revealed" class="-mx-8 mt-4 px-8">
+            <AnswerBar v-if="!isDialogue && !isSpeak && revealed" class="-mx-8 mt-4 px-8" :verdict="wasCorrect ? 'right' : 'wrong'">
               <div v-if="wasCorrect" class="flex gap-2">
                 <button
                   v-for="r in RATINGS"
                   :key="r.value"
                   type="button"
-                  class="flex-1 px-3 py-2.5 rounded-lg bg-[var(--color-accent)] text-sm font-medium text-[var(--color-bg)] transition hover:opacity-90 active:opacity-80"
-                  :class="r.value === suggested ? 'ring-2 ring-[var(--color-text)] ring-offset-2 ring-offset-[var(--color-bg)]' : ''"
+                  class="btn flex-1"
+                  :class="r.value === (suggested ?? 3) ? 'btn-success' : 'btn-ghost'"
                   @click="submitRating(r.value); next()"
                 >
                   {{ r.label }} <span v-if="canAutoFocus" class="opacity-70">{{ r.key }}</span>
@@ -2518,9 +2535,9 @@ watch(() => lang.code, loadDecksAndQueue)
                 v-else
                 type="submit"
                 form="study-answer"
-                class="w-full px-4 py-2.5 rounded-lg bg-[var(--color-accent)] text-sm font-medium text-[var(--color-bg)] transition hover:opacity-90 active:opacity-80"
+                class="btn btn-primary w-full"
               >
-                Next
+                Continue
               </button>
               <!-- Keyboard shortcuts: no use on a phone, where they only take room. -->
               <template v-if="canAutoFocus && wasCorrect" #hint>
