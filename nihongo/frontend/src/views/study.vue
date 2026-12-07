@@ -33,6 +33,7 @@ import { getDecks, getQueue, markLessonSeen } from '@/api/study'
 import FuriganaText from '@/components/ja/furigana-text.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
+import ProgressTrack from '@/components/session/progress-track.vue'
 import SessionSettings from '@/components/session/session-settings.vue'
 import AnswerCue from '@/components/study/answer-cue.vue'
 import ChoiceInput from '@/components/study/choice-input.vue'
@@ -111,6 +112,7 @@ watch(() => route.query.mode, (next) => {
     return
   mode.value = next
   focused.value = true
+  resetSession()
   void load()
 })
 
@@ -123,6 +125,7 @@ watch(() => route.query.mode, (next) => {
 function clearFocus() {
   mode.value = 'new'
   focused.value = false
+  resetSession()
   void router.replace({ query: {} })
   void load()
 }
@@ -202,6 +205,14 @@ const deckOptions = computed<DropdownOption[]>(() => {
 const deckIcon = Layers
 
 const items = ref<StudyQueueItem[]>([])
+/**
+ * The top bar's progress: answers given (`sessionSeen`) out of what the
+ * session set out to do. A review session's size is what was due when it
+ * began, so the bar does not jump back when the next batch arrives.
+ */
+const sessionSize = ref(0)
+/** Right answers in a row, which warms the bar. */
+const answerRun = ref(0)
 const index = ref(0)
 const counts = ref({ due: 0, dueCards: 0, learning: 0, newAvailable: 0, extrasAvailable: 0, ghost: 0, newToday: 0, newLimit: 0, extrasToday: 0, extrasLimit: 0 })
 /**
@@ -406,6 +417,7 @@ const answerInput = ref<HTMLInputElement>()
 const rated = ref(false)
 
 const sessionSeen = ref(0)
+const sessionProgress = computed(() => sessionSize.value === 0 ? 0 : Math.min(1, sessionSeen.value / sessionSize.value))
 const sessionCorrect = ref(0)
 const startedAt = ref(Date.now())
 const shownAt = ref(Date.now())
@@ -1286,6 +1298,7 @@ function queueRequest(): { key: string, params: Partial<StudyQueueQuery> } {
 /** Put a batch on screen. One fetched ahead keeps today's counts that answers have since moved. */
 async function showQueue(queue: StudyQueueResponse, key: string, { fetchedAhead = false } = {}) {
   items.value = queue.items
+  sessionSize.value = Math.max(sessionSize.value, sessionSeen.value + Math.max(queue.items.length, sessionAhead(queue.counts)))
   counts.value = fetchedAhead
     ? { ...queue.counts, newToday: Math.max(queue.counts.newToday, counts.value.newToday), extrasToday: Math.max(queue.counts.extrasToday, counts.value.extrasToday) }
     : queue.counts
@@ -1429,6 +1442,7 @@ function check() {
     sessionSeen.value += 1
     // A pass waits for the learner's rating; the celebration waits with it.
     recordAnswer(grade.passed, { hold: true })
+    noteAnswer(grade.passed)
     if (grade.passed)
       sessionCorrect.value += 1
     play()
@@ -1461,6 +1475,7 @@ function check() {
   revealed.value = true
   sessionSeen.value += 1
   recordAnswer(result.correct, { hold: true })
+  noteAnswer(result.correct)
   if (result.correct)
     sessionCorrect.value += 1
 
@@ -1487,6 +1502,7 @@ function onDialogueFinished(result: { correct: number, total: number }) {
   revealed.value = true
   sessionSeen.value += 1
   // No recordAnswer: the dialogue card counted each reply as it was chosen.
+  noteAnswer(wasCorrect.value)
   if (wasCorrect.value)
     sessionCorrect.value += 1
 
@@ -1502,6 +1518,7 @@ async function onSpeakFinished(gotIt: boolean) {
   revealed.value = true
   sessionSeen.value += 1
   recordAnswer(gotIt, { hold: true })
+  noteAnswer(gotIt)
   if (gotIt)
     sessionCorrect.value += 1
   await submitRating(gotIt ? 3 : 1)
@@ -1602,6 +1619,31 @@ function back() {
   void focusInput()
 }
 
+/** The run of right answers, which warms the bar. */
+function noteAnswer(correct: boolean) {
+  answerRun.value = correct ? answerRun.value + 1 : 0
+}
+
+/**
+ * How much a session has ahead of it, from the counts rather than the batch
+ * on screen: what is due, plus (outside a due-only review) the new words
+ * today still allows. Sized from that, the bar does not slide back each time
+ * the next batch arrives.
+ */
+function sessionAhead(c: StudyQueueResponse['counts']): number {
+  if (mode.value === 'due')
+    return c.due
+  return c.due + Math.min(c.newAvailable, Math.max(0, c.newLimit - c.newToday))
+}
+
+/** A fresh session: a new deck, mode or language starts the bar and the score from nothing. */
+function resetSession() {
+  sessionSeen.value = 0
+  sessionCorrect.value = 0
+  sessionSize.value = 0
+  answerRun.value = 0
+}
+
 /**
  * Move on without answering.
  *
@@ -1694,8 +1736,7 @@ async function loadDecksAndQueue() {
 
 async function selectDeck(id: string) {
   deckId.value = id || 'all'
-  sessionSeen.value = 0
-  sessionCorrect.value = 0
+  resetSession()
   startedAt.value = Date.now()
   await load()
 }
@@ -1718,13 +1759,19 @@ onMounted(async () => {
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
 })
-watch(() => lang.code, loadDecksAndQueue)
+watch(() => lang.code, () => {
+  resetSession()
+  void loadDecksAndQueue()
+})
 </script>
 
 <template>
   <AppShell immersive>
     <!-- The session's settings, as in a lesson: how Japanese is written,
          sound, celebrations, without leaving the review. -->
+    <template #bar-center>
+      <ProgressTrack v-if="sessionSize > 0" :progress="sessionProgress" :combo="answerRun" />
+    </template>
     <template #bar-end>
       <button
         type="button"
@@ -1736,7 +1783,7 @@ watch(() => lang.code, loadDecksAndQueue)
       </button>
     </template>
     <SessionSettings :open="sessionSettingsOpen" @close="sessionSettingsOpen = false" />
-    <div class="mx-auto max-w-xl px-6 py-12">
+    <div class="mx-auto max-w-xl px-5 pb-12 pt-2">
       <div class="mb-6 flex flex-wrap items-center gap-3">
         <!--
           In a focused session the deck picker is hidden on purpose. Leaving it

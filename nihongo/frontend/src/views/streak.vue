@@ -2,6 +2,7 @@
 import type { StreakCalendar } from '@nihongo/shared/types'
 
 import { FREEZE_CAP, FREEZE_EARN_EVERY } from '@nihongo/shared/lib'
+import { Flower2, Snowflake } from 'lucide-vue-next'
 import { DateTime } from 'luxon'
 import { computed, onMounted, ref } from 'vue'
 
@@ -42,6 +43,18 @@ const selectedDay = computed(() => shown.value?.days.find(d => d.date === select
 const canGoBack = computed(() => {
   const firstDay = latest.value?.firstDay
   return Boolean(month.value && firstDay && firstDay.slice(0, 7) < month.value)
+})
+/** A line under the number: what today means for the streak. */
+const streakLine = computed(() => {
+  const l = latest.value
+  if (!l)
+    return ''
+  const studiedToday = l.days.some(d => d.date === l.today && d.studied)
+  if (l.currentStreak === 0)
+    return 'Study today to start a new streak.'
+  if (studiedToday)
+    return l.currentStreak === l.longestStreak ? 'Today counts. This is your longest streak yet.' : 'Today counts. Come back tomorrow to keep it going.'
+  return 'Study today to keep it going.'
 })
 const canGoForward = computed(() => Boolean(month.value && today.value && month.value < today.value.slice(0, 7)))
 
@@ -85,7 +98,7 @@ function step(by: number) {
 
 <template>
   <AppShell>
-    <div class="mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mx-auto max-w-xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 sm:pt-4">
       <h1 class="text-3xl font-semibold">
         Streak
       </h1>
@@ -101,16 +114,27 @@ function step(by: number) {
       </p>
 
       <template v-else-if="latest">
-        <dl class="mt-6 grid grid-cols-3 gap-3">
-          <div class="rounded-xl border border-[var(--color-border)] p-4">
-            <dt class="text-sm text-[var(--color-muted)]">
-              Current
-            </dt>
-            <dd class="mt-1 text-2xl font-semibold tabular-nums">
-              {{ latest.currentStreak }} <span class="text-sm font-normal text-[var(--color-muted)]">{{ latest.currentStreak === 1 ? 'day' : 'days' }}</span>
-            </dd>
+        <!-- The streak first and large, as the thing this page is for; the
+             record and the guards that protect it underneath. -->
+        <section class="mt-4 rounded-3xl bg-[var(--color-streak)] p-6 text-[var(--btn-text)]">
+          <div class="flex items-center gap-4">
+            <Flower2 class="h-14 w-14 shrink-0" :stroke-width="1.6" />
+            <div>
+              <p class="text-5xl font-bold tabular-nums leading-none">
+                {{ latest.currentStreak }}
+              </p>
+              <p class="mt-1 text-base font-semibold">
+                day streak
+              </p>
+            </div>
           </div>
-          <div class="rounded-xl border border-[var(--color-border)] p-4">
+          <p class="mt-4 text-sm opacity-90">
+            {{ streakLine }}
+          </p>
+        </section>
+
+        <dl class="mt-3 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl border border-[var(--color-border)] p-4">
             <dt class="text-sm text-[var(--color-muted)]">
               Longest
             </dt>
@@ -118,13 +142,14 @@ function step(by: number) {
               {{ latest.longestStreak }} <span class="text-sm font-normal text-[var(--color-muted)]">{{ latest.longestStreak === 1 ? 'day' : 'days' }}</span>
             </dd>
           </div>
-          <div class="rounded-xl border border-[var(--color-border)] p-4">
+          <div class="rounded-2xl border border-[var(--color-border)] p-4">
             <dt class="text-sm text-[var(--color-muted)]">
               <Tooltip :content="freezeTip" position="bottom">
                 <span class="underline decoration-dotted underline-offset-4">Freezes</span>
               </Tooltip>
             </dt>
-            <dd class="mt-1 text-2xl font-semibold tabular-nums">
+            <dd class="mt-1 flex items-center gap-1.5 text-2xl font-semibold tabular-nums">
+              <Snowflake class="h-5 w-5 text-[var(--color-accent)]" />
               {{ latest.freezes }} <span class="text-sm font-normal text-[var(--color-muted)]">of {{ FREEZE_CAP }}</span>
             </dd>
           </div>

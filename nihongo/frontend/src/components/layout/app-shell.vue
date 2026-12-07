@@ -166,7 +166,10 @@ function goBack() {
         <p v-if="title" class="flex-1 truncate pr-12 text-center text-base font-semibold">
           {{ title }}
         </p>
-        <div v-else class="flex-1" />
+        <!-- A session can put its progress here, between close and its own controls. -->
+        <div v-else class="flex min-w-0 flex-1 items-center px-1">
+          <slot name="bar-center" />
+        </div>
         <slot name="bar-end" />
         <SyncStatus v-if="!showTabs" />
       </div>

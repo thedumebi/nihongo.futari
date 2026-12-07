@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Eye, EyeOff, Settings, X } from 'lucide-vue-next'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import ProgressTrack from '@/components/session/progress-track.vue'
 import SessionSettings from '@/components/session/session-settings.vue'
 import { ROUTES } from '@/constants'
 
@@ -38,20 +39,6 @@ const router = useRouter()
 // ============ Reactive State ============
 const settingsOpen = ref(false)
 
-// ============ Constants ============
-/** Right answers in a row before the bar starts to warm. */
-const WARM_AT = 3
-/** …and by when it is fully rose. */
-const HOT_AT = 8
-
-// ============ Computed Properties ============
-const fill = computed(() => {
-  const heat = Math.max(0, Math.min(1, (props.combo - WARM_AT) / (HOT_AT - WARM_AT)))
-  if (props.combo < WARM_AT)
-    return 'var(--color-success)'
-  return `linear-gradient(90deg, color-mix(in srgb, var(--color-success) ${Math.round((1 - heat) * 100)}%, var(--color-streak)), var(--color-streak))`
-})
-
 // ============ Methods ============
 function close() {
   if (window.history.state?.back)
@@ -72,18 +59,7 @@ function close() {
       >
         <X class="h-6 w-6" :stroke-width="1.8" />
       </button>
-      <div
-        class="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--color-surface)]"
-        role="progressbar"
-        :aria-valuenow="Math.round(progress * 100)"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div
-          class="h-full rounded-full transition-[width] duration-500 ease-out"
-          :style="{ width: `${Math.max(3, Math.round(progress * 100))}%`, background: fill }"
-        />
-      </div>
+      <ProgressTrack :progress="progress" :combo="combo" />
       <button
         v-if="furigana !== null"
         type="button"
