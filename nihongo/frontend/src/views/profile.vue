@@ -36,6 +36,8 @@ const name = computed(() => auth.user?.name?.trim() || 'Learner')
 const initial = computed(() => name.value.slice(0, 1).toUpperCase())
 const streak = computed(() => store.today?.streak.current ?? 0)
 const xp = computed(() => store.today?.xp.total ?? 0)
+/** Friend requests waiting: shown on the Friends row, as the Profile tab's dot says. */
+const friendRequests = computed(() => store.today?.friendRequests ?? 0)
 const tierName = computed(() => league.value ? LEAGUE_TIERS[league.value.tier]?.name ?? '' : '')
 
 /** Earned ones first, newest first; then the nearest to earning. Secret ones only once earned. */
@@ -159,6 +161,11 @@ onMounted(async () => {
             <span class="block font-semibold">{{ l.title }}</span>
             <span class="block text-sm text-[var(--color-muted)]">{{ l.text }}</span>
           </span>
+          <span
+            v-if="l.to === ROUTES.FRIENDS && friendRequests > 0"
+            class="rounded-full bg-[var(--color-primary)] px-2 text-xs font-semibold leading-5 text-[var(--btn-text)]"
+            :aria-label="`${friendRequests} friend ${friendRequests === 1 ? 'request' : 'requests'}`"
+          >{{ friendRequests }}</span>
           <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
         </router-link>
       </div>

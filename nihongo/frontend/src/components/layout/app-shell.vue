@@ -56,14 +56,14 @@ const toast = useToast()
 const activeTab = computed(() => tabFor(route.path))
 const showTabs = computed(() => auth.isAuthenticated && !props.immersive)
 const showTopBar = computed(() => auth.isAuthenticated && !props.bare && !isTabRoot(route.path))
-/** Reviews waiting, as a dot on Practice where they are done. */
+/** Reviews waiting, as a dot on Practice where they are done; friend requests on Profile, where Friends is. */
 const due = computed(() => todayStore.today?.due ?? 0)
 const friendRequests = computed(() => todayStore.today?.friendRequests ?? 0)
 
 function badgeFor(key: string): number {
   if (key === 'practice')
     return due.value
-  if (key === 'leagues')
+  if (key === 'profile')
     return friendRequests.value
   return 0
 }
@@ -204,6 +204,18 @@ function goBack() {
         </router-link>
       </div>
     </footer>
+
+    <!-- Phone: offline, or answers the server refused. The pill draws nothing
+         while all is well, and has no header to sit in on a tab's front page,
+         so it floats just above the tab bar. -->
+    <div
+      v-if="showTabs"
+      class="pointer-events-none fixed right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 lg:hidden"
+    >
+      <div class="pointer-events-auto rounded-full bg-[var(--color-bg)]">
+        <SyncStatus />
+      </div>
+    </div>
 
     <!-- Phone: the tabs along the bottom, under the thumb. -->
     <nav

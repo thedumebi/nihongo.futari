@@ -28,12 +28,20 @@ import { disablePushHere, enablePush, pushSupport, syncPushSubscription } from '
 import { useAuthStore } from '@/store/auth'
 import { useLanguageStore } from '@/store/language'
 import { useTodayStore } from '@/store/today'
+import { useUiStore } from '@/store/ui'
 
 const toast = useToast()
 const auth = useAuthStore()
 const lang = useLanguageStore()
 const todayStore = useTodayStore()
 const router = useRouter()
+const ui = useUiStore()
+
+/** Light or dark, on this device. The desktop sidebar has the same switch; on a phone this is where it lives. */
+const darkMode = computed({
+  get: () => ui.theme === 'dark',
+  set: (on: boolean) => { ui.theme = on ? 'dark' : 'light' }
+})
 
 // --- Sound and leagues -----------------------------------------------------
 /** The answer chimes, per device. Turning them on plays one, so you hear what you chose. */
@@ -427,6 +435,7 @@ async function turnOnPush() {
   <AppShell title="Settings">
     <div class="mx-auto max-w-xl px-4 pt-4 pb-12">
       <div class="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)]">
+        <SwitchRow v-model="darkMode" title="Dark mode" text="A dark background, easier on the eyes at night. On this device." />
         <SwitchRow v-model="chimes" title="Sound effects" text="A chime for a right answer, and a softer one for a wrong one. On this device." />
         <SwitchRow
           id="leagues"
