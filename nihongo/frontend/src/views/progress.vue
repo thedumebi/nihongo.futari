@@ -175,7 +175,7 @@ onMounted(async () => {
         {{ errorMsg }}
       </p>
 
-      <dl v-else class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <dl v-else class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
         <Tooltip v-for="stat in stats" :key="stat.label" :content="stat.tip" position="top">
           <component
             :is="stat.to ? 'router-link' : 'div'"

@@ -207,7 +207,7 @@ function minutes(seconds: number): string {
                   Remove
                 </button>
               </div>
-              <dl class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+              <dl class="mt-3 grid grid-cols-3 gap-2 text-sm">
                 <div>
                   <dt class="text-[var(--color-muted)]">
                     Today
@@ -242,7 +242,7 @@ function minutes(seconds: number): string {
                         · {{ f.weekXp }} XP
                       </template>
                     </h3>
-                    <dl class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-x-3 gap-y-3 text-sm">
+                    <dl class="mt-2 grid grid-cols-3 gap-x-3 gap-y-3 text-sm">
                       <div v-for="c in COUNTS" :key="c.key" class="min-w-0">
                         <dt class="truncate text-xs text-[var(--color-muted)]">
                           {{ c.label }}

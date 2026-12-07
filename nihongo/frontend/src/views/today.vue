@@ -194,7 +194,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
       <GettingStarted />
 
       <!-- Every day, whatever the course: what is due, and today's words. -->
-      <div v-if="today" class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div v-if="today" class="mt-2 grid grid-cols-2 gap-3">
         <RouterLink
           :to="today.due > 0 ? ROUTES.REVIEW : ROUTES.DUE"
           class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 transition hover:border-[var(--color-primary)]"

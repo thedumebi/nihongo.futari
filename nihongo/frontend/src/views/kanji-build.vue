@@ -173,7 +173,7 @@ async function next() {
             </template>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3" style="font-family: var(--font-jp)">
+          <div class="mt-8 grid grid-cols-3 gap-3" style="font-family: var(--font-jp)">
             <button
               v-for="tile in round.tiles"
               :key="tile"
@@ -202,7 +202,7 @@ async function next() {
           <p class="text-center text-sm text-[var(--color-muted)]">
             “{{ round.meaning }}”
           </p>
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3" style="font-family: var(--font-jp)">
+          <div class="mt-6 grid grid-cols-2 gap-3" style="font-family: var(--font-jp)">
             <button
               v-for="o in round.options"
               :key="o"

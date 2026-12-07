@@ -97,7 +97,7 @@ onMounted(async () => {
       <h2 class="mt-8 text-xl font-semibold">
         Statistics
       </h2>
-      <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="mt-3 grid grid-cols-2 gap-3">
         <router-link :to="ROUTES.STREAK" class="flex items-center gap-3 rounded-2xl border border-[var(--color-border)] p-4">
           <Flower2 class="h-7 w-7 shrink-0 text-[var(--color-streak)]" />
           <span>
