@@ -16,6 +16,7 @@ import KanaLesson from '@/components/study/kana-lesson.vue'
 import Button from '@/components/ui/button.vue'
 import { useFurigana } from '@/composables/use-furigana'
 import { ROUTES } from '@/constants'
+import { buildCourses, nextInCourse } from '@/lib/course-path'
 import { isNetworkError, queueAction } from '@/offline/queue'
 import { useLanguageStore } from '@/store/language'
 import { useTodayStore } from '@/store/today'
@@ -76,9 +77,10 @@ async function finish(outcome: { right: number, total: number, missed: string[] 
       await queueAction({ type: 'lessonComplete', languageCode: lang.code, slug, score, missedPromptIds })
   }
   // What comes after, so the done screen leads somewhere instead of back to a list.
+  // The next lesson in path order on this lesson's course: the same one Home
+  // now opens on, so "Next" never points past a lesson still waiting.
   try {
-    const next = (await getLessons(lang.code)).next
-    nextLesson.value = next && next.slug !== slug ? next : null
+    nextLesson.value = nextInCourse(buildCourses(await getLessons(lang.code)), slug)
   } catch {
     nextLesson.value = null
   }

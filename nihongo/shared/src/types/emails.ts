@@ -55,6 +55,8 @@ export type InviteEmailType = z.infer<typeof inviteEmailSchema>
 export const studyReminderSchema = emailRecipientSchema.extend({
   dueCount: z.number().int(),
   streak: z.number().int(),
+  /** The heading: the streak, or the countdown to the streak goal. */
+  headline: z.string(),
   url: z.string()
 })
 export type StudyReminderType = z.infer<typeof studyReminderSchema>

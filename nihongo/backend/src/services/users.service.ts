@@ -5,7 +5,7 @@ import type { SQL } from 'drizzle-orm'
 import { DEFAULT_FURIGANA_MODE } from '@nihongo/shared/constants'
 import db from '@nihongo/shared/db'
 import { users, userSettings } from '@nihongo/shared/db/schema'
-import { DEFAULT_DAY_BOUNDARY_HOUR } from '@nihongo/shared/lib'
+import { asStreakGoal, DEFAULT_DAY_BOUNDARY_HOUR } from '@nihongo/shared/lib'
 import { and, eq, lt, ne } from 'drizzle-orm'
 
 import { leaveLeague } from './leagues.service.js'
@@ -50,7 +50,8 @@ export async function getSettings(userId: string): Promise<StudySettings> {
       extraPracticeMultiple: userSettings.extraPracticeMultiple,
       dayBoundaryHour: userSettings.dayBoundaryHour,
       streakCelebrations: userSettings.streakCelebrations,
-      leaguesEnabled: userSettings.leaguesEnabled
+      leaguesEnabled: userSettings.leaguesEnabled,
+      streakGoal: userSettings.streakGoal
     })
     .from(userSettings)
     .where(eq(userSettings.userId, userId))
@@ -65,7 +66,8 @@ export async function getSettings(userId: string): Promise<StudySettings> {
     extraPracticeMultiple: row?.extraPracticeMultiple ?? 2,
     dayBoundaryHour: row?.dayBoundaryHour ?? DEFAULT_DAY_BOUNDARY_HOUR,
     streakCelebrations: row?.streakCelebrations ?? true,
-    leaguesEnabled: row?.leaguesEnabled ?? true
+    leaguesEnabled: row?.leaguesEnabled ?? true,
+    streakGoal: asStreakGoal(row?.streakGoal)
   }
 }
 
@@ -85,7 +87,9 @@ export async function updateSettings(userId: string, patch: StudySettingsPatch):
     ...(patch.extraPracticeMultiple !== undefined ? { extraPracticeMultiple: patch.extraPracticeMultiple } : {}),
     ...(patch.dayBoundaryHour !== undefined ? { dayBoundaryHour: patch.dayBoundaryHour } : {}),
     ...(patch.streakCelebrations !== undefined ? { streakCelebrations: patch.streakCelebrations } : {}),
-    ...(patch.leaguesEnabled !== undefined ? { leaguesEnabled: patch.leaguesEnabled } : {})
+    ...(patch.leaguesEnabled !== undefined ? { leaguesEnabled: patch.leaguesEnabled } : {}),
+    // Choosing a goal starts its clock: only a goal reached after this earns its reward.
+    ...(patch.streakGoal !== undefined ? { streakGoal: patch.streakGoal, streakGoalSetAt: patch.streakGoal === null ? null : new Date() } : {})
   }
 
   // An empty patch is a read, not a write. Without this the insert below would

@@ -11,7 +11,7 @@ import type {
   xpEvents
 } from '@/db/schema/user-progress.js'
 
-import { FURIGANA_MODES } from '@/constants/endpoints.js'
+import { FURIGANA_MODES, STREAK_GOALS } from '@/constants/endpoints.js'
 
 /**
  * Per-user settings, progress, streaks and gamification.
@@ -51,10 +51,15 @@ export const studySettingsSchema = z.object({
   /** A celebration at 5, 10, 15… answers right in a row. */
   streakCelebrations: z.boolean(),
   /** Taking part in the weekly leagues, where other learners see your name and XP. */
-  leaguesEnabled: z.boolean()
+  leaguesEnabled: z.boolean(),
+  /** The streak committed to, in days, or null for none. */
+  streakGoal: z.literal(STREAK_GOALS).nullable()
 }).openapi('StudySettings')
 
 export type StudySettings = z.infer<typeof studySettingsSchema>
+
+/** One of the streak goals offered (STREAK_GOALS). */
+export type StreakGoal = NonNullable<StudySettings['streakGoal']>
 
 /**
  * The body of a settings PATCH.

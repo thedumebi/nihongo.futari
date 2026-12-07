@@ -3,16 +3,19 @@ import type { LessonListResponse } from '@nihongo/shared/types'
 
 import { Check, ChevronDown, Flag, Flower2, Layers, RotateCcw, Trophy } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 
 import { getLessons } from '@/api/lessons'
 import AppShell from '@/components/layout/app-shell.vue'
 import GettingStarted from '@/components/onboarding/getting-started.vue'
 import CourseSheet from '@/components/path/course-sheet.vue'
+import LanguageSheet from '@/components/path/language-sheet.vue'
 import PathNode from '@/components/path/path-node.vue'
 import StageUpModal from '@/components/study/stage-up-modal.vue'
 import { useLessonFirst } from '@/composables/use-lesson-first'
+import { useToast } from '@/composables/use-toast'
 import { ROUTES } from '@/constants'
-import { buildCourses, defaultCourse } from '@/lib/course-path'
+import { buildCourses, checkpointLocked, defaultCourse, pathProgress } from '@/lib/course-path'
 import { useLanguageStore } from '@/store/language'
 import { useTodayStore } from '@/store/today'
 
@@ -34,12 +37,15 @@ const store = useTodayStore()
 
 // ============ Composables ============
 const { wordsOpen, learnWordsAnyway } = useLessonFirst()
+const toast = useToast()
 
 // ============ Reactive State ============
 const list = ref<LessonListResponse | null>(null)
 const loading = ref(true)
 const failed = ref(false)
 const sheetOpen = ref(false)
+/** The language sheet, from the language at the top: not the course sheet. */
+const languageOpen = ref(false)
 const chosen = ref<string | null>(localStorage.getItem('go-course'))
 
 // ============ Computed Properties ============
@@ -48,7 +54,9 @@ const courses = computed(() => list.value ? buildCourses(list.value) : [])
 const course = computed(() => courses.value.find(c => c.key === chosen.value)
   ?? courses.value.find(c => c.key === defaultCourse(courses.value, list.value?.next?.slug))
   ?? null)
-const nextSlug = computed(() => list.value?.next?.slug ?? null)
+/** The first lesson not done on this course, and the lessons waiting behind it. */
+const progress = computed(() => pathProgress(course.value))
+const nextSlug = computed(() => progress.value.current?.slug ?? null)
 const percent = computed(() => course.value && course.value.total
   ? Math.round(course.value.completed / course.value.total * 100)
   : 0)
@@ -69,13 +77,16 @@ const BANNERS = ['bg-[var(--color-sun-soft)]', 'bg-[var(--color-success-soft)]',
 watch(() => lang.code, () => {
   void load()
 })
+watch(() => course.value?.key, (next, before) => {
+  if (before !== undefined && next !== before)
+    void scrollToCurrent()
+})
 
 // ============ Lifecycle Hooks ============
 onMounted(async () => {
   void store.refresh(lang.code, true)
   await load()
-  await nextTick()
-  document.getElementById('path-current')?.scrollIntoView({ block: 'center' })
+  await scrollToCurrent()
 })
 
 // ============ Methods ============
@@ -89,6 +100,22 @@ async function load() {
   } finally {
     loading.value = false
   }
+}
+
+/** A tap on a locked lesson says which one comes first, rather than doing nothing. */
+function explainLocked() {
+  const first = progress.value.current
+  toast.warning(first ? `Finish ${first.title} first. Lessons open one after another.` : 'Finish the lessons before this one first.')
+}
+
+function explainCheckpoint() {
+  toast.warning('The checkpoint opens once every lesson in this chapter is done.')
+}
+
+/** Bring the current lesson into view: on arrival, and on changing course. */
+async function scrollToCurrent() {
+  await nextTick()
+  document.getElementById('path-current')?.scrollIntoView({ block: 'center' })
 }
 
 function selectCourse(key: string) {
@@ -122,13 +149,14 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
           <button
             type="button"
             class="flex items-center gap-1 rounded-full py-1 text-sm text-[var(--color-muted)]"
-            @click="sheetOpen = true"
+            aria-label="Choose a language"
+            @click="languageOpen = true"
           >
             <span class="h-3 w-3 rounded-full bg-[var(--color-danger)]" aria-hidden="true" />
             <span style="font-family: var(--font-jp)">{{ lang.current?.nativeName ?? '日本語' }}</span>
             <ChevronDown class="h-4 w-4" />
           </button>
-          <router-link
+          <RouterLink
             v-if="today"
             :to="ROUTES.STREAK"
             class="ml-auto flex items-center gap-1 font-semibold tabular-nums"
@@ -140,15 +168,15 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
               :stroke-width="2.2"
             />
             {{ today.streak.current }}
-          </router-link>
-          <router-link
+          </RouterLink>
+          <RouterLink
             :to="ROUTES.CHALLENGES"
             class="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--btn-text)]"
             :class="today ? '' : 'ml-auto'"
             aria-label="Challenges"
           >
             <Trophy class="h-[1.1rem] w-[1.1rem]" />
-          </router-link>
+          </RouterLink>
         </div>
         <div class="mt-2 flex items-center gap-4">
           <button type="button" class="flex min-w-0 items-center gap-1 font-semibold" @click="sheetOpen = true">
@@ -167,7 +195,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
 
       <!-- Every day, whatever the course: what is due, and today's words. -->
       <div v-if="today" class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <router-link
+        <RouterLink
           :to="today.due > 0 ? ROUTES.REVIEW : ROUTES.DUE"
           class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 transition hover:border-[var(--color-primary)]"
         >
@@ -176,7 +204,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
           </span>
           <span class="mt-1 block text-2xl font-bold tabular-nums">{{ today.due }}</span>
           <span class="block text-xs text-[var(--color-muted)]">{{ today.due > 0 ? 'waiting for you' : 'all rested' }}</span>
-        </router-link>
+        </RouterLink>
         <component
           :is="lessonFirst && !wordsReady && newLeft > 0 ? 'button' : 'router-link'"
           :to="lessonFirst && !wordsReady && newLeft > 0 ? undefined : ROUTES.LEARN"
@@ -234,13 +262,18 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
                 :key="l.slug"
                 :lesson="l"
                 :current="l.slug === nextSlug"
+                :locked="progress.locked.has(l.slug)"
                 :join-above="li > 0"
+                @blocked="explainLocked"
               />
 
               <!-- The checkpoint: the chapter's questions, mixed, before moving on. -->
-              <router-link
-                :to="checkpointLink(chapter)"
-                class="relative -ml-3 flex items-center gap-4 rounded-2xl bg-[var(--color-sun-soft)] py-3 pl-3 pr-4"
+              <component
+                :is="checkpointLocked(chapter) ? 'button' : RouterLink"
+                v-bind="checkpointLocked(chapter) ? { 'type': 'button', 'aria-disabled': 'true' } : { to: checkpointLink(chapter) }"
+                class="relative -ml-3 flex w-full items-center gap-4 rounded-2xl bg-[var(--color-sun-soft)] py-3 pl-3 pr-4 text-left"
+                :class="checkpointLocked(chapter) ? 'opacity-60' : ''"
+                @click="checkpointLocked(chapter) && explainCheckpoint()"
               >
                 <span class="absolute left-[3rem] top-0 h-3 w-[3px] -translate-x-1/2 bg-[var(--color-border)]" aria-hidden="true" />
                 <span
@@ -261,7 +294,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
                     {{ chapter.checkpointPassed ? 'Passed. Take it again any time.' : 'Test your skills before you move to the next chapter.' }}
                   </span>
                 </span>
-              </router-link>
+              </component>
             </div>
           </div>
         </section>
@@ -272,6 +305,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
       </p>
     </div>
 
+    <LanguageSheet :open="languageOpen" @close="languageOpen = false" />
     <CourseSheet
       :open="sheetOpen"
       :courses="courses"

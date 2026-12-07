@@ -118,3 +118,47 @@ export function defaultCourse(courses: ReturnType<typeof buildCourses>, nextSlug
   }
   return (courses.find(c => c.completed < c.total) ?? courses[0])?.key ?? null
 }
+
+type Course = ReturnType<typeof buildCourses>[number]
+type Chapter = Course['sections'][number]['chapters'][number]
+
+/** Where a learner stands on a course; see pathProgress. */
+interface PathProgress {
+  current: LessonSummary | null
+  locked: Set<string>
+}
+
+/**
+ * Where a learner is on a course: the first lesson not done, in path order,
+ * and which lessons are locked behind it.
+ *
+ * Lessons open in order, one after another, so the plan is followed as it
+ * is laid out: everything after the first lesson not done, that is not done
+ * itself, waits. A lesson already done stays open wherever it is, to look
+ * back at. A chapter's checkpoint opens once its lessons are done.
+ */
+export function pathProgress(course: Course | null | undefined): PathProgress {
+  const lessons = course?.sections.flatMap(s => s.chapters.flatMap(c => c.lessons)) ?? []
+  const first = lessons.findIndex(l => !isDone(l))
+  if (first === -1)
+    return { current: null, locked: new Set() }
+  return {
+    current: lessons[first] ?? null,
+    locked: new Set(lessons.slice(first + 1).filter(l => !isDone(l)).map(l => l.slug))
+  }
+}
+
+/** A chapter's checkpoint waits until every lesson in the chapter is done. */
+export function checkpointLocked(chapter: Chapter): boolean {
+  return chapter.completed < chapter.lessons.length
+}
+
+/**
+ * The lesson to go to after `slug`: the first not done on its own course, as
+ * Home opens on, or null when that is `slug` itself or the course is done.
+ */
+export function nextInCourse(courses: Course[], slug: string): Pick<LessonSummary, 'slug' | 'title'> | null {
+  const course = courses.find(c => c.sections.some(s => s.chapters.some(ch => ch.lessons.some(l => l.slug === slug))))
+  const next = pathProgress(course).current
+  return next && next.slug !== slug ? { slug: next.slug, title: next.title } : null
+}

@@ -5,12 +5,11 @@ import type { buildCourses } from '@/lib/course-path'
 
 import BottomSheet from '@/components/ui/bottom-sheet.vue'
 import { ROUTES } from '@/constants'
-import { useLanguageStore } from '@/store/language'
 
 /**
  * Choose your course: the writing system, then each level's grammar, then
  * the words and kanji, which come through their own daily queue rather than
- * a path. The language itself is chosen here too, when there is more than one.
+ * a path. The language is chosen in its own sheet (language-sheet.vue).
  */
 interface Props {
   open: boolean
@@ -21,9 +20,6 @@ interface Props {
 defineProps<Props>()
 
 const emit = defineEmits<{ close: [], select: [key: string] }>()
-
-// ============ Stores ============
-const lang = useLanguageStore()
 
 // ============ Constants ============
 /** A colour per course badge, so a level is recognised before it is read. */
@@ -55,25 +51,6 @@ function chapterCount(course: ReturnType<typeof buildCourses>[number]): number {
       <p class="text-center text-base font-semibold">
         Course
       </p>
-    </template>
-
-    <template v-if="lang.hasChoice">
-      <p class="mt-2 text-sm font-semibold">
-        Language
-      </p>
-      <div class="mt-2 flex flex-wrap gap-2">
-        <button
-          v-for="l in lang.languages"
-          :key="l.code"
-          type="button"
-          class="rounded-full border px-4 py-2 text-sm transition"
-          :class="l.code === lang.code ? 'border-[var(--color-primary)] text-[var(--color-primary)]' : 'border-[var(--color-border)]'"
-          :disabled="l.itemCount === 0"
-          @click="lang.select(l.code)"
-        >
-          {{ l.nativeName }}
-        </button>
-      </div>
     </template>
 
     <p class="mt-3 text-[var(--color-muted)]">

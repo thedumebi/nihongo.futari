@@ -39,7 +39,6 @@ export const ROUTES = {
   GAME_VERB_FORMS: '/games/verb-forms',
   GAME_PARTICLES: '/games/particles',
   SPEAK_SESSION: (code: string) => `/speak/${encodeURIComponent(code)}`,
-  STUDY_SESSION: '/study/session',
   /** The list of what is due, as opposed to a session that hands it over one card at a time. */
   DUE: '/due',
   PROGRESS: '/progress',
@@ -51,9 +50,7 @@ export const ROUTES = {
 
   // Browse / reference, decoupled from the study path
   DICTIONARY: '/dictionary',
-  KANJI: '/kanji',
   KANJI_DETAIL: (character: string) => `/kanji/${encodeURIComponent(character)}`,
-  WORDS: '/words',
   WORD_DETAIL: (id: string) => `/words/${id}`,
   LESSONS: '/lessons',
   LESSON_DETAIL: (slug: string) => `/lessons/${slug}`,
@@ -81,10 +78,6 @@ export const ROUTES = {
   UNSUBSCRIBE: '/unsubscribe',
   ADMIN_REVIEW_QUEUE: '/admin/review-queue',
   ADMIN_CELEBRATIONS: '/admin/celebrations',
-  ADMIN_GRAMMAR: '/admin/grammar',
-  ADMIN_GRAMMAR_EDIT: (id: string) => `/admin/grammar/${id}/edit`,
-  ADMIN_WORDS: '/admin/words',
-  ADMIN_USERS: '/admin/users',
 
   NOT_FOUND: '/:catchAll(.*)'
 } as const

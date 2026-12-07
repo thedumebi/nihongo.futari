@@ -295,6 +295,27 @@
       "when": 1796652653998,
       "tag": "0041_magenta_dracula",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796658100566,
+      "tag": "0042_flowery_mad_thinker",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796658124329,
+      "tag": "0043_supreme_abomination",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796660176886,
+      "tag": "0044_yummy_infant_terrible",
+      "breakpoints": true
     }
   ]
 }

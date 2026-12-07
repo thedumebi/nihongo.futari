@@ -2,7 +2,7 @@
 import type { LeagueView } from '@nihongo/shared/types'
 
 import { LEAGUE_TIERS } from '@nihongo/shared/constants'
-import { ChevronDown, ChevronRight, ChevronUp, Users } from 'lucide-vue-next'
+import { ChevronDown, ChevronUp } from 'lucide-vue-next'
 import { DateTime } from 'luxon'
 import { computed, onMounted, ref } from 'vue'
 
@@ -180,20 +180,6 @@ onMounted(async () => {
             </template>
           </ol>
         </template>
-
-        <router-link
-          :to="ROUTES.FRIENDS"
-          class="mt-10 flex items-center gap-3 rounded-2xl border border-[var(--color-border)] p-4 transition hover:border-[var(--color-primary)]"
-        >
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-cloud)] text-[var(--color-primary)]">
-            <Users class="h-5 w-5" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block font-semibold">Study with friends</span>
-            <span class="block text-sm text-[var(--color-muted)]">Add a friend by code, and see who studied today.</span>
-          </span>
-          <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
-        </router-link>
       </template>
     </div>
   </AppShell>

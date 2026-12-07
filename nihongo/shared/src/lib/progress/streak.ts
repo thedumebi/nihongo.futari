@@ -1,4 +1,7 @@
 import type { Streak } from '@/types/progress.js'
+import type { StreakGoal } from '@/types/user-progress.js'
+
+import { STREAK_GOALS } from '@/constants/endpoints.js'
 
 import { daysBetween } from './study-day.js'
 
@@ -16,6 +19,8 @@ export interface StreakOptions {
 /** Freeze earning, unless told otherwise: one per week of study, two at most. */
 export const FREEZE_EARN_EVERY = 7
 export const FREEZE_CAP = 2
+/** XP for reaching a streak goal: ten a day of the goal, once per run. */
+export const STREAK_GOAL_XP_PER_DAY = 10
 
 /**
  * Compute a streak from the set of days the user actually studied.
@@ -142,4 +147,47 @@ export function dayLongestReached(studyDates: readonly string[], length: number,
       return dates[i]!
   }
   return null
+}
+
+/**
+ * The study day a streak goal was reached in the current run, or null if it
+ * has not been (or there is no goal).
+ *
+ * Fixed for the whole run, which is what makes it a safe key for the goal's
+ * one-off reward: the run's first day does not move as days are added to its
+ * end. Bridged days count toward the streak, so a run is unbroken calendar
+ * days ending on the last study day, or on yesterday when freezes carried it
+ * over a gap (today is never counted before it is studied).
+ */
+export function streakGoalReachedOn(streak: Pick<Streak, 'currentStreak' | 'lastActiveDate'>, goal: StreakGoal | null, today: string): string | null {
+  if (!goal || !streak.lastActiveDate || streak.currentStreak < goal)
+    return null
+  const end = daysBetween(streak.lastActiveDate, today) <= 1 ? streak.lastActiveDate : addDays(today, -1)
+  const start = addDays(end, -(streak.currentStreak - 1))
+  return addDays(start, goal - 1)
+}
+
+/**
+ * What a reminder says about the streak, aimed at the goal while one is set
+ * and still ahead; otherwise the plain count, or null when there is no streak
+ * worth naming.
+ */
+export function streakReminderTitle(currentStreak: number, goal: StreakGoal | null): string | null {
+  if (goal && currentStreak < goal) {
+    const left = goal - currentStreak
+    return currentStreak === 0
+      ? `Start your ${goal}-day goal today`
+      : `${left} ${left === 1 ? 'day' : 'days'} to your ${goal}-day goal`
+  }
+  return currentStreak > 1 ? `${currentStreak}-day streak` : null
+}
+
+/** A stored goal read back as one of the goals offered, or null for none (or anything else). */
+export function asStreakGoal(value: number | null | undefined): StreakGoal | null {
+  return STREAK_GOALS.find(g => g === value) ?? null
+}
+
+/** How far a streak is towards its goal, as a whole percent, capped at 100. */
+export function goalProgressPercent(currentStreak: number, goal: StreakGoal | null): number {
+  return goal ? Math.min(100, Math.round(currentStreak / goal * 100)) : 0
 }

@@ -2,7 +2,7 @@ import type { LessonListResponse, LessonSummary } from '@nihongo/shared/types'
 
 import { describe, expect, it } from 'vitest'
 
-import { buildCourses, CHAPTER_SIZE, checkpointRef, defaultCourse, KANA_COURSE } from './course-path'
+import { buildCourses, CHAPTER_SIZE, checkpointLocked, checkpointRef, defaultCourse, KANA_COURSE, nextInCourse, pathProgress } from './course-path'
 
 function lesson(slug: string, status: LessonSummary['status'] = 'not-started'): LessonSummary {
   return { slug, title: slug, meaningShort: '', exampleCount: 1, questionCount: 3, status, score: null }
@@ -74,5 +74,53 @@ describe('defaultCourse', () => {
 
   it('falls back to the first unfinished course', () => {
     expect(defaultCourse(buildCourses(list()), null)).toBe(KANA_COURSE)
+  })
+})
+
+describe('pathProgress', () => {
+  function course(statuses: LessonSummary['status'][]) {
+    const lessons = statuses.map((s, i) => lesson(`l${i}`, s))
+    return buildCourses({
+      levels: [{ level: 'N5', total: lessons.length, completed: 0, groups: [{ code: 'particle', title: 'Particles', imageUrl: null, lessons }] }],
+      next: null,
+      checkpoints: []
+    }).find(c => c.key === 'N5')
+  }
+
+  it('puts the learner at the first lesson not done, even with later ones done', () => {
+    // Done in a later chapter, not in the first: the first chapter is where they are.
+    const statuses: LessonSummary['status'][] = Array.from({ length: CHAPTER_SIZE * 2 }, () => 'not-started')
+    statuses[0] = 'learned'
+    statuses[CHAPTER_SIZE + 3] = 'learned'
+    const { current } = pathProgress(course(statuses))
+    expect(current?.slug).toBe('l1')
+  })
+
+  it('locks every lesson after the current one that is not done, and leaves done ones open', () => {
+    const { current, locked } = pathProgress(course(['learned', 'seen', 'not-started', 'learned', 'not-started']))
+    expect(current?.slug).toBe('l1')
+    expect([...locked]).toEqual(['l2', 'l4'])
+  })
+
+  it('locks nothing once the course is finished', () => {
+    const { current, locked } = pathProgress(course(['learned', 'known']))
+    expect(current).toBeNull()
+    expect(locked.size).toBe(0)
+  })
+
+  it('locks a checkpoint until its whole chapter is done', () => {
+    const open = course(['learned', 'known'])!.sections[0]!.chapters[0]!
+    const shut = course(['learned', 'seen'])!.sections[0]!.chapters[0]!
+    expect(checkpointLocked(open)).toBe(false)
+    expect(checkpointLocked(shut)).toBe(true)
+  })
+
+  it('sends a finished lesson on to the first one still not done, not to the next in line', () => {
+    const c = course(['seen', 'learned', 'not-started'])!
+    // l1 is done already; after it, the learner goes back to l0.
+    expect(nextInCourse([c], 'l1')).toEqual({ slug: 'l0', title: 'l0' })
+    // Finishing the current lesson itself has nothing new to point at until the list reloads.
+    expect(nextInCourse([c], 'l0')).toBeNull()
+    expect(nextInCourse([c], 'missing')).toBeNull()
   })
 })

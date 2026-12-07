@@ -1,4 +1,4 @@
-import type { ReminderRunResult } from '@nihongo/shared/types'
+import type { ReminderRunResult, StreakGoal } from '@nihongo/shared/types'
 
 import { pino } from '@nihongo/shared'
 import { GAMES_ROUTES, ROUTE_BASE_PATHS } from '@nihongo/shared/constants'
@@ -13,7 +13,7 @@ import {
 } from '@nihongo/shared/db/schema'
 import SendMail from '@nihongo/shared/emails'
 import env from '@nihongo/shared/env'
-import { DEFAULT_DAY_BOUNDARY_HOUR, shouldSendDueAlert, studyDateFor } from '@nihongo/shared/lib'
+import { asStreakGoal, DEFAULT_DAY_BOUNDARY_HOUR, shouldSendDueAlert, streakReminderTitle, studyDateFor } from '@nihongo/shared/lib'
 import { and, desc, eq, gte, inArray, or, sql } from 'drizzle-orm'
 import { DateTime } from 'luxon'
 
@@ -50,6 +50,8 @@ interface Candidate {
   emailEnabled: boolean
   pushEnabled: boolean
   languageId: string | null
+  /** The streak goal, which the reminder counts down to while it is ahead. */
+  streakGoal: StreakGoal | null
 }
 
 async function findCandidates(): Promise<Candidate[]> {
@@ -64,6 +66,7 @@ async function findCandidates(): Promise<Candidate[]> {
       reminderMinute: userSettings.reminderMinute,
       emailEnabled: userSettings.reminderEmailEnabled,
       pushEnabled: userSettings.reminderPushEnabled,
+      streakGoal: userSettings.streakGoal,
       // Which language to count, resolved in SQL because none of the obvious
       // answers is reliable on its own.
       //
@@ -97,7 +100,8 @@ async function findCandidates(): Promise<Candidate[]> {
     name: r.name,
     dayBoundaryHour: r.dayBoundaryHour ?? DEFAULT_DAY_BOUNDARY_HOUR,
     reminderHour: r.reminderHour ?? 19,
-    reminderMinute: r.reminderMinute ?? 0
+    reminderMinute: r.reminderMinute ?? 0,
+    streakGoal: asStreakGoal(r.streakGoal)
   }))
 }
 
@@ -242,6 +246,8 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
     // the reminder said "29-day streak" every day to someone who had stopped.
     // Read only when something will quote it.
     const streak = c.emailEnabled || (c.pushEnabled && pushConfigured()) ? await currentStreakOf(c.userId) : 0
+    // Counts down to the streak goal while one is ahead, on both channels.
+    const headline = streakReminderTitle(streak, c.streakGoal) ?? 'Time to study'
 
     if (c.emailEnabled) {
       try {
@@ -250,6 +256,7 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
           name,
           dueCount: due.items,
           streak,
+          headline,
           url: `${env.FRONTEND_URL.replace(/\/$/, '')}${reminderPath(due.items)}`
         })
         emailed++
@@ -263,7 +270,7 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
 
     if (c.pushEnabled && pushConfigured()) {
       const outcome = await pushToUser(c.userId, {
-        title: streak > 1 ? `${streak}-day streak` : 'Time to study',
+        title: headline,
         // A cleared queue still gets a nudge, so this cannot assume there is
         // anything due — "0 cards are waiting" is worse than staying silent.
         body: due.items > 0
@@ -475,7 +482,8 @@ export async function pushEvent(userId: string, kind: string, dedupeKey: string,
  * The timed nudges besides the daily reminder, each to whoever has that
  * channel on for reminders:
  *
- * - **streak at risk** (push and email): 20:00 local, a streak of 3+ days,
+ * - **streak at risk** (push and email): 20:00 local, a streak of 3+ days
+ *   (any streak at all while a streak goal is still ahead),
  *   nothing studied today, and no earned freeze that would cover the day
  *   anyway. Once a day.
  * - **ghost alert** (push and email): Saturday morning, when 5+ cards keep
@@ -505,7 +513,8 @@ export async function runNudges(now = new Date()): Promise<ReminderRunResult> {
       reminderHour: userSettings.reminderHour,
       reminderMinute: userSettings.reminderMinute,
       pushEnabled: userSettings.reminderPushEnabled,
-      emailEnabled: userSettings.reminderEmailEnabled
+      emailEnabled: userSettings.reminderEmailEnabled,
+      streakGoal: userSettings.streakGoal
     })
     .from(users)
     .innerJoin(userSettings, eq(userSettings.userId, users.id))
@@ -563,9 +572,14 @@ export async function runNudges(now = new Date()): Promise<ReminderRunResult> {
       })
       // A copy: the array is the request's shared memo.
       const [streak] = [...streaks].sort((a, b) => b.currentStreak - a.currentStreak)
-      if (streak && streak.currentStreak >= STREAK_RISK_MIN && streak.freezeCount === 0 && !(await studiedToday(r.userId, streak.languageId, now))) {
+      // A goal still ahead makes even a one-day streak worth keeping: the
+      // learner said they want to reach it, so the nudge counts down to it.
+      const goal = asStreakGoal(r.streakGoal)
+      const goalTitle = streak && goal && streak.currentStreak < goal ? streakReminderTitle(streak.currentStreak, goal) : null
+      const atRiskFrom = goalTitle ? 1 : STREAK_RISK_MIN
+      if (streak && streak.currentStreak >= atRiskFrom && streak.freezeCount === 0 && !(await studiedToday(r.userId, streak.languageId, now))) {
         await send(r, 'streak-risk', `${r.userId}:streak-risk:${localDate}`, {
-          title: `Keep your ${streak.currentStreak}-day streak`,
+          title: goalTitle ?? `Keep your ${streak.currentStreak}-day streak`,
           body: 'nothing is studied yet today. A few reviews or one Speak session keeps it going.',
           cta: 'Open today',
           url: ROUTE_BASE_PATHS.TODAY

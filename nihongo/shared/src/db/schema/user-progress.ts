@@ -1,17 +1,20 @@
 import { relations, sql } from 'drizzle-orm'
 import {
   boolean,
+  check,
   date,
   index,
   integer,
   jsonb,
   numeric,
   primaryKey,
+  smallint,
   text,
   timestamp,
   uniqueIndex
 } from 'drizzle-orm/pg-core'
 
+import { STREAK_GOALS } from '../../constants/endpoints.js'
 import { users } from './auth.js'
 import { primaryId, timestamps } from './columns.js'
 import { kanji } from './kanji.js'
@@ -54,6 +57,17 @@ export const userSettings = learnerSchema.table('user_settings', {
    * learner sees their name or XP.
    */
   leaguesEnabled: boolean('leagues_enabled').notNull().default(true),
+  /**
+   * The streak the learner has committed to reaching, in days (3, 7 or 14),
+   * or null when they have not set one. Shown on the streak page with how
+   * far along they are.
+   */
+  streakGoal: smallint('streak_goal'),
+  /**
+   * When the goal was chosen. Only a goal reached after it was chosen earns
+   * its reward: choosing 3 days on a 14-day streak is not reaching it.
+   */
+  streakGoalSetAt: timestamp('streak_goal_set_at'),
   audioSpeed: numeric('audio_speed', { precision: 3, scale: 2 }).notNull().default('1.00'),
   theme: text('theme').notNull().default('system'),
   /**
@@ -109,7 +123,9 @@ export const userSettings = learnerSchema.table('user_settings', {
   /** When they put the first-week guide away; null while it is on Today. */
   guideDismissedAt: timestamp('guide_dismissed_at'),
   ...timestamps
-})
+}, t => ({
+  streakGoalOffered: check('user_settings_streak_goal_offered', sql`${t.streakGoal} is null or ${t.streakGoal} in (${sql.raw(STREAK_GOALS.join(', '))})`)
+}))
 
 export const userLanguages = learnerSchema.table('user_languages', {
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),

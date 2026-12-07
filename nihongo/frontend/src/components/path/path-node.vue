@@ -2,8 +2,9 @@
 import type { LessonSummary } from '@nihongo/shared/types'
 
 import { KANA_LESSON_PREFIX } from '@nihongo/shared/constants'
-import { Check } from 'lucide-vue-next'
+import { Check, Lock } from 'lucide-vue-next'
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 
 import { ROUTES } from '@/constants'
 import { spotFor } from '@/lib/spots'
@@ -25,9 +26,13 @@ interface Props {
   joinAbove?: boolean
   /** The line below leads on to more. */
   joinBelow?: boolean
+  /** Waits for the lessons before it: shown, not opened. */
+  locked?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), { current: false, joinAbove: true, joinBelow: true })
+const props = withDefaults(defineProps<Props>(), { current: false, joinAbove: true, joinBelow: true, locked: false })
+
+const emit = defineEmits<{ blocked: [] }>()
 
 // ============ Computed Properties ============
 const done = computed(() => props.lesson.status === 'learned' || props.lesson.status === 'known')
@@ -52,10 +57,14 @@ const ring = computed(() => {
 </script>
 
 <template>
-  <router-link
+  <!-- A locked lesson is a button that says why, not a link that opens it. -->
+  <component
+    :is="locked ? 'button' : RouterLink"
     :id="current ? 'path-current' : undefined"
-    :to="ROUTES.LESSON_DETAIL(lesson.slug)"
-    class="group relative flex items-center gap-4 py-3"
+    v-bind="locked ? { 'type': 'button', 'aria-disabled': 'true' } : { to: ROUTES.LESSON_DETAIL(lesson.slug) }"
+    class="group relative flex w-full items-center gap-4 py-3 text-left"
+    :class="locked ? 'cursor-default' : ''"
+    @click="locked && emit('blocked')"
   >
     <!-- The line that strings the lessons together. -->
     <span
@@ -89,9 +98,16 @@ const ring = computed(() => {
       >
         <Check class="h-3 w-3" :stroke-width="3.5" />
       </span>
+      <span
+        v-else-if="locked"
+        class="absolute -bottom-1.5 left-1/2 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[var(--color-bg)] bg-[var(--color-locked)] text-[var(--color-muted)]"
+        aria-label="Locked"
+      >
+        <Lock class="h-2.5 w-2.5" :stroke-width="3" />
+      </span>
     </span>
 
-    <span class="min-w-0 flex-1">
+    <span class="min-w-0 flex-1" :class="locked ? 'opacity-55' : ''">
       <span class="block text-lg font-semibold leading-snug" style="font-family: var(--font-jp)">{{ lesson.title }}</span>
       <span v-if="subtitle" class="block truncate text-sm text-[var(--color-muted)]">{{ subtitle }}</span>
     </span>
@@ -99,5 +115,5 @@ const ring = computed(() => {
       v-if="current"
       class="shrink-0 rounded-full bg-[var(--color-primary)] px-3 py-1 text-sm font-semibold text-[var(--btn-text)]"
     >{{ lesson.status === 'seen' ? 'Continue' : 'Start' }}</span>
-  </router-link>
+  </component>
 </template>

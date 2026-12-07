@@ -21,7 +21,7 @@ import {
   userXp,
   xpEvents
 } from '@nihongo/shared/db/schema'
-import { aggregateReviews, cardTotals, computeStreak, DEFAULT_DAY_BOUNDARY_HOUR, QUEST_XP, questProgress, QUESTS_FROM, questsFor, replay, reviewGoal, studyDateFor, studyDayRange, xpToLevel } from '@nihongo/shared/lib'
+import { aggregateReviews, asStreakGoal, cardTotals, computeStreak, DEFAULT_DAY_BOUNDARY_HOUR, QUEST_XP, questProgress, QUESTS_FROM, questsFor, replay, reviewGoal, STREAK_GOAL_XP_PER_DAY, streakGoalReachedOn, studyDateFor, studyDayRange, xpToLevel } from '@nihongo/shared/lib'
 import { and, eq, getTableColumns, gte, inArray, isNull, lt, sql } from 'drizzle-orm'
 import { DateTime } from 'luxon'
 
@@ -246,6 +246,25 @@ export async function recomputeHabit(userId: string, languageId: string, days: I
       .onConflictDoNothing()
   }
 
+  const { streak, studyDates, freezesAvailable } = await persistStreak(userId, languageId, timezone, dayBoundaryHour)
+
+  // Reaching the streak goal pays once per run: keyed by the goal and the
+  // day the run reached it, which stays fixed however long the run goes on,
+  // so a replay, a rebuild or choosing the same goal again never pays twice.
+  // Only a goal reached on or after the day it was chosen pays: choosing 3
+  // days on a 14-day streak is not reaching it. The goal is read from the
+  // profile the request already holds, so this costs no extra query.
+  const { settings } = await learnerProfile(userId)
+  const goal = asStreakGoal(settings?.streakGoal)
+  const reachedOn = streakGoalReachedOn(streak, goal, today)
+  const setOn = settings?.streakGoalSetAt ? studyDateFor(settings.streakGoalSetAt, timezone, dayBoundaryHour) : null
+  if (goal && reachedOn && setOn && reachedOn >= setOn) {
+    await db
+      .insert(xpEvents)
+      .values({ userId, languageId, source: 'streak-goal', refId: `${goal}:${reachedOn}`, amount: goal * STREAK_GOAL_XP_PER_DAY })
+      .onConflictDoNothing()
+  }
+
   // user_xp is a cache of the sum, recomputed rather than incremented.
   const [totals] = await db
     .select({ total: sql<number>`coalesce(sum(${xpEvents.amount}), 0)`.mapWith(Number) })
@@ -261,7 +280,6 @@ export async function recomputeHabit(userId: string, languageId: string, days: I
       set: { totalXp, level: xpToLevel(totalXp), updatedAt: new Date() }
     })
 
-  const { streak, studyDates, freezesAvailable } = await persistStreak(userId, languageId, timezone, dayBoundaryHour)
   // Past days arriving can move an unlock earlier.
   await recomputeAchievements(userId, languageId, { studyDates, freezesAvailable, timezone, dayBoundaryHour }, { redate: [...days].some(d => d < today) })
   // XP earned this week puts the learner into this week's league. A failure

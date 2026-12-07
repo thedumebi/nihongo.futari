@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { computeStreak, dayLongestReached } from './streak.js'
+import { asStreakGoal, computeStreak, dayLongestReached, goalProgressPercent, streakGoalReachedOn, streakReminderTitle } from './streak.js'
 import { daysBetween, nextDate, studyDateFor, studyDayRange } from './study-day.js'
 
 describe('computeStreak — basics', () => {
@@ -274,5 +274,59 @@ describe('computeStreak — earned freezes', () => {
     const filled = [...gappy, '2026-03-08']
     expect(computeStreak(gappy, { today: '2026-03-10' }).freezesRemaining).toBe(0)
     expect(computeStreak(filled, { today: '2026-03-10' }).freezesRemaining).toBe(1)
+  })
+})
+
+describe('streakGoalReachedOn', () => {
+  const run = (dates: string[], today: string, freezesAvailable = 0) => computeStreak(dates, { today, freezesAvailable })
+
+  it('is the day the run hit the goal, and stays that day as the run goes on', () => {
+    const dates = ['2026-03-01', '2026-03-02', '2026-03-03', '2026-03-04']
+    expect(streakGoalReachedOn(run(dates.slice(0, 3), '2026-03-03'), 3, '2026-03-03')).toBe('2026-03-03')
+    expect(streakGoalReachedOn(run(dates, '2026-03-04'), 3, '2026-03-04')).toBe('2026-03-03')
+    // The next morning, before studying: the run ends yesterday, same answer.
+    expect(streakGoalReachedOn(run(dates, '2026-03-05'), 3, '2026-03-05')).toBe('2026-03-03')
+  })
+
+  it('stays put when a freeze carries the run over a gap', () => {
+    const dates = ['2026-03-01', '2026-03-02', '2026-03-03']
+    // The 4th is missed; on the 5th, before study, a freeze bridges it.
+    const bridged = run(dates, '2026-03-05', 1)
+    expect(bridged.currentStreak).toBe(4)
+    expect(streakGoalReachedOn(bridged, 3, '2026-03-05')).toBe('2026-03-03')
+  })
+
+  it('is null short of the goal, or with none', () => {
+    const r = run(['2026-03-01', '2026-03-02'], '2026-03-02')
+    expect(streakGoalReachedOn(r, 3, '2026-03-02')).toBeNull()
+    expect(streakGoalReachedOn(r, null, '2026-03-02')).toBeNull()
+  })
+})
+
+describe('streakReminderTitle', () => {
+  it('counts down to a goal still ahead', () => {
+    expect(streakReminderTitle(4, 7)).toBe('3 days to your 7-day goal')
+    expect(streakReminderTitle(6, 7)).toBe('1 day to your 7-day goal')
+    expect(streakReminderTitle(0, 3)).toBe('Start your 3-day goal today')
+  })
+
+  it('names the streak once the goal is reached, or with no goal', () => {
+    expect(streakReminderTitle(9, 7)).toBe('9-day streak')
+    expect(streakReminderTitle(5, null)).toBe('5-day streak')
+    expect(streakReminderTitle(1, null)).toBeNull()
+  })
+})
+
+describe('asStreakGoal and goalProgressPercent', () => {
+  it('reads back only an offered goal', () => {
+    expect(asStreakGoal(7)).toBe(7)
+    expect(asStreakGoal(5)).toBeNull()
+    expect(asStreakGoal(null)).toBeNull()
+  })
+
+  it('measures the streak against the goal, capped at done', () => {
+    expect(goalProgressPercent(2, 7)).toBe(29)
+    expect(goalProgressPercent(20, 14)).toBe(100)
+    expect(goalProgressPercent(5, null)).toBe(0)
   })
 })
