@@ -3,13 +3,14 @@ import type { FuriganaMode } from '@nihongo/shared/constants'
 import type { SpeakStepView, WordGloss } from '@nihongo/shared/types'
 
 import { thinkingTimeMs } from '@nihongo/shared/lib'
-import { Check, Pause, Play, RotateCcw, SkipBack, Volume2, X } from 'lucide-vue-next'
+import { Pause, Play, RotateCcw, SkipBack, Volume2 } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 import TokenLine from '@/components/ja/token-line.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
+import SelfCheck from '@/components/session/self-check.vue'
 import TeacherLine from '@/components/speak/teacher-line.vue'
-import Button from '@/components/ui/button.vue'
 import { recordAnswer, releaseCelebration } from '@/composables/use-answer-streak'
 import { playAudio, playAudioQueue, prefetchAudio, stopAudio } from '@/composables/use-audio'
 
@@ -68,6 +69,14 @@ const isRetry = computed(() => step.value !== null && position.value >= props.st
 const prompts = computed(() => props.steps.filter(s => s.kind === 'prompt').length)
 const progress = computed(() => Math.min(1, position.value / order.value.length))
 /** The whole pause for this answer at the CURRENT setting — not the one it started with. */
+// The lit button in the control bar: what the learner does next, if anything.
+const wayOn = computed(() => {
+  if (phase.value === 'explain' || phase.value === 'narrate')
+    return { label: 'Next', act: next }
+  if (phase.value === 'asking' || phase.value === 'thinking')
+    return { label: 'Show answer', act: reveal }
+  return null
+})
 const thinkMs = computed(() => thinkingTimeMs(step.value?.reading ?? '', props.thinkScale))
 
 // ============ Watchers ============
@@ -298,9 +307,54 @@ defineExpose({ restart, prompts })
           Show the English
         </button>
       </div>
+    </div>
 
-      <div v-if="phase === 'answer' && step.text" class="mt-8 text-center">
-        <p class="text-2xl leading-[2.2] sm:text-3xl">
+    <!-- The controls float along the bottom in one pane of glass, as the tab
+         bar does on the other pages, with the way on lit inside it. The
+         spacer keeps the end of the page clear of it. -->
+    <div v-if="phase !== 'done'" class="h-24" aria-hidden="true" />
+    <nav
+      v-if="phase !== 'done'"
+      class="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+      aria-label="Session controls"
+    >
+      <div class="liquid-glass pointer-events-auto mx-auto flex max-w-md items-center gap-0.5 rounded-full p-1.5">
+        <button type="button" class="liquid-glass-icon" aria-label="Previous" :disabled="position === 0" @click="previous">
+          <SkipBack class="h-5 w-5" />
+        </button>
+        <button type="button" class="liquid-glass-icon" aria-label="Hear it again" @click="replay">
+          <Volume2 class="h-5 w-5" />
+        </button>
+        <button
+          v-if="phase === 'thinking'"
+          type="button"
+          class="liquid-glass-icon"
+          :aria-label="held ? 'Carry on the countdown' : 'Pause the countdown'"
+          @click="toggleHold"
+        >
+          <Play v-if="held" class="h-5 w-5" />
+          <Pause v-else class="h-5 w-5" />
+        </button>
+        <button
+          v-if="wayOn"
+          type="button"
+          class="liquid-glass-option liquid-glass-pill flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 font-semibold text-[var(--color-text)]"
+          @click="wayOn.act"
+        >
+          {{ wayOn.label }}
+        </button>
+        <span v-else class="flex-1" />
+        <button type="button" class="liquid-glass-icon" aria-label="Start the session again" @click="restart">
+          <RotateCcw class="h-5 w-5" />
+        </button>
+      </div>
+    </nav>
+
+    <!-- The answer comes up on the same card as every other answer, neutral,
+         since the learner is the one who grades it. -->
+    <FeedbackPanel v-if="phase === 'answer' && step" :correct="null" :enter-continues="false">
+      <div v-if="step.text" class="pb-1 text-center">
+        <p class="text-2xl leading-[2.2]">
           <TokenLine
             :tokens="step.tokens"
             :text="step.text"
@@ -311,51 +365,22 @@ defineExpose({ restart, prompts })
             @pick="onPick"
           />
         </p>
-        <p v-if="step.note" class="mt-3 text-sm text-[var(--color-muted)]">
+        <p v-if="step.note" class="mt-2 text-sm text-[var(--color-muted)]">
           {{ step.note }}
         </p>
-      </div>
-    </div>
-
-    <div v-if="phase !== 'done'" class="mt-6 flex flex-wrap items-center justify-center gap-3">
-      <Button variant="ghost" round aria-label="Previous" :disabled="position === 0" @click="previous">
-        <SkipBack class="h-5 w-5" />
-      </Button>
-      <Button variant="ghost" round aria-label="Hear it again" @click="replay">
-        <Volume2 class="h-5 w-5" />
-      </Button>
-      <Button v-if="phase === 'explain' || phase === 'narrate'" @click="next">
-        Next
-      </Button>
-      <template v-else-if="phase === 'asking' || phase === 'thinking'">
-        <Button
-          v-if="phase === 'thinking'"
-          variant="ghost"
-          round
-          :aria-label="held ? 'Carry on the countdown' : 'Pause the countdown'"
-          @click="toggleHold"
+        <button
+          type="button"
+          class="mx-auto mt-3 flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-[var(--color-muted)] transition hover:text-[var(--color-text)]"
+          @click="replay"
         >
-          <Play v-if="held" class="h-5 w-5" />
-          <Pause v-else class="h-5 w-5" />
-        </Button>
-        <Button @click="reveal">
-          Show answer
-        </Button>
+          <Volume2 class="h-4 w-4" />
+          Hear it again
+        </button>
+      </div>
+      <template #actions>
+        <SelfCheck @answer="answer" />
       </template>
-      <template v-else-if="phase === 'answer'">
-        <Button variant="ghost" @click="answer(false)">
-          <X class="h-4 w-4" />
-          Not quite
-        </Button>
-        <Button @click="answer(true)">
-          <Check class="h-4 w-4" />
-          Got it
-        </Button>
-      </template>
-      <Button variant="ghost" round aria-label="Start the session again" @click="restart">
-        <RotateCcw class="h-5 w-5" />
-      </Button>
-    </div>
+    </FeedbackPanel>
 
     <WordMeaning v-if="word" :word="word" @close="onPick(null)" />
   </div>

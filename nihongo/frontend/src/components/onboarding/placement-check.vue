@@ -86,8 +86,8 @@ function next() {
           :class="picked === null
             ? 'border-[var(--color-border)] hover:border-[var(--color-text)]'
             : c === question.answer
-              ? 'border-[var(--color-success)] text-[var(--color-success)]'
-              : c === picked ? 'border-[var(--color-danger)] text-[var(--color-danger)]' : 'border-[var(--color-border)] opacity-50'"
+              ? 'border-[var(--color-correct)] text-[var(--color-correct)]'
+              : c === picked ? 'border-[var(--color-incorrect)] text-[var(--color-incorrect)]' : 'border-[var(--color-border)] opacity-50'"
           :disabled="picked !== null"
           @click="answer(c)"
         >

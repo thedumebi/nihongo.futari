@@ -92,7 +92,7 @@ function shown(r: number, c: number): string {
             class="text-2xl sm:text-3xl"
             :class="[
               isCursor(r, c) && pending ? 'text-base text-[var(--color-muted)] sm:text-lg' : '',
-              isWrong(r, c) ? 'text-[var(--color-danger)] line-through decoration-2' : '',
+              isWrong(r, c) ? 'text-[var(--color-incorrect)] line-through decoration-2' : '',
               revealed.has(`${r}:${c}`) ? 'text-[var(--color-accent)]' : '',
             ]"
             style="font-family: var(--font-jp)"

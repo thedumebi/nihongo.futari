@@ -36,8 +36,8 @@ const emit = defineEmits<{
       :class="picked === null
         ? 'border-[var(--color-border)] hover:border-[var(--color-text)]'
         : o === answer
-          ? 'border-[var(--color-success)] bg-[var(--color-card)]'
-          : o === picked ? 'border-[var(--color-danger)]' : 'border-[var(--color-border)] opacity-60'"
+          ? 'border-[var(--color-correct)] bg-[var(--color-card)]'
+          : o === picked ? 'border-[var(--color-incorrect)]' : 'border-[var(--color-border)] opacity-60'"
       :disabled="picked !== null"
       @click="emit('pick', o)"
     >

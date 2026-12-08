@@ -175,7 +175,7 @@ function onPick(half: 'before' | 'after', i: number | null) {
           </p>
           <div v-for="r in missed" :key="r.question.id" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
             <p style="font-family: var(--font-jp)">
-              {{ r.question.before }}<span class="font-semibold text-[var(--color-success)]">{{ r.question.answer }}</span>{{ r.question.after }}
+              {{ r.question.before }}<span class="font-semibold text-[var(--color-correct)]">{{ r.question.answer }}</span>{{ r.question.after }}
             </p>
             <p class="mt-1 text-[var(--color-muted)]">
               {{ r.question.note }}

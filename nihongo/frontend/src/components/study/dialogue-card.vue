@@ -7,7 +7,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 import TokenLine from '@/components/ja/token-line.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
-import Button from '@/components/ui/button.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import { recordAnswer, releaseCelebration } from '@/composables/use-answer-streak'
 import { playAudio, playAudioQueue, prefetchAudio, stopAudio } from '@/composables/use-audio'
 
@@ -122,9 +122,18 @@ function choose(reply: Reply) {
     correctCount.value += 1
 }
 
+// Continue stays up while a celebration opens; a second tap must not skip a turn.
+let advancing = false
 async function advance() {
+  if (advancing)
+    return
+  advancing = true
   // Moving on: a celebration the last answer earned opens first, and the next question waits for it.
-  await releaseCelebration()
+  try {
+    await releaseCelebration()
+  } finally {
+    advancing = false
+  }
   chosen.value = null
   picked.value = null
   position.value += 1
@@ -304,34 +313,33 @@ watch(() => props.turns, () => {
 
     <!-- The verdict. This is the part the feature exists for: not "wrong", but
          which mistake and why. -->
-    <div v-else-if="chosen" class="mt-6">
-      <p
-        class="font-semibold"
-        :class="chosen.isCorrect ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'"
-      >
-        {{ chosen.isCorrect ? 'That works.' : 'Not quite.' }}
-      </p>
-      <p v-if="chosen.whyWrong" class="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
-        {{ chosen.whyWrong }}
-      </p>
-      <p v-if="!chosen.isCorrect" class="mt-3 text-sm">
-        <span class="text-[var(--color-muted)]">Say instead:</span>
-        <span class="ml-2">
-          <TokenLine
-            :tokens="current!.replies.find(r => r.isCorrect)!.tokens"
-            :text="current!.replies.find(r => r.isCorrect)!.text"
-            :reading="current!.replies.find(r => r.isCorrect)!.reading"
-            :mode="mode"
-            :selected="selectedOn('say-instead')"
-            @pick="pick('say-instead', current!.replies.find(r => r.isCorrect)!.tokens, $event)"
-          />
-        </span>
-      </p>
-
-      <Button class="mt-5 w-full" variant="primary" @click="advance">
-        {{ position >= turns.length - 1 ? 'Finish' : 'Continue' }}
-      </Button>
-    </div>
+    <FeedbackPanel
+      v-else-if="chosen"
+      :correct="chosen.isCorrect"
+      :title="chosen.isCorrect ? 'That works.' : 'Not quite.'"
+      :continue-label="position >= turns.length - 1 ? 'Finish' : 'Continue'"
+      :enter-continues="false"
+      @continue="advance"
+    >
+      <div v-if="chosen.whyWrong || !chosen.isCorrect" class="pb-1">
+        <p v-if="chosen.whyWrong" class="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
+          {{ chosen.whyWrong }}
+        </p>
+        <p v-if="!chosen.isCorrect" class="mt-3 text-sm">
+          <span class="text-[var(--color-muted)]">Say instead:</span>
+          <span class="ml-2">
+            <TokenLine
+              :tokens="current!.replies.find(r => r.isCorrect)!.tokens"
+              :text="current!.replies.find(r => r.isCorrect)!.text"
+              :reading="current!.replies.find(r => r.isCorrect)!.reading"
+              :mode="mode"
+              :selected="selectedOn('say-instead')"
+              @pick="pick('say-instead', current!.replies.find(r => r.isCorrect)!.tokens, $event)"
+            />
+          </span>
+        </p>
+      </div>
+    </FeedbackPanel>
 
     <!--
       No score here. The card reports its result upward with `finished`, and

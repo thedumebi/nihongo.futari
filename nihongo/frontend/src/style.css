@@ -32,6 +32,13 @@
   /* Checkpoints, tips, a chapter's banner: the drawings' sand. */
   --color-sun: #8f7a55;
   --color-sun-soft: #f2ebdd;
+  /* An answer's verdict on the answer card: go's own blue for right, and its
+     complement, a muted clay, for not quite. Softer than success/danger, which
+     stay for states that must shout (an error, a destructive button). */
+  --color-correct: #3d6b85;
+  --color-incorrect: #a5604a;
+  --color-correct-soft: color-mix(in srgb, var(--color-correct) 12%, transparent);
+  --color-incorrect-soft: color-mix(in srgb, var(--color-incorrect) 12%, transparent);
   /* The streak flower, and anything that celebrates a day kept: the drawings' rose. */
   --color-streak: #c4685a;
   --color-xp: #3d6b85;
@@ -119,6 +126,8 @@
   --color-sun: #d6c3a0;
   --color-sun-soft: rgba(242, 235, 221, 0.1);
   --color-streak: #e8a093;
+  --color-correct: #8fb4c8;
+  --color-incorrect: #e2a58c;
   --color-xp: #8fb4c8;
   --color-heading: #eef2f4;
   --color-doodle: #93a3ad;
@@ -261,7 +270,7 @@ textarea.neu-input {
  * page. Blur is fine here, unlike .glass-card: the bar is small and fixed, so
  * the repaint it costs is a strip, not the whole page. */
 .liquid-glass {
-  background-color: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) var(--glass-tint, 62%), transparent);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -273,7 +282,7 @@ textarea.neu-input {
 }
 
 [data-theme='dark'] .liquid-glass {
-  background-color: color-mix(in srgb, var(--color-bg) 58%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) var(--glass-tint-dark, 58%), transparent);
   border-color: rgba(238, 242, 244, 0.12);
   box-shadow:
     inset 0 1px 0 rgba(238, 242, 244, 0.14),
@@ -282,10 +291,120 @@ textarea.neu-input {
     0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+/* A pane that carries reading, not just icons (the answer card): denser, so
+ * an explanation never competes with what is blurred behind it. */
+.liquid-glass-dense {
+  --glass-tint: 78%;
+  --glass-tint-dark: 76%;
+}
+
+/* Buttons sitting on glass are lenses of their own, not opaque slabs dropped
+ * onto the pane. A secondary one (Hard and Easy on a review, Try again) is
+ * clear glass. */
+.liquid-glass .btn-ghost {
+  border-color: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--color-card) 70%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.liquid-glass .btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-card) 80%, transparent);
+}
+
+[data-theme='dark'] .liquid-glass .btn-ghost {
+  border-color: rgba(238, 242, 244, 0.14);
+  background: rgba(238, 242, 244, 0.08);
+  box-shadow: inset 0 1px 0 rgba(238, 242, 244, 0.1);
+}
+
+[data-theme='dark'] .liquid-glass .btn-ghost:hover {
+  background: rgba(238, 242, 244, 0.14);
+}
+
+/* The way on (Continue, Next, the suggested rating) is lit glass, as the
+ * current tab is in the tab bar: tinted, edged and raised, so it reads as the
+ * strongest thing on the card without a solid slab of colour. */
+.liquid-glass .btn-primary {
+  border-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  background: color-mix(in srgb, var(--color-cloud) 90%, transparent);
+  color: var(--color-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px -6px rgba(47, 72, 88, 0.35);
+}
+
+.liquid-glass .btn-primary:hover {
+  background: var(--color-cloud);
+}
+
+[data-theme='dark'] .liquid-glass .btn-primary {
+  border-color: rgba(238, 242, 244, 0.24);
+  background: rgba(238, 242, 244, 0.16);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 242, 244, 0.18),
+    0 4px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .liquid-glass .btn-primary:hover {
+  background: rgba(238, 242, 244, 0.22);
+}
+
 /* An unlit tab's label: muted, but darker than --color-muted, because at
  * 10px over a translucent bar that grey falls below AA contrast. */
 .liquid-glass-idle {
   color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+
+/* A row of choices on a glass card (a review's Hard, Good and Easy): one
+ * recessed track holding them all, the way the tab bar holds its tabs, with
+ * the suggested choice lit by .liquid-glass-pill inside it. */
+.liquid-glass-track {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  background: color-mix(in srgb, var(--color-card) 60%, transparent);
+  box-shadow: inset 0 1px 2px rgba(47, 72, 88, 0.08);
+}
+
+[data-theme='dark'] .liquid-glass-track {
+  border-color: rgba(238, 242, 244, 0.12);
+  background: rgba(238, 242, 244, 0.05);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* A choice in the track: tappable everywhere, a faint lens under the finger. */
+.liquid-glass-option,
+.liquid-glass-icon {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 80ms ease;
+}
+
+.liquid-glass-option:not(.liquid-glass-pill):hover,
+.liquid-glass-icon:hover {
+  background: color-mix(in srgb, var(--color-cloud) 45%, transparent);
+}
+
+.liquid-glass-option:active,
+.liquid-glass-icon:active {
+  transform: scale(0.97);
+}
+
+/* A round icon button in a glass bar: replay, previous, restart. */
+.liquid-glass-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--color-text);
+}
+
+.liquid-glass-icon:disabled {
+  opacity: 0.35;
 }
 
 /* The lit tab inside the glass: a second, denser lens. */

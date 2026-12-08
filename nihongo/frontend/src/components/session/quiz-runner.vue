@@ -293,7 +293,7 @@ async function next() {
       <p v-else-if="promptText.before || promptText.after" class="text-center text-2xl leading-relaxed" style="font-family: var(--font-jp)">
         {{ promptText.before }}<span
           class="mx-1 inline-block min-w-[3ch] border-b-2 px-2 align-bottom"
-          :class="revealed ? 'border-[var(--color-success)] text-[var(--color-success)]' : 'border-[var(--color-muted)]'"
+          :class="revealed ? 'border-[var(--color-correct)] text-[var(--color-correct)]' : 'border-[var(--color-muted)]'"
         >{{ revealed ? question.answer.primary : '' }}</span>{{ promptText.after }}
       </p>
 

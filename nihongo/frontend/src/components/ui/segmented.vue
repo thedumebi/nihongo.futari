@@ -5,6 +5,9 @@
  * For a handful of short options where a dropdown would hide what the choices
  * are. A radiogroup to assistive tech, with the arrow keys moving between
  * options the way a native radio group does.
+ *
+ * Drawn as the tab bar is: one glass track holding every choice, the chosen
+ * one lit by a pill inside it.
  */
 interface Props {
   label: string
@@ -29,7 +32,7 @@ function move(step: number) {
     <div
       role="radiogroup"
       :aria-label="label"
-      class="inline-flex w-fit max-w-full overflow-x-auto rounded-lg border border-[var(--color-border)] p-0.5"
+      class="liquid-glass-track inline-flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-full p-1"
       @keydown.right.prevent="move(1)"
       @keydown.down.prevent="move(1)"
       @keydown.left.prevent="move(-1)"
@@ -43,10 +46,10 @@ function move(step: number) {
         :aria-checked="model === option.value"
         :tabindex="model === option.value ? 0 : -1"
         :title="option.title"
-        class="whitespace-nowrap rounded-md px-3 py-1 transition"
+        class="liquid-glass-option whitespace-nowrap rounded-full px-3.5 py-1.5"
         :class="model === option.value
-          ? 'bg-[var(--color-primary)] text-[var(--color-bg)]'
-          : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'"
+          ? 'liquid-glass-pill font-semibold text-[var(--color-text)]'
+          : 'liquid-glass-idle hover:text-[var(--color-text)]'"
         @click="model = option.value"
       >
         {{ option.label }}

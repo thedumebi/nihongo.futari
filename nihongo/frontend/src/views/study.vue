@@ -2508,7 +2508,7 @@ watch(() => lang.code, () => {
             >
               <div class="pb-1">
                 <div v-if="handwriting" class="text-center">
-                  <p class="font-semibold" :class="handwriting.passed ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
+                  <p class="font-semibold" :class="handwriting.passed ? 'text-[var(--color-correct)]' : 'text-[var(--color-incorrect)]'">
                     {{ Math.round(handwriting.score) }}% accuracy
                     <span class="ml-1 text-sm font-normal text-[var(--color-muted)]">
                       {{ handwriting.strokeCountDrawn }} of {{ handwriting.strokeCountExpected }} strokes
@@ -2527,8 +2527,8 @@ watch(() => lang.code, () => {
                       :key="stroke.referenceIndex"
                       class="rounded px-1.5 py-0.5 text-xs"
                       :class="stroke.attemptIndex !== null && stroke.score >= 70
-                        ? 'bg-[var(--color-success)]/15 text-[var(--color-success)]'
-                        : 'bg-[var(--color-danger)]/15 text-[var(--color-danger)]'"
+                        ? 'bg-[var(--color-correct-soft)] text-[var(--color-correct)]'
+                        : 'bg-[var(--color-incorrect-soft)] text-[var(--color-incorrect)]'"
                     >
                       {{ stroke.referenceIndex + 1 }}
                     </li>
@@ -2579,26 +2579,29 @@ watch(() => lang.code, () => {
                 </button>
               </div>
               <template #actions>
-                <div v-if="wasCorrect" class="flex gap-2">
+                <!-- One glass track, as the tab bar is: the suggested rating
+                     lit inside it, the others plain until tapped. -->
+                <div v-if="wasCorrect" class="liquid-glass-track flex gap-1 rounded-full p-1.5">
                   <button
                     v-for="r in RATINGS"
                     :key="r.value"
                     type="button"
-                    class="btn flex-1"
-                    :class="r.value === (suggested ?? 3) ? 'btn-success' : 'btn-ghost'"
+                    class="liquid-glass-option flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 font-semibold"
+                    :class="r.value === (suggested ?? 3) ? 'liquid-glass-pill text-[var(--color-text)]' : 'liquid-glass-idle'"
                     @click="submitRating(r.value); next()"
                   >
                     {{ r.label }} <span v-if="canAutoFocus" class="opacity-70">{{ r.key }}</span>
                   </button>
                 </div>
-                <button
-                  v-else
-                  type="submit"
-                  form="study-answer"
-                  class="btn btn-primary w-full"
-                >
-                  Continue
-                </button>
+                <div v-else class="flex justify-center">
+                  <button
+                    type="submit"
+                    form="study-answer"
+                    class="btn btn-primary min-w-40 px-10"
+                  >
+                    Continue
+                  </button>
+                </div>
               </template>
               <!-- Keyboard shortcuts: no use on a phone, where they only take room. -->
               <template v-if="canAutoFocus && wasCorrect" #hint>

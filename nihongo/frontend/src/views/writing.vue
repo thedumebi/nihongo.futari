@@ -496,9 +496,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               v-for="stroke in grade.strokes"
               :key="stroke.referenceIndex"
               class="rounded-md px-2 py-1 text-xs"
-              :class="stroke.attemptIndex === null
-                ? 'bg-danger/15 text-danger'
-                : stroke.score >= 70 ? 'bg-success/15 text-success' : 'bg-danger/15 text-danger'"
+              :class="stroke.attemptIndex !== null && stroke.score >= 70
+                ? 'bg-[var(--color-correct-soft)] text-[var(--color-correct)]'
+                : 'bg-[var(--color-incorrect-soft)] text-[var(--color-incorrect)]'"
               :title="stroke.attemptIndex === null
                 ? 'Not drawn'
                 : `${Math.round(stroke.score)}${stroke.reversed ? ' · backwards' : ''}${stroke.outOfOrder ? ' · out of order' : ''}`"
@@ -520,8 +520,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               </button>
               <button
                 type="button"
-                class="btn flex-1"
-                :class="grade.passed ? 'btn-success' : 'btn-primary'"
+                class="btn btn-primary flex-1"
                 @click="next"
               >
                 Next

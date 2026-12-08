@@ -165,7 +165,7 @@ async function next() {
               v-for="i in round.parts.length"
               :key="i"
               class="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed text-4xl"
-              :class="checked ? (correct ? 'border-[var(--color-success)]' : 'border-[var(--color-danger)]') : 'border-[var(--color-border)]'"
+              :class="checked ? (correct ? 'border-[var(--color-correct)]' : 'border-[var(--color-incorrect)]') : 'border-[var(--color-border)]'"
             >{{ chosen[i - 1] ?? '' }}</span>
             <template v-if="checked">
               <span class="text-2xl text-[var(--color-muted)]">=</span>
@@ -210,8 +210,8 @@ async function next() {
               class="rounded-xl border py-4 text-2xl transition"
               :class="!checked
                 ? 'border-[var(--color-border)] hover:border-[var(--color-text)]'
-                : o === round.answer ? 'border-[var(--color-success)] bg-[var(--color-card)]'
-                  : o === guess ? 'border-[var(--color-danger)]' : 'border-[var(--color-border)] opacity-60'"
+                : o === round.answer ? 'border-[var(--color-correct)] bg-[var(--color-card)]'
+                  : o === guess ? 'border-[var(--color-incorrect)]' : 'border-[var(--color-border)] opacity-60'"
               :disabled="checked"
               @click="choose(o)"
             >

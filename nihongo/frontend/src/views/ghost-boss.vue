@@ -336,7 +336,7 @@ function sideOf(g: GhostBossEntry): string {
             <ul class="mt-5 space-y-2 text-left">
               <li v-for="o in outcome" :key="o.ghost.key" class="flex items-baseline justify-between gap-3 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm">
                 <span class="text-lg" style="font-family: var(--font-jp)">{{ o.ghost.text }}</span>
-                <span :class="o.beaten ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'">
+                <span :class="o.beaten ? 'text-[var(--color-correct)]' : 'text-[var(--color-incorrect)]'">
                   {{ o.beaten ? 'Beaten' : 'Still haunting' }}
                 </span>
               </li>
