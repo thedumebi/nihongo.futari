@@ -24,7 +24,7 @@ import { useTodayStore } from '@/store/today'
  *
  * Graded here like a lesson's quiz and, like it, never sent to the
  * scheduler. Passing is recorded as a `checkpoint` activity under the
- * chapter's ref, which is how the path knows to draw the flag green; it
+ * chapter's ref, which is how the path knows to draw the flag done; it
  * counts for the streak and earns XP once a day like any activity.
  */
 

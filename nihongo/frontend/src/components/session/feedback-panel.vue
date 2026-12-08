@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
   color: var(--verdict);
 }
 
-/* Outranks the dark theme's glass button rule, whatever order the sheets load in. */
+/* Outranks the dark theme's button rule, whatever order the sheets load in. */
 .feedback-pop.liquid-glass :deep(.btn-primary) {
   border-color: color-mix(in srgb, var(--verdict) 30%, transparent);
   background: color-mix(in srgb, var(--verdict) 16%, transparent);

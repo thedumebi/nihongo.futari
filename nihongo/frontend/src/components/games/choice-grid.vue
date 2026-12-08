@@ -3,8 +3,8 @@
  * A game's answers as boxes, two to a row with clear space between them.
  *
  * Shared by every game that asks "which one?", so the boxes look and behave
- * the same everywhere: tap one, the answer turns green, a wrong pick turns
- * red, the rest fade, and nothing can be tapped again until the next round.
+ * the same everywhere: tap one, the answer turns blue, a wrong pick turns
+ * clay, the rest fade, and nothing can be tapped again until the next round.
  * What goes inside a box is the caller's: plain text by default, or the slot.
  */
 interface Props {

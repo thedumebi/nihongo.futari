@@ -346,7 +346,7 @@ async function next() {
       <!-- Checking a typed or built answer. A choice checks itself. -->
       <div v-if="!isChoice && !revealed" class="fixed inset-x-0 bottom-0 z-30 bg-[var(--color-bg)] px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div class="mx-auto max-w-xl">
-          <Button type="submit" variant="success" block :disabled="isOrdering ? placed.length === 0 : answer.trim() === ''">
+          <Button type="submit" variant="primary" block :disabled="isOrdering ? placed.length === 0 : answer.trim() === ''">
             Check
           </Button>
         </div>

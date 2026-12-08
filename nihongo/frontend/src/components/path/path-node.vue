@@ -15,7 +15,7 @@ import { spotFor } from '@/lib/spots'
  *
  * A kana row shows its first character, which says more than any drawing
  * could; a grammar lesson shows a small drawing, the same one every time for
- * the same lesson. Done is a green ring with a tick; the lesson to do next is
+ * the same lesson. Done is a blue ring with a tick; the lesson to do next is
  * blue and says so.
  */
 interface Props {
@@ -113,7 +113,7 @@ const ring = computed(() => {
     </span>
     <span
       v-if="current"
-      class="shrink-0 rounded-full bg-[var(--color-primary)] px-3 py-1 text-sm font-semibold text-[var(--btn-text)]"
+      class="btn-primary shrink-0 rounded-full border px-3 py-1 text-sm font-semibold"
     >{{ lesson.status === 'seen' ? 'Continue' : 'Start' }}</span>
   </component>
 </template>

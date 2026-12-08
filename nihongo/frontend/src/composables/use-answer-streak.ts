@@ -20,7 +20,7 @@ import { playChime } from './use-chime'
 /** Every this many right in a row opens a celebration. */
 export const STREAK_STEP = 5
 
-/** Long enough for the green verdict to register before the celebration covers it. */
+/** Long enough for the verdict to register before the celebration covers it. */
 const OPEN_DELAY_MS = 600
 
 const enabled = useLocalStorage('go-streak-celebrations', true)

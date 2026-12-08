@@ -171,7 +171,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
           </RouterLink>
           <RouterLink
             :to="ROUTES.CHALLENGES"
-            class="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--btn-text)]"
+            class="btn-primary flex h-9 w-9 items-center justify-center rounded-full border"
             :class="today ? '' : 'ml-auto'"
             aria-label="Challenges"
           >

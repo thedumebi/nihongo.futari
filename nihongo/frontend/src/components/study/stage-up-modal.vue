@@ -76,7 +76,7 @@ function close() {
       <p class="mt-4 text-sm text-[var(--color-muted)]">
         {{ celebration.level }} &middot; stage {{ celebration.to }} of {{ celebration.stages }}
       </p>
-      <Button class="mt-6" variant="primary" @click="close">
+      <Button class="mt-6" variant="primary" block @click="close">
         Keep going
       </Button>
     </div>

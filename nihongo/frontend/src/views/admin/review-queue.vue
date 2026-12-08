@@ -309,7 +309,7 @@ async function decide(action: 'approve' | 'reject') {
                 </button>
 
                 <!-- A Particles set: every question as the game asks it, the gap filled
-                     in green, with what else would do, what is offered as wrong, and why. -->
+                     in blue, with what else would do, what is offered as wrong, and why. -->
                 <ol v-if="expanded.has(item.id) && item.kind === 'particles' && item.particles" class="mt-3 space-y-4">
                   <li v-for="q in item.particles.questions" :key="q.id" class="rounded-lg border border-[var(--color-border)] p-3">
                     <div class="flex items-start justify-between gap-3">

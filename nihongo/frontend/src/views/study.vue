@@ -2466,7 +2466,7 @@ watch(() => lang.code, () => {
               <Button
                 v-if="!revealed && !isChoice"
                 type="submit"
-                variant="success"
+                variant="primary"
                 block
                 :disabled="isOrdering && placed.length !== orderTiles.length"
               >

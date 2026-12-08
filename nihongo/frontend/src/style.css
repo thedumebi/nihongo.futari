@@ -25,16 +25,17 @@
   --color-card: #ffffff;
   --color-border: #e3e6e4;
   --color-line: #e3e6e4;
-  --color-success: #3f8f5b;
-  --color-success-soft: #e6f0e8;
+  /* Done, learned, passed: go's blue, as a right answer is. No green in go. */
+  --color-success: #3d6b85;
+  --color-success-soft: #e3ebf0;
   --color-danger: #c0392b;
   --color-danger-soft: #f6e4e1;
   /* Checkpoints, tips, a chapter's banner: the drawings' sand. */
   --color-sun: #8f7a55;
   --color-sun-soft: #f2ebdd;
   /* An answer's verdict on the answer card: go's own blue for right, and its
-     complement, a muted clay, for not quite. Softer than success/danger, which
-     stay for states that must shout (an error, a destructive button). */
+     complement, a muted clay, for not quite. Softer than danger, which stays
+     for states that must shout (an error, a destructive button). */
   --color-correct: #3d6b85;
   --color-incorrect: #a5604a;
   --color-correct-soft: color-mix(in srgb, var(--color-correct) 12%, transparent);
@@ -119,8 +120,8 @@
   --color-card: #1e2b35;
   --color-border: rgba(238, 242, 244, 0.14);
   --color-line: rgba(238, 242, 244, 0.14);
-  --color-success: #6fbf8a;
-  --color-success-soft: rgba(111, 191, 138, 0.16);
+  --color-success: #8fb4c8;
+  --color-success-soft: rgba(143, 180, 200, 0.16);
   --color-danger: #e0796c;
   --color-danger-soft: rgba(224, 121, 108, 0.16);
   --color-sun: #d6c3a0;
@@ -319,35 +320,6 @@ textarea.neu-input {
 
 [data-theme='dark'] .liquid-glass .btn-ghost:hover {
   background: rgba(238, 242, 244, 0.14);
-}
-
-/* The way on (Continue, Next, the suggested rating) is lit glass, as the
- * current tab is in the tab bar: tinted, edged and raised, so it reads as the
- * strongest thing on the card without a solid slab of colour. */
-.liquid-glass .btn-primary {
-  border-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
-  background: color-mix(in srgb, var(--color-cloud) 90%, transparent);
-  color: var(--color-primary);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 4px 14px -6px rgba(47, 72, 88, 0.35);
-}
-
-.liquid-glass .btn-primary:hover {
-  background: var(--color-cloud);
-}
-
-[data-theme='dark'] .liquid-glass .btn-primary {
-  border-color: rgba(238, 242, 244, 0.24);
-  background: rgba(238, 242, 244, 0.16);
-  color: var(--color-text);
-  box-shadow:
-    inset 0 1px 0 rgba(238, 242, 244, 0.18),
-    0 4px 14px -6px rgba(0, 0, 0, 0.5);
-}
-
-[data-theme='dark'] .liquid-glass .btn-primary:hover {
-  background: rgba(238, 242, 244, 0.22);
 }
 
 /* An unlit tab's label: muted, but darker than --color-muted, because at
@@ -691,7 +663,7 @@ textarea.neu-input {
   }
 }
 
-/* Pill buttons. Primary is the one thing to do next, solid ink; ghost is a
+/* Pill buttons. Primary is the one thing to do next, blue glass; ghost is a
  * paper pill with a hairline; danger says so in red. The `.btn-*` modifiers
  * map to the Button component's `variant` prop. */
 .btn {
@@ -722,20 +694,27 @@ textarea.neu-input {
   transform: scale(0.98);
 }
 
-.btn-primary {
-  background: var(--color-primary);
-  color: var(--btn-text);
+/* The way on is a pane of go-blue glass: the Continue a right answer shows,
+ * used everywhere, so the one thing to do next looks the same on every page.
+ * A tint of go's blue with the blue as ink, a hairline edge, a lit rim, and
+ * the page softened behind it. Success is the same button by another name. */
+.btn-primary,
+.btn-success {
+  border-color: color-mix(in srgb, var(--color-correct) 30%, transparent);
+  background: color-mix(in srgb, var(--color-correct) 16%, transparent);
+  color: var(--color-correct);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
 }
-.btn-primary:hover {
-  background: var(--color-hover);
+.btn-primary:hover,
+.btn-success:hover {
+  background: color-mix(in srgb, var(--color-correct) 24%, transparent);
 }
 
-.btn-success {
-  background: var(--color-success);
-  color: var(--btn-text);
-}
-.btn-success:hover {
-  background: color-mix(in srgb, var(--color-success) 88%, #000);
+[data-theme='dark'] .btn-primary,
+[data-theme='dark'] .btn-success {
+  box-shadow: inset 0 1px 0 rgba(238, 242, 244, 0.12);
 }
 
 .btn-ghost {
@@ -755,6 +734,16 @@ textarea.neu-input {
 .btn-danger:hover {
   background: var(--color-danger);
   color: #fff;
+}
+
+/* A page's one way on (Check, Continue, Quiz me): sized to its word and
+   centred, like Continue on the answer card, never stretched edge to edge. */
+.btn.btn-block {
+  display: flex;
+  width: fit-content;
+  min-width: 10rem;
+  margin-inline: auto;
+  padding-inline: 2.5rem;
 }
 
 .btn[disabled] {

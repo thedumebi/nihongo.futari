@@ -250,7 +250,7 @@ function backToSetup() {
             Type the answers instead of tapping
           </label>
 
-          <Button class="mt-6 w-full" :disabled="!selected.length" @click="start()">
+          <Button class="mt-6" block :disabled="!selected.length" @click="start()">
             Play
           </Button>
         </template>
@@ -345,7 +345,7 @@ function backToSetup() {
             spellcheck="false"
             style="font-family: var(--font-jp)"
           >
-          <Button v-if="correct === null" type="submit" class="mt-4 w-full" :disabled="!typed.trim()">
+          <Button v-if="correct === null" type="submit" class="mt-4" block :disabled="!typed.trim()">
             Check
           </Button>
         </form>

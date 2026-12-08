@@ -24,7 +24,7 @@ const auth = useAuthStore()
     <div class="flex gap-4">
       <RouterLink
         :to="auth.isAuthenticated ? ROUTES.LESSONS : ROUTES.LOGIN"
-        class="rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-[var(--color-bg)]"
+        class="btn btn-primary"
       >
         {{ auth.isAuthenticated ? 'Open go' : 'Sign in' }}
       </RouterLink>

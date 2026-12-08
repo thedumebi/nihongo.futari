@@ -4,7 +4,7 @@ import { computed } from 'vue'
 /**
  * How far through a session, as a bar.
  *
- * Green, warming to rose as a run of right answers builds, so a streak of
+ * Go blue, warming to rose as a run of right answers builds, so a streak of
  * correct answers is felt without a number. Used by the lesson's bar and
  * the review's, so both fill and warm the same way.
  */

@@ -91,7 +91,7 @@ onMounted(() => {
       </p>
       <slot />
     </div>
-    <button type="button" class="btn btn-primary w-full" @click="emit('continue')">
+    <button type="button" class="btn btn-primary btn-block" @click="emit('continue')">
       {{ continueLabel }}
     </button>
   </div>

@@ -526,7 +526,7 @@ const kanjiVisible = computed(() => Boolean(current.value && kanjiShown.value.ha
             </Button>
             <button
               type="button"
-              class="min-h-[3.5rem] flex-1 rounded-lg bg-[var(--color-primary)] px-4 py-2 text-left text-[var(--color-bg)]"
+              class="btn-primary min-h-[3.5rem] flex-1 rounded-lg border px-4 py-2 text-left"
               @click="focusInput"
             >
               <span class="font-semibold">{{ clueLabel }}</span>

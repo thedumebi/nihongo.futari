@@ -10,7 +10,7 @@ import { ROUTES } from '@/constants'
 /**
  * The top of a session: close, how far through, and the reading aid.
  *
- * The bar is green, and warms to rose as a run of right answers builds,
+ * The bar is go blue, and warms to rose as a run of right answers builds,
  * so a streak of correct answers is felt without a number. The eye toggles
  * furigana on and off for the session, where the page offers it; the gear
  * opens the session's settings (how Japanese is written, sound,

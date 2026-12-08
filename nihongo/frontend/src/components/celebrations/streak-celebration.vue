@@ -78,7 +78,7 @@ function toSettings() {
         <p id="streak-celebration-line" class="mt-3 max-w-xs text-base leading-relaxed text-[var(--color-muted)]">
           {{ shown.line }}
         </p>
-        <Button ref="keepGoing" class="mt-6 w-full max-w-xs" variant="primary" @click="close">
+        <Button ref="keepGoing" class="mt-6" variant="primary" block @click="close">
           Keep going
         </Button>
       </div>
