@@ -2,11 +2,12 @@
 import type { HandwritingGrade, Stroke, WritingCharacter } from '@nihongo/shared/types'
 
 import { gradeHandwriting, samplePath } from '@nihongo/shared/lib'
-import { Check, ChevronRight, Eraser, Eye, Lightbulb, RotateCcw, X } from 'lucide-vue-next'
+import { ChevronRight, Eraser, Eye, Lightbulb, RotateCcw } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { getQueue } from '@/api/writing'
 import AppShell from '@/components/layout/app-shell.vue'
+import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import PageTour from '@/components/tours/page-tour.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
@@ -466,14 +467,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           </button>
         </div>
 
-        <div
+        <!-- The verdict comes up mid-screen like every other answer in the app,
+             not under the buttons where a phone had to scroll to find it. The
+             page's own keys already read Enter (Next), so the card does not. -->
+        <FeedbackPanel
           v-if="grade"
-          class="rounded-xl border p-4"
-          :class="grade.passed ? 'border-success/40 bg-success/5' : 'border-danger/40 bg-danger/5'"
+          :correct="grade.passed"
+          :enter-continues="false"
         >
           <div class="flex items-center gap-2">
-            <Check v-if="grade.passed" class="size-5 text-success" />
-            <X v-else class="size-5 text-danger" />
+            <span class="text-2xl font-medium text-heading">{{ current.character }}</span>
             <span class="font-medium text-heading">{{ Math.round(grade.score) }}</span>
             <span class="text-sm text-muted">
               {{ grade.strokeCountDrawn }} of {{ grade.strokeCountExpected }} strokes
@@ -503,7 +506,29 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               {{ stroke.referenceIndex + 1 }}
             </li>
           </ol>
-        </div>
+
+          <template #actions>
+            <div class="flex gap-2">
+              <!-- A miss is worth another go at the same character. -->
+              <button
+                v-if="!grade.passed"
+                type="button"
+                class="btn btn-ghost flex-1"
+                @click="reset"
+              >
+                Try again
+              </button>
+              <button
+                type="button"
+                class="btn flex-1"
+                :class="grade.passed ? 'btn-success' : 'btn-primary'"
+                @click="next"
+              >
+                Next
+              </button>
+            </div>
+          </template>
+        </FeedbackPanel>
 
         <p v-if="attempted > 0" class="text-center text-sm text-muted">
           {{ passedCount }} of {{ attempted }} correct this session
