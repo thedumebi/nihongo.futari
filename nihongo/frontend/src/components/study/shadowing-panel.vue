@@ -147,7 +147,7 @@ function compare() {
       </li>
     </ol>
 
-    <div v-if="turn && speakerCurve" class="sticky bottom-4 mt-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-lg">
+    <div v-if="turn && speakerCurve" class="sticky bottom-[calc(var(--tab-bar-height)+1rem)] mt-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-lg">
       <p class="text-lg">
         <TokenLine :tokens="plain(turn)" :text="turn.text" :reading="turn.reading ?? ''" :mode="mode" />
       </p>

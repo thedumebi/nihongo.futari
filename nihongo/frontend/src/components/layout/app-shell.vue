@@ -114,7 +114,7 @@ function goBack() {
 <template>
   <div
     class="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-text)]"
-    :class="showTabs ? 'lg:pl-60' : ''"
+    :class="showTabs ? 'tabbed lg:pl-60' : ''"
   >
     <!-- Desktop: the tabs as a sidebar. -->
     <aside
@@ -188,7 +188,7 @@ function goBack() {
       </div>
     </header>
 
-    <main class="flex-1" :class="showTabs ? 'pb-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] lg:pb-0' : ''">
+    <main class="flex-1 pb-[var(--tab-bar-height)]">
       <slot />
     </main>
 
@@ -210,35 +210,39 @@ function goBack() {
          so it floats just above the tab bar. -->
     <div
       v-if="showTabs"
-      class="pointer-events-none fixed right-3 bottom-[calc(5rem+max(0.5rem,env(safe-area-inset-bottom)))] z-30 lg:hidden"
+      class="pointer-events-none fixed right-6 bottom-[var(--tab-bar-height)] z-30 lg:hidden"
     >
       <div class="pointer-events-auto rounded-full bg-[var(--color-bg)]">
         <SyncStatus />
       </div>
     </div>
 
-    <!-- Phone: the tabs along the bottom, under the thumb. -->
+    <!-- Phone: the tabs along the bottom, under the thumb, as a pane of glass
+         floating over the page rather than a shelf across it. The page scrolls
+         on underneath and shows through, blurred. -->
     <nav
       v-if="showTabs"
-      class="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border)] bg-[var(--color-bg)] pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
+      class="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden"
       aria-label="Main"
     >
-      <div class="mx-auto flex max-w-xl">
+      <div class="liquid-glass pointer-events-auto mx-auto flex max-w-xl gap-1 rounded-full p-1.5">
         <router-link
           v-for="tab in TABS"
           :key="tab.key"
           :to="tab.to"
-          class="relative flex flex-1 flex-col items-center gap-0.5 pb-2 pt-2.5 text-[0.7rem] transition"
-          :class="activeTab?.key === tab.key ? 'font-semibold text-[var(--color-text)]' : 'text-[var(--color-muted)]'"
+          class="relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[0.625rem] leading-tight transition-colors duration-200"
+          :class="activeTab?.key === tab.key ? 'liquid-glass-pill font-semibold text-[var(--color-text)]' : 'liquid-glass-idle'"
           :aria-current="activeTab?.key === tab.key ? 'page' : undefined"
         >
-          <component :is="tab.icon" class="h-6 w-6" :stroke-width="activeTab?.key === tab.key ? 2.4 : 1.6" />
+          <component :is="tab.icon" class="h-5 w-5" :stroke-width="activeTab?.key === tab.key ? 2.4 : 1.6" />
           {{ tab.label }}
-          <span
-            v-if="badgeFor(tab.key) > 0"
-            class="absolute left-1/2 top-1.5 ml-2 h-2.5 w-2.5 rounded-full border-2 border-[var(--color-bg)] bg-[var(--color-primary)]"
-            :aria-label="`${badgeFor(tab.key)} waiting`"
-          />
+          <template v-if="badgeFor(tab.key) > 0">
+            <span
+              class="absolute left-1/2 top-1 ml-2 h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] ring-2 ring-[var(--color-bg)]"
+              aria-hidden="true"
+            />
+            <span class="sr-only">, {{ badgeFor(tab.key) }} waiting</span>
+          </template>
         </router-link>
       </div>
     </nav>

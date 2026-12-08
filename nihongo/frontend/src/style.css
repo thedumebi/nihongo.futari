@@ -84,6 +84,20 @@
   --tab-bar-height: 0px;
 }
 
+/* Set by the app shell while the phone tab bar shows: the floating bar plus
+ * its gap above the screen's bottom edge. Anything pinned to the bottom of a
+ * tabbed page (main's padding, the sync pill, a sticky panel) offsets by this
+ * rather than restating the sum. From lg up the tabs are a sidebar. */
+.tabbed {
+  --tab-bar-height: calc(5rem + max(1.25rem, env(safe-area-inset-bottom)));
+}
+
+@media (min-width: 64rem) {
+  .tabbed {
+    --tab-bar-height: 0px;
+  }
+}
+
 /* Dark: deep slate paper, cool off-white text. Same quiet intent. */
 [data-theme='dark'] {
   --card-art-opacity: 0.06;
@@ -238,6 +252,69 @@ textarea.neu-input {
   background-color: var(--color-card);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+/* Liquid glass: the phone tab bar floating over the page. The paper (or the
+ * slate, in dark) tinted through, blurred and lifted in saturation so what
+ * scrolls beneath reads as colour, not as words. A bright top edge and a soft
+ * inner rim give it the lip of real glass; the drop shadow lifts it off the
+ * page. Blur is fine here, unlike .glass-card: the bar is small and fixed, so
+ * the repaint it costs is a strip, not the whole page. */
+.liquid-glass {
+  background-color: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(47, 72, 88, 0.06),
+    0 10px 30px -8px rgba(47, 72, 88, 0.28),
+    0 2px 6px rgba(47, 72, 88, 0.08);
+}
+
+[data-theme='dark'] .liquid-glass {
+  background-color: color-mix(in srgb, var(--color-bg) 58%, transparent);
+  border-color: rgba(238, 242, 244, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 242, 244, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* An unlit tab's label: muted, but darker than --color-muted, because at
+ * 10px over a translucent bar that grey falls below AA contrast. */
+.liquid-glass-idle {
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+
+/* The lit tab inside the glass: a second, denser lens. */
+.liquid-glass-pill {
+  background-color: color-mix(in srgb, var(--color-cloud) 85%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='dark'] .liquid-glass-pill {
+  background-color: rgba(238, 242, 244, 0.1);
+  box-shadow: inset 0 1px 0 rgba(238, 242, 244, 0.1);
+}
+
+/* No blur to be had (older browsers, reduced transparency): solid, so labels
+ * never sit on unreadable text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  [data-theme='dark'] .liquid-glass {
+    background-color: var(--color-card);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  [data-theme='dark'] .liquid-glass {
+    background-color: var(--color-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Accent scrollbar (olive in dark, gold in light — follows --color-hover). */
