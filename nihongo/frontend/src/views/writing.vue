@@ -63,7 +63,15 @@ const referenceStrokes = computed(() => current.value?.strokes.map(s => samplePa
 const attempted = ref(0)
 const passedCount = ref(0)
 
+/**
+ * Which load is the latest. Picking Kanji fetches every level, and tapping N5
+ * straight after fetches 79; the big one lands last and would replace N5's
+ * deck while the N5 chip stayed lit. Only the newest request may write.
+ */
+let loadSeq = 0
+
 async function load() {
+  const seq = ++loadSeq
   loading.value = true
   error.value = null
   try {
@@ -81,12 +89,16 @@ async function load() {
       // wrong in a way nothing on screen would show.
       limit: 2000
     })
+    if (seq !== loadSeq)
+      return
     all.value = queue.items
     applyLine()
   } catch {
-    error.value = 'Could not load characters to practise.'
+    if (seq === loadSeq)
+      error.value = 'Could not load characters to practise.'
   } finally {
-    loading.value = false
+    if (seq === loadSeq)
+      loading.value = false
   }
 }
 
