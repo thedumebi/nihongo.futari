@@ -177,10 +177,17 @@ export interface PushContent {
  * `title`, `body` and `url` at the top level are what workers older than this
  * change read. They stay so a phone still running an old worker shows the
  * right words until it updates.
+ *
+ * The badge goes in twice. Safari 26 and later read `app_badge` only at the
+ * top level (WebKit bug 293457, moved there from `notification` in May 2025);
+ * Safari 18.4 to 18.x read it inside `notification`. WebKit ignores keys it
+ * does not know, so carrying both is safe on either.
  */
 export type PushMessage = Pick<PushContent, 'title' | 'body' | 'url'> & {
   web_push: typeof DECLARATIVE_PUSH_MARKER
   mutable: true
+  /** A string, as WebKit writes it; "0" clears the badge. Where Safari 26+ reads it. */
+  app_badge?: string
   notification: {
     title: string
     body: string
@@ -189,7 +196,7 @@ export type PushMessage = Pick<PushContent, 'title' | 'body' | 'url'> & {
     /** One tag for everything, so a new push replaces the last one. */
     tag: typeof PUSH_NOTIFICATION_TAG
     lang: string
-    /** A string, as WebKit writes it; "0" clears the badge. */
+    /** The same badge, where Safari 18.4 to 18.x read it. */
     app_badge?: string
   }
 }

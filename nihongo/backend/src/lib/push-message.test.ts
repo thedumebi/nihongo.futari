@@ -20,14 +20,22 @@ describe('buildPushMessage', () => {
     })
   })
 
-  it('writes the badge as a whole-number string', () => {
+  it('writes the badge as a whole-number string, at the top level and inside the notification', () => {
     const message = buildPushMessage({ title: 't', body: 'b', url: '/study', badge: 12 }, 'https://go.example')
+    expect(message.app_badge).toBe('12')
     expect(message.notification.app_badge).toBe('12')
   })
 
   it('writes a badge of zero so the icon clears', () => {
     const message = buildPushMessage({ title: 't', body: 'b', url: '/study', badge: 0 }, 'https://go.example')
+    expect(message.app_badge).toBe('0')
     expect(message.notification.app_badge).toBe('0')
+  })
+
+  it('leaves the badge out entirely when there is none to set', () => {
+    const message = buildPushMessage({ title: 't', body: 'b', url: '/study' }, 'https://go.example')
+    expect('app_badge' in message).toBe(false)
+    expect('app_badge' in message.notification).toBe(false)
   })
 })
 

@@ -42,12 +42,14 @@ export function readPushMessage(raw: unknown, origin: string): PushContent {
   if (!isRecord(raw))
     return FALLBACK
   const declared = isRecord(raw.notification) ? raw.notification : undefined
-  const badge = Number(declared?.app_badge)
+  // Top level where Safari 26+ reads it; inside `notification` from servers before that.
+  const rawBadge = raw.app_badge ?? declared?.app_badge
+  const badge = Number(rawBadge)
   return {
     title: text(declared?.title) ?? text(raw.title) ?? FALLBACK.title,
     body: text(declared?.body) ?? text(raw.body) ?? FALLBACK.body,
     url: appPath(text(declared?.navigate) ?? text(raw.url), origin) ?? FALLBACK.url,
-    ...(declared?.app_badge !== undefined && Number.isFinite(badge) && badge >= 0 ? { badge: Math.floor(badge) } : {})
+    ...(rawBadge !== undefined && Number.isFinite(badge) && badge >= 0 ? { badge: Math.floor(badge) } : {})
   }
 }
 

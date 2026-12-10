@@ -10,16 +10,19 @@ import { DECLARATIVE_PUSH_MARKER, PUSH_NOTIFICATION_LANG, PUSH_NOTIFICATION_TAG 
  */
 export function buildPushMessage(content: PushContent, site: string): PushMessage {
   const navigate = new URL(content.url, site).toString()
+  // Top level for Safari 26 and later, inside `notification` for 18.x (see `PushMessage`).
+  const badge = content.badge === undefined ? {} : { app_badge: String(Math.max(0, Math.floor(content.badge))) }
   return {
     web_push: DECLARATIVE_PUSH_MARKER,
     mutable: true,
+    ...badge,
     notification: {
       title: content.title,
       body: content.body,
       navigate,
       tag: PUSH_NOTIFICATION_TAG,
       lang: PUSH_NOTIFICATION_LANG,
-      ...(content.badge === undefined ? {} : { app_badge: String(Math.max(0, Math.floor(content.badge))) })
+      ...badge
     },
     title: content.title,
     body: content.body,

@@ -12,6 +12,7 @@ describe('readPushMessage', () => {
     const raw: PushMessage = {
       web_push: 8030,
       mutable: true,
+      app_badge: '12',
       notification: { title: 'Reviews ready', body: '12 items are waiting.', navigate: 'https://go.example/study?mode=due', tag: 'go-reminder', lang: 'en', app_badge: '12' },
       title: 'Reviews ready',
       body: '12 items are waiting.',
@@ -23,6 +24,16 @@ describe('readPushMessage', () => {
   it('reads the flat shape older servers send', () => {
     expect(readPushMessage({ title: 'New friend', body: 'Aiko accepted.', url: '/friends' }, ORIGIN))
       .toEqual({ title: 'New friend', body: 'Aiko accepted.', url: '/friends' })
+  })
+
+  it('reads the badge from the top level alone', () => {
+    const raw = { app_badge: '7', notification: { title: 't', body: 'b', navigate: '/study' } }
+    expect(readPushMessage(raw, ORIGIN).badge).toBe(7)
+  })
+
+  it('still reads the badge inside the notification, as earlier servers sent it', () => {
+    const raw = { notification: { title: 't', body: 'b', navigate: '/study', app_badge: '3' } }
+    expect(readPushMessage(raw, ORIGIN).badge).toBe(3)
   })
 
   it('keeps a badge of zero, which clears the icon', () => {
