@@ -1,4 +1,4 @@
-import { API_ENDPOINTS, ROUTE_BASE_PATHS } from '@nihongo/shared/constants'
+import { API_ENDPOINTS, PUSH_NOTIFICATION_TAG, ROUTE_BASE_PATHS } from '@nihongo/shared/constants'
 import { CacheableResponsePlugin } from 'workbox-cacheable-response'
 import { ExpirationPlugin } from 'workbox-expiration'
 /// <reference lib="webworker" />
@@ -7,13 +7,15 @@ import { RangeRequestsPlugin } from 'workbox-range-requests'
 import { registerRoute } from 'workbox-routing'
 import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies'
 
+import { applyBadge, readPushMessage } from './offline/push-message'
+
 declare const self: ServiceWorkerGlobalScope
 
 /**
  * Service worker.
  *
  * `injectManifest` rather than `generateSW` because this file needs custom
- * logic — audio caching now, push handling shortly.
+ * logic: audio caching and push handling.
  *
  * Deliberately NOT here: the outbound answer queue. That lives in the page
  * (see offline/sync.ts) because Background Sync does not exist in Safari, so a
@@ -200,33 +202,41 @@ self.addEventListener('message', (event) => {
   }
 })
 
-interface PushPayload {
-  title?: string
-  body?: string
-  url?: string
-}
-
 self.addEventListener('push', (event) => {
-  // A push with no readable payload still deserves a notification: on some
-  // platforms a silent push burns the user's permission grant.
-  let payload: PushPayload = {}
+  // A push with no readable payload still deserves a notification: on iPhone a
+  // push the worker does not show costs the subscription. `readPushMessage`
+  // never throws and always has something to show.
+  let raw: unknown = null
   try {
-    payload = event.data?.json() ?? {}
+    raw = event.data?.json() ?? null
   } catch {
-    payload = {}
+    raw = null
   }
+  const message = readPushMessage(raw, self.location.origin)
 
-  event.waitUntil(
-    self.registration.showNotification(payload.title ?? 'Time to study', {
-      body: payload.body ?? 'You have cards waiting.',
+  event.waitUntil((async () => {
+    // The tag should make a new reminder replace the last one, and does in
+    // Chrome. Safari still stacks them (WebKit bugs 258922 and 319860, both
+    // open as of July 2026), so close the old one by hand first. Guarded:
+    // nothing here may stop the notification below from showing.
+    try {
+      for (const old of await self.registration.getNotifications({ tag: PUSH_NOTIFICATION_TAG }))
+        old.close()
+    } catch {
+      // Nothing to close, or the platform cannot list them.
+    }
+
+    await self.registration.showNotification(message.title, {
+      body: message.body,
       icon: '/logo192.png',
       badge: '/logo192.png',
-      // Same tag = a new reminder replaces the old one rather than stacking
-      // three days of unread nudges.
-      tag: 'go-reminder',
-      data: { url: payload.url ?? '/study' }
+      tag: PUSH_NOTIFICATION_TAG,
+      data: { url: message.url }
     })
-  )
+
+    if (message.badge !== undefined)
+      await applyBadge(self.navigator, message.badge)
+  })())
 })
 
 self.addEventListener('notificationclick', (event) => {

@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi'
 
+import type { DECLARATIVE_PUSH_MARKER, PUSH_NOTIFICATION_TAG } from '@/constants/push.js'
 import type {
   notificationLog,
   pushSubscriptions
@@ -135,3 +136,53 @@ export const reminderRunResultSchema = z.object({
 }).openapi('ReminderRunResult')
 
 export type ReminderRunResult = z.infer<typeof reminderRunResultSchema>
+
+/**
+ * What one push says, before it is put on the wire: the words, the in-app path
+ * a tap opens, and, when the sender knows it, how many reviews are waiting
+ * (the app icon's badge).
+ *
+ * `PushContent` and `PushMessage` are plain types, not Zod, on purpose. The
+ * server builds the message (`lib/push-message.ts`) and nothing validates it
+ * on the way in: the service worker reads it with a tolerant reader
+ * (`offline/push-message.ts`) that never rejects, because on iPhone a push
+ * the worker does not show costs the subscription. Zod there would only add
+ * weight to the worker.
+ */
+export interface PushContent {
+  title: string
+  body: string
+  /** An in-app path such as `/study?mode=due`. */
+  url: string
+  badge?: number
+}
+
+/**
+ * A push as it goes on the wire: a Declarative Web Push message.
+ *
+ * Safari (iOS 18.4 and later, macOS 15.5 and later) can show `notification` by
+ * itself. Our worker is still the one that shows it wherever it runs
+ * (`mutable`), so every browser shows the same thing. But if the worker is
+ * missing or fails, Safari shows this copy rather than dropping the push and
+ * revoking the subscription, which is what happens to a push nothing shows.
+ * Chrome has no declarative support and hands the JSON to the worker as before.
+ *
+ * `title`, `body` and `url` at the top level are what workers older than this
+ * change read. They stay so a phone still running an old worker shows the
+ * right words until it updates.
+ */
+export type PushMessage = Pick<PushContent, 'title' | 'body' | 'url'> & {
+  web_push: typeof DECLARATIVE_PUSH_MARKER
+  mutable: true
+  notification: {
+    title: string
+    body: string
+    /** Absolute: Safari opens it without any of the app's code. */
+    navigate: string
+    /** One tag for everything, so a new push replaces the last one. */
+    tag: typeof PUSH_NOTIFICATION_TAG
+    lang: string
+    /** A string, as WebKit writes it; "0" clears the badge. */
+    app_badge?: string
+  }
+}

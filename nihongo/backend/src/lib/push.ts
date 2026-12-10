@@ -1,5 +1,9 @@
+import type { PushContent } from '@nihongo/shared/types'
+
 import env from '@nihongo/shared/env'
 import webpush from 'web-push'
+
+import { buildPushMessage } from './push-message.js'
 
 /**
  * Web Push.
@@ -44,14 +48,14 @@ export interface PushOutcome {
   error?: string
 }
 
-export async function sendPush(target: PushTarget, payload: Record<string, unknown>): Promise<PushOutcome> {
+export async function sendPush(target: PushTarget, content: PushContent): Promise<PushOutcome> {
   if (!pushConfigured())
     return { ok: false, gone: false, error: 'Push not configured' }
 
   try {
     await webpush.sendNotification(
       { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
-      JSON.stringify(payload)
+      JSON.stringify(buildPushMessage(content, env.FRONTEND_URL))
     )
     return { ok: true, gone: false }
   } catch (err) {

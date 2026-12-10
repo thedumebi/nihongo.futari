@@ -10,6 +10,7 @@ import { useToast } from '@/composables/use-toast'
 import { ROUTES } from '@/constants'
 import { SITE_MARK, SITE_NAME } from '@/constants/site'
 import { isTabRoot, tabFor, TABS } from '@/constants/tabs'
+import { applyBadge } from '@/offline/push-message'
 import { useAuthStore } from '@/store/auth'
 import { useLanguageStore } from '@/store/language'
 import { useTodayStore } from '@/store/today'
@@ -59,6 +60,12 @@ const showTopBar = computed(() => auth.isAuthenticated && !props.bare && !isTabR
 /** Reviews waiting, as a dot on Practice where they are done; friend requests on Profile, where Friends is. */
 const due = computed(() => todayStore.today?.due ?? 0)
 const friendRequests = computed(() => todayStore.today?.friendRequests ?? 0)
+/**
+ * What the app icon should show: the same number as the dot on Practice.
+ * Undefined until Today has answered, where 0 would wrongly clear a badge a
+ * reminder set. Signing out clears it (store/auth.ts).
+ */
+const iconBadge = computed(() => (auth.isAuthenticated ? todayStore.today?.due : undefined))
 
 function badgeFor(key: string): number {
   if (key === 'practice')
@@ -83,6 +90,12 @@ watch(() => todayStore.today?.unseenAchievements, (unseen) => {
   void markAchievementsSeen(unseen.map(a => a.code)).catch(() => {})
   todayStore.today!.unseenAchievements = []
 })
+
+/** Keep the app icon in step, so a badge a reminder set does not linger after the reviews are done. */
+watch(iconBadge, (count) => {
+  if (count !== undefined)
+    void applyBadge(navigator, count)
+}, { immediate: true })
 
 watch(() => route.fullPath, () => {
   // The WINDOW scrolls, not <main>, so a new page starts at the top only if

@@ -1,4 +1,4 @@
-import type { ReminderRunResult, StreakGoal } from '@nihongo/shared/types'
+import type { PushContent, ReminderRunResult, StreakGoal } from '@nihongo/shared/types'
 
 import { pino } from '@nihongo/shared'
 import { GAMES_ROUTES, ROUTE_BASE_PATHS } from '@nihongo/shared/constants'
@@ -157,7 +157,7 @@ export function reminderPath(dueItems: number): string {
  * table honest: a success clears the failure count, a gone endpoint is
  * deleted (keeping it would retry forever), anything else counts a failure.
  */
-async function pushToUser(userId: string, payload: { title: string, body: string, url: string }): Promise<{ sent: number, failed: number, noSubscription: boolean }> {
+async function pushToUser(userId: string, payload: PushContent): Promise<{ sent: number, failed: number, noSubscription: boolean }> {
   const subs = await db
     .select({
       id: pushSubscriptions.id,
@@ -276,7 +276,10 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
         body: due.items > 0
           ? `${due.items} ${due.items === 1 ? 'item is' : 'items are'} waiting.`
           : 'Reviews all clear. Time to learn something new.',
-        url: reminderPath(due.items)
+        url: reminderPath(due.items),
+        // The icon shows the same number as Practice. Left alone when there
+        // is no language to count in, where 0 would be a guess.
+        ...(c.languageId ? { badge: due.items } : {})
       })
       pushed += outcome.sent
       pushFailed += outcome.failed
@@ -464,7 +467,7 @@ async function claim(userId: string, kind: string, dedupeKey: string, channel: '
  * first, so a retried request never pushes twice. Never throws: a push that
  * fails must not fail what caused it.
  */
-export async function pushEvent(userId: string, kind: string, dedupeKey: string, message: { title: string, body: string, url: string }): Promise<boolean> {
+export async function pushEvent(userId: string, kind: string, dedupeKey: string, message: PushContent): Promise<boolean> {
   try {
     if (!pushConfigured())
       return false
@@ -637,7 +640,8 @@ export async function runNudges(now = new Date()): Promise<ReminderRunResult> {
     if (send && await pushEvent(r.userId, 'due-alert', key, {
       title: 'Reviews ready',
       body: `${due.items} ${due.items === 1 ? 'item is' : 'items are'} waiting for review.`,
-      url: reminderPath(due.items)
+      url: reminderPath(due.items),
+      badge: due.items
     })) {
       result.pushed++
     }

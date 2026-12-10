@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { syncTimezone } from '@/api/notifications'
 import { authClient } from '@/lib/auth-client'
 import { forgetLastToday } from '@/lib/last-today'
+import { applyBadge } from '@/offline/push-message'
 
 import { useOnboardingStore } from './onboarding'
 
@@ -194,6 +195,8 @@ export const useAuthStore = defineStore('auth', () => {
     remember(null)
     // This learner's cached API responses must not outlive their session.
     navigator.serviceWorker?.controller?.postMessage({ type: 'CLEAR_USER_CACHES' })
+    // Nor their count of waiting reviews on the app icon.
+    void applyBadge(navigator, 0)
     // Nor where they were with onboarding, or their day: the next person here
     // is someone else.
     useOnboardingStore().reset()

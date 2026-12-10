@@ -8,6 +8,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import TeacherLine from '@/components/speak/teacher-line.vue'
 import Button from '@/components/ui/button.vue'
 import { playAudioQueue, prefetchAudio, stopAudio } from '@/composables/use-audio'
+import { usePlaybackSession } from '@/composables/use-playback-session'
 
 /**
  * A session as continuous audio, like the original recordings.
@@ -47,6 +48,10 @@ const emit = defineEmits<{
 /** Breath after an answer before the teacher moves on. */
 const AFTER_ANSWER_MS = 1500
 const AFTER_EXPLAIN_MS = 700
+
+// ============ Composables ============
+// Listened to with the screen locked: ask iOS to treat it as a listening session.
+usePlaybackSession()
 
 // ============ Reactive State ============
 const current = ref(0)
