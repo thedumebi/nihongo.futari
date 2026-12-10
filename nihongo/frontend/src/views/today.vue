@@ -265,6 +265,9 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
             >
               {{ sec.title }}
             </div>
+            <p v-if="ci === 0 && sec.description" class="mt-2 px-1 text-sm text-[var(--color-muted)]">
+              {{ sec.description }}
+            </p>
 
             <div class="mt-2">
               <PathNode

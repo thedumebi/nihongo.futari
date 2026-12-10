@@ -246,7 +246,30 @@ export const studyLessonSchema = z.object({
     whyWrong: z.string()
   }).nullish(),
   examples: z.array(grammarExampleSchema),
-  href: z.string()
+  href: z.string(),
+  /**
+   * The one earlier lesson this one builds on, for the "Last time" card: its
+   * title and link, the bridge saying how the two relate, and the minimal
+   * pair, a sentence from that lesson and the same sentence changed by this
+   * one. Null for the first lesson and for points not yet in the curriculum.
+   */
+  buildsOn: z.object({
+    slug: z.string(),
+    title: z.string(),
+    bridge: z.string(),
+    before: grammarExampleSchema.nullable(),
+    after: grammarExampleSchema.nullable()
+  }).nullish(),
+  /**
+   * The chapter the lesson belongs to, and whether it opens it. The opening
+   * lesson shows the chapter's story first: what you can't yet say.
+   */
+  chapter: z.object({
+    code: z.string(),
+    title: z.string(),
+    arc: z.string().nullable(),
+    opens: z.boolean()
+  }).nullish()
 }).openapi('StudyLesson')
 
 export type StudyLesson = z.infer<typeof studyLessonSchema>
@@ -275,6 +298,27 @@ export type StudyHint = z.infer<typeof studyHintSchema>
  * device needs it. This is a learning tool — the only person a peeker cheats is
  * themselves — and the alternative is no offline mode at all.
  */
+/**
+ * A typed question offered another way, for a learner who would rather pick
+ * than type (the "Pick instead of typing" setting).
+ *
+ * `pick` is four options, the right one among them. `tiles` is a sentence
+ * cut into its words, to put in order: a dictation is too easy as a choice
+ * of four sentences, and too hard to type on a phone. Either way the result
+ * is submitted as the typed answer and graded by the question's own grader,
+ * so a right pick counts exactly as a right typed answer.
+ */
+export const typedChoicesSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('pick'), options: z.array(z.string()) }),
+  z.object({ kind: z.literal('tiles'), tiles: z.array(z.string()) })
+]).openapi('TypedChoices')
+
+export type TypedChoices = z.infer<typeof typedChoicesSchema>
+/** How a typed question is answered right now: typed, or picked or built from its typedChoices. */
+export type AnswerMode = 'type' | TypedChoices['kind']
+/** Every answer each typed template has, by template code: where wrong options come from. */
+export type ChoicePools = Map<string, string[]>
+
 export const studyQueueItemSchema = z.object({
   /** Null for an item never studied — the card is created by the first answer. */
   cardId: z.string().nullable(),
@@ -310,6 +354,8 @@ export const studyQueueItemSchema = z.object({
     tokens: z.array(z.array(z.string())).optional()
   }),
   distractors: z.array(z.unknown()),
+  /** A typed question's options, when it has them; null for every other kind. */
+  typedChoices: typedChoicesSchema.nullish(),
   assets: z.record(z.string(), z.unknown()),
   /**
    * Teach before asking. Present only on a grammar card at first exposure —

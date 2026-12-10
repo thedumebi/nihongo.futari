@@ -12,6 +12,7 @@ import WordMeaning from '@/components/ja/word-meaning.vue'
 import Button from '@/components/ui/button.vue'
 import { playAudio } from '@/composables/use-audio'
 import { useFurigana } from '@/composables/use-furigana'
+import { ROUTES } from '@/constants'
 
 /**
  * Learn the point, THEN answer questions about it.
@@ -78,6 +79,16 @@ function selectedIn(example: number): number | null {
   return picked.value?.where === `ex:${example}` ? Number(picked.value.key) : null
 }
 
+/** A word tapped in the "Last time" pair: the sentence from before, or the same one changed. */
+function pickPair(which: 'before' | 'after', token: number | null): void {
+  const word = token === null ? null : props.lesson.buildsOn?.[which]?.tokens[token]?.w
+  picked.value = word ? { where: `pair:${which}`, key: String(token), word } : null
+}
+
+function pairSelected(which: 'before' | 'after'): number | null {
+  return picked.value?.where === `pair:${which}` ? Number(picked.value.key) : null
+}
+
 /** A word tapped in the explanation named `where`. */
 function pickProse(where: string, key: string | null, word: WordGloss | null): void {
   picked.value = key && word ? { where, key, word } : null
@@ -96,14 +107,23 @@ function proseSelected(where: string): string | null {
  * one, rather than a deck of empty headings.
  */
 type Card
-  = | { kind: 'meaning' }
+  = | { kind: 'chapter' }
+    | { kind: 'last-time' }
+    | { kind: 'meaning' }
     | { kind: 'formation' }
     | { kind: 'examples' }
     | { kind: 'nuance' }
     | { kind: 'mistake' }
 
 const cards = computed<Card[]>(() => {
-  const list: Card[] = [{ kind: 'meaning' }]
+  // The curriculum is linked the way Petzold's *Code* is: a chapter opens on
+  // what you can't yet say, and every lesson starts from the one it builds on.
+  const list: Card[] = []
+  if (props.lesson.chapter?.opens && props.lesson.chapter.arc)
+    list.push({ kind: 'chapter' })
+  if (props.lesson.buildsOn)
+    list.push({ kind: 'last-time' })
+  list.push({ kind: 'meaning' })
   if (props.lesson.formations.length > 0)
     list.push({ kind: 'formation' })
   if (props.lesson.examples.length > 0)
@@ -201,7 +221,80 @@ function onTouchEnd(e: TouchEvent): void {
     </div>
 
     <div class="mt-6 min-h-[16rem] rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 text-left shadow-[0_2px_0_var(--color-border)]">
-      <template v-if="card?.kind === 'meaning'">
+      <template v-if="card?.kind === 'chapter' && lesson.chapter">
+        <p class="text-center text-xs font-medium tracking-wide text-[var(--color-muted)] uppercase">
+          A new chapter
+        </p>
+        <h3 class="mt-2 text-center text-xl font-semibold">
+          {{ lesson.chapter.title }}
+        </h3>
+        <p class="mt-5 text-base leading-relaxed">
+          <JaProse :text="lesson.chapter.arc ?? ''" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('arc')" @pick="(k, w) => pickProse('arc', k, w)" />
+        </p>
+      </template>
+
+      <template v-else-if="card?.kind === 'last-time' && lesson.buildsOn">
+        <h3 class="text-sm font-medium">
+          Last time
+        </h3>
+        <p class="mt-1 text-sm text-[var(--color-muted)]">
+          This builds on
+          <RouterLink
+            :to="ROUTES.LESSON_DETAIL(lesson.buildsOn.slug)"
+            class="underline underline-offset-4 transition hover:text-[var(--color-text)]"
+            style="font-family: var(--font-jp)"
+          >
+            {{ lesson.buildsOn.title }}
+          </RouterLink>
+        </p>
+        <!-- The minimal pair: the sentence you already know, then the same
+             sentence with this lesson's one change. -->
+        <div v-if="lesson.buildsOn.after" class="mt-5 space-y-3">
+          <div v-if="lesson.buildsOn.before" class="rounded-2xl bg-[var(--color-bg)] p-3">
+            <p class="text-xs text-[var(--color-muted)]">
+              You know
+            </p>
+            <p class="mt-1 text-base leading-relaxed">
+              <TokenLine
+                :tokens="lesson.buildsOn.before.tokens"
+                :text="lesson.buildsOn.before.text"
+                :reading="lesson.buildsOn.before.reading ?? ''"
+                :mode="mode"
+                :known-kanji="knownKanji"
+                :selected="pairSelected('before')"
+                @pick="t => pickPair('before', t)"
+              />
+            </p>
+            <p v-if="showEnglish && lesson.buildsOn.before.translation" class="mt-1 text-sm text-[var(--color-muted)]">
+              {{ lesson.buildsOn.before.translation }}
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--color-primary)] p-3">
+            <p class="text-xs text-[var(--color-muted)]">
+              Now
+            </p>
+            <p class="mt-1 text-base leading-relaxed">
+              <TokenLine
+                :tokens="lesson.buildsOn.after.tokens"
+                :text="lesson.buildsOn.after.text"
+                :reading="lesson.buildsOn.after.reading ?? ''"
+                :mode="mode"
+                :known-kanji="knownKanji"
+                :selected="pairSelected('after')"
+                @pick="t => pickPair('after', t)"
+              />
+            </p>
+            <p v-if="showEnglish && lesson.buildsOn.after.translation" class="mt-1 text-sm text-[var(--color-muted)]">
+              {{ lesson.buildsOn.after.translation }}
+            </p>
+          </div>
+        </div>
+        <p class="mt-5 text-base leading-relaxed">
+          <JaProse :text="lesson.buildsOn.bridge" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('bridge')" @pick="(k, w) => pickProse('bridge', k, w)" />
+        </p>
+      </template>
+
+      <template v-else-if="card?.kind === 'meaning'">
         <p class="text-center text-xl">
           {{ lesson.meaningShort }}
         </p>

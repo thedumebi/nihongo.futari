@@ -7,6 +7,7 @@ import { Check } from 'lucide-vue-next'
 import { updateStudySettings } from '@/api/settings'
 import BottomSheet from '@/components/ui/bottom-sheet.vue'
 import SwitchRow from '@/components/ui/switch-row.vue'
+import { pickInsteadOfTyping } from '@/composables/use-answer-mode'
 import { setStreakCelebrations, streakCelebrationsOn } from '@/composables/use-answer-streak'
 import { chimesEnabled, playChime } from '@/composables/use-chime'
 import { FURIGANA_MODE_LABELS, useFurigana } from '@/composables/use-furigana'
@@ -103,6 +104,11 @@ async function setCelebrations(on: boolean) {
             v-model="showEnglish"
             title="English under examples"
             text="Turn it off to read the Japanese on its own first."
+          />
+          <SwitchRow
+            v-model="pickInsteadOfTyping"
+            title="Pick instead of typing"
+            text="Questions that ask you to type show four options instead, and a sentence you hear comes as words to put in order. A right pick counts the same."
           />
           <SwitchRow
             :model-value="chimesEnabled"

@@ -19,8 +19,6 @@ import { ROUTES } from '@/constants'
 interface Props {
   /** 0 to 1. */
   progress: number
-  /** Right answers in a row. */
-  combo?: number
   /** Where close goes when there is no history to return through. */
   closeTo?: string
   /** Show the furigana switch, and whether readings are showing. */
@@ -29,7 +27,7 @@ interface Props {
   englishOption?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), { combo: 0, closeTo: ROUTES.TODAY, furigana: null, englishOption: false })
+const props = withDefaults(defineProps<Props>(), { closeTo: ROUTES.TODAY, furigana: null, englishOption: false })
 
 const emit = defineEmits<{ toggleFurigana: [] }>()
 
@@ -59,7 +57,7 @@ function close() {
       >
         <X class="h-6 w-6" :stroke-width="1.8" />
       </button>
-      <ProgressTrack :progress="progress" :combo="combo" />
+      <ProgressTrack :progress="progress" />
       <button
         v-if="furigana !== null"
         type="button"

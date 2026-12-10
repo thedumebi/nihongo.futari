@@ -21,6 +21,14 @@ const lang = useLanguageStore()
 // The same reading setting as the study card — one choice, honoured everywhere.
 const { mode, knownKanji, loadKnownKanji, loadSettings } = useFurigana()
 const point = ref<GrammarPointView | null>(null)
+
+/**
+ * The point's links, split by what they mean. "Builds on" is the earlier
+ * lesson this one stands on; everything else (contrasts, similar, formal
+ * variants) is a neighbour you might confuse it with.
+ */
+const buildsOn = computed(() => point.value?.related.filter(r => r.kind === 'builds-on') ?? [])
+const confusable = computed(() => point.value?.related.filter(r => r.kind !== 'builds-on') ?? [])
 const loading = ref(true)
 const notFound = ref(false)
 
@@ -229,12 +237,31 @@ watch(() => route.params.slug, load)
             </div>
           </div>
         </section>
-        <section v-if="point.related.length" class="mt-8">
+        <section v-if="buildsOn.length" class="mt-8">
+          <h2 class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
+            Builds on
+          </h2>
+          <ul class="mt-2 space-y-3">
+            <li v-for="rel in buildsOn" :key="rel.slug" class="border-t border-[var(--color-border)] pt-3">
+              <router-link
+                :to="ROUTES.GRAMMAR_DETAIL(rel.slug)"
+                class="text-lg underline underline-offset-4"
+                style="font-family: var(--font-jp)"
+              >
+                {{ rel.title }}
+              </router-link>
+              <p v-if="rel.note" class="mt-1 text-sm text-[var(--color-text)]">
+                {{ rel.note }}
+              </p>
+            </li>
+          </ul>
+        </section>
+        <section v-if="confusable.length" class="mt-8">
           <h2 class="text-xs uppercase tracking-wide text-[var(--color-muted)]">
             Don't confuse this with
           </h2>
           <ul class="mt-2 space-y-3">
-            <li v-for="rel in point.related" :key="rel.slug + rel.kind" class="border-t border-[var(--color-border)] pt-3">
+            <li v-for="rel in confusable" :key="rel.slug + rel.kind" class="border-t border-[var(--color-border)] pt-3">
               <router-link
                 :to="ROUTES.GRAMMAR_DETAIL(rel.slug)"
                 class="text-lg underline underline-offset-4"

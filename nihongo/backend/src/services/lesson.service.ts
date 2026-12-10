@@ -35,6 +35,7 @@ import { DateTime } from 'luxon'
 
 import { withAssetUrls } from '../lib/assets.js'
 import { readingFor } from '../lib/token-reading.js'
+import { answersByTemplate, typedChoicesFor } from '../lib/typed-choices.js'
 import { recordActivity } from './activities.service.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
 import { withCurrentAudio } from './clips.service.js'
@@ -43,6 +44,7 @@ import { loadExamples, loadLessons } from './grammar.service.js'
 import { getKanaLesson, KANA_SLUG_PREFIX, kanaLessonItems, kanaLessonSummaries } from './kana-lesson.service.js'
 import { learnerState } from './learner-state.service.js'
 import { saveStudyItem } from './srs.service.js'
+import { choicePools } from './typed-choices.service.js'
 
 /**
  * Japanese embedded in English prose, with readings attached.
@@ -138,6 +140,7 @@ async function lessonRows(languageId: string) {
       category: grammarPoints.category,
       unitCode: curriculumUnits.code,
       unitTitle: curriculumUnits.title,
+      unitDescription: curriculumUnits.description,
       unitImage: curriculumUnits.imageUrl,
       unitSort: curriculumUnits.sortIndex,
       exampleCount: sql<number>`(
@@ -191,7 +194,7 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   const levels = new Map<string, {
     level: string
     sort: number
-    groups: Map<string, { code: string | null, title: string | null, imageUrl: string | null, lessons: LessonSummary[] }>
+    groups: Map<string, { code: string | null, title: string | null, description: string | null, imageUrl: string | null, lessons: LessonSummary[] }>
   }>()
 
   let next: LessonListResponse['next'] = null
@@ -211,6 +214,7 @@ export async function listLessons(userId: string, languageCode: string, state?: 
       ?? {
         code: r.unitCode ?? r.category,
         title: r.unitTitle ?? CATEGORY_TITLES[r.category ?? ''] ?? null,
+        description: r.unitCode ? r.unitDescription : null,
         imageUrl: r.unitImage,
         lessons: []
       }
@@ -256,7 +260,7 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   const first = [...levels.values()].sort((a, b) => a.sort - b.sort)[0]
   if (first && kanaLessons.length > 0) {
     first.groups = new Map([
-      ['writing-system', { code: 'writing-system', title: 'The writing system', imageUrl: null, lessons: kanaLessons }],
+      ['writing-system', { code: 'writing-system', title: 'The writing system', description: null, imageUrl: null, lessons: kanaLessons }],
       ...first.groups
     ])
     // An unfinished kana lesson first, then the next new one.
@@ -351,6 +355,8 @@ export async function getLesson(userId: string, languageCode: string, slug: stri
 
   // Easiest first: the meaning question introduces, the rest build on it.
   // Clips only while they say what the sentence says now (see clips.service).
+  const pools = await choicePools()
+  const alongside = answersByTemplate(questions)
   const ordered = [...await withCurrentAudio(questions)].sort((a, b) => Number(b.firstExposureOnly) - Number(a.firstExposureOnly))
 
   return {
@@ -359,6 +365,9 @@ export async function getLesson(userId: string, languageCode: string, slug: stri
     prose: await proseFurigana(languageCode, [
       lesson.meaningLong,
       lesson.nuance,
+      // The "Last time" card and a chapter's opening card.
+      lesson.buildsOn?.bridge,
+      lesson.chapter?.arc,
       // "How it attaches" is the slide that actually teaches the conjugation —
       // 食べる → 食べ + ます / て / た / ない — so it is the LAST place that
       // should be printing kanji a beginner cannot read.
@@ -383,6 +392,7 @@ export async function getLesson(userId: string, languageCode: string, slug: stri
     questions: ordered.map(({ firstExposureOnly: _drop, ...q }) => ({
       ...q,
       prompt: withPromptTokens(q.prompt as Record<string, unknown>, g, q.answer) as typeof q.prompt,
+      typedChoices: typedChoicesFor(q, pools, alongside),
       assets: withAssetUrls(q.assets)
     })),
     status: statusOf(point),

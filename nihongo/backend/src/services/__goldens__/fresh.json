@@ -5,7 +5,7 @@
     "newToday": 0,
     "newLimit": 10,
     "extrasLeft": 0,
-    "newAvailable": 599,
+    "newAvailable": 670,
     "stageWait": null,
     "celebrate": null,
     "nextLesson": {
@@ -150,7 +150,7 @@
       "due": 0,
       "dueCards": 0,
       "learning": 0,
-      "newAvailable": 599,
+      "newAvailable": 670,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -193,6 +193,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -247,6 +248,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "u"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-o.m4a"
         },
@@ -279,6 +289,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "i",
+            "u",
+            "e",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-i.m4a"
         },
@@ -315,6 +334,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -363,6 +383,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -402,6 +423,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "a",
+            "u",
+            "e",
+            "o"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-u.m4a"
         },
@@ -434,6 +464,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "i"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-e.m4a"
         },
@@ -470,6 +509,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -523,6 +563,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -572,6 +613,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "o",
+            "u",
+            "i",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-a.m4a"
         },
@@ -621,7 +671,7 @@
       "due": 0,
       "dueCards": 0,
       "learning": 0,
-      "newAvailable": 599,
+      "newAvailable": 670,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -664,6 +714,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -718,6 +769,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "u"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-o.m4a"
         },
@@ -750,6 +810,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "i",
+            "u",
+            "e",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-i.m4a"
         },
@@ -786,6 +855,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -834,6 +904,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -873,6 +944,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "a",
+            "u",
+            "e",
+            "o"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-u.m4a"
         },
@@ -905,6 +985,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "i"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-e.m4a"
         },
@@ -941,6 +1030,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -994,6 +1084,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1043,6 +1134,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "o",
+            "u",
+            "i",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-a.m4a"
         },
@@ -1092,7 +1192,7 @@
       "due": 0,
       "dueCards": 0,
       "learning": 0,
-      "newAvailable": 599,
+      "newAvailable": 670,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -1135,6 +1235,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1189,6 +1290,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "u"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-o.m4a"
         },
@@ -1221,6 +1331,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "i",
+            "u",
+            "e",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-i.m4a"
         },
@@ -1257,6 +1376,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1305,6 +1425,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1344,6 +1465,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "a",
+            "u",
+            "e",
+            "o"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-u.m4a"
         },
@@ -1376,6 +1506,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "i"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-e.m4a"
         },
@@ -1412,6 +1551,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1465,6 +1605,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1514,6 +1655,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "o",
+            "u",
+            "i",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-a.m4a"
         },
@@ -1563,7 +1713,7 @@
       "due": 0,
       "dueCards": 0,
       "learning": 0,
-      "newAvailable": 599,
+      "newAvailable": 670,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -1606,6 +1756,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1660,6 +1811,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "u"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-o.m4a"
         },
@@ -1692,6 +1852,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "i",
+            "u",
+            "e",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-i.m4a"
         },
@@ -1728,6 +1897,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1776,6 +1946,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1815,6 +1986,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "a",
+            "u",
+            "e",
+            "o"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-u.m4a"
         },
@@ -1847,6 +2027,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "i"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-e.m4a"
         },
@@ -1883,6 +2072,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1936,6 +2126,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -1985,6 +2176,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "o",
+            "u",
+            "i",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-a.m4a"
         },
@@ -2034,7 +2234,7 @@
       "due": 0,
       "dueCards": 0,
       "learning": 0,
-      "newAvailable": 599,
+      "newAvailable": 670,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -2077,6 +2277,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -2131,6 +2332,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "u"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-o.m4a"
         },
@@ -2163,6 +2373,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "i",
+            "u",
+            "e",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-i.m4a"
         },
@@ -2199,6 +2418,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -2247,6 +2467,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -2286,6 +2507,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "a",
+            "u",
+            "e",
+            "o"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-u.m4a"
         },
@@ -2318,6 +2548,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "e",
+            "a",
+            "o",
+            "i"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-e.m4a"
         },
@@ -2354,6 +2593,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -2407,6 +2647,7 @@
           ]
         },
         "distractors": [],
+        "typedChoices": null,
         "assets": {
           "strokes": [
             {
@@ -2456,6 +2697,15 @@
           ]
         },
         "distractors": [],
+        "typedChoices": {
+          "kind": "pick",
+          "options": [
+            "o",
+            "u",
+            "i",
+            "a"
+          ]
+        },
         "assets": {
           "audio": "/audio/kana/hiragana-a.m4a"
         },
@@ -2614,12 +2864,13 @@
     "levels": [
       {
         "level": "N5",
-        "total": 161,
+        "total": 232,
         "completed": 0,
         "groups": [
           {
             "code": "writing-system",
             "title": "The writing system",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -2913,586 +3164,104 @@
             ]
           },
           {
-            "code": "auxiliary",
-            "title": "Verb and adjective endings",
+            "code": "n5-ch01",
+            "title": "Words that work whole",
+            "description": "You can't yet say anything at all. These phrases work before you know why.",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "desu",
-                "title": "です",
-                "meaningShort": "The polite copula: \"is / am / are\".",
+                "slug": "greetings",
+                "title": "おはようございます / こんにちは / こんばんは",
+                "meaningShort": "Good morning, hello, good evening.",
                 "exampleCount": 4,
-                "questionCount": 12,
+                "questionCount": 7,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "masu",
-                "title": "〜ます",
-                "meaningShort": "Makes a verb polite.",
-                "exampleCount": 4,
-                "questionCount": 10,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ta-form",
-                "title": "〜た (past)",
-                "meaningShort": "Plain past tense.",
-                "exampleCount": 4,
-                "questionCount": 10,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nai",
-                "title": "〜ない",
-                "meaningShort": "Plain negative.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mashou",
-                "title": "〜ましょう",
-                "meaningShort": "Let's do X, or shall I?",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tai",
-                "title": "〜たい",
-                "meaningShort": "Want to do something.",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "sugiru",
-                "title": "〜すぎる",
-                "meaningShort": "Too much.",
-                "exampleCount": 4,
+                "slug": "sumimasen",
+                "title": "すみません",
+                "meaningShort": "Excuse me; I'm sorry; thank you for the trouble.",
+                "exampleCount": 3,
                 "questionCount": 5,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "deshou",
-                "title": "〜でしょう",
-                "meaningShort": "Probably: a guess.",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "slug": "douzo-doumo",
+                "title": "どうぞ / どうも",
+                "meaningShort": "Please, go ahead; thanks.",
+                "exampleCount": 5,
+                "questionCount": 7,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "masen",
-                "title": "〜ません",
-                "meaningShort": "Polite negative.",
+                "slug": "onegaishimasu",
+                "title": "お願いします",
+                "meaningShort": "Please (I would like this).",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 7,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "mashita",
-                "title": "〜ました",
-                "meaningShort": "Polite past.",
+                "slug": "itadakimasu",
+                "title": "いただきます / ごちそうさま",
+                "meaningShort": "Said before and after a meal.",
+                "exampleCount": 3,
+                "questionCount": 5,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch02",
+            "title": "Saying what something is",
+            "description": "You can greet people, but you can't yet say who you are or what anything is.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "desu",
+                "title": "です",
+                "meaningShort": "The polite \"is\": ties a noun to the sentence.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 7,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "masen-deshita",
-                "title": "〜ませんでした",
-                "meaningShort": "Polite negative past.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nakatta",
-                "title": "〜なかった",
-                "meaningShort": "Plain negative past.",
+                "slug": "hajimemashite",
+                "title": "はじめまして / どうぞよろしく",
+                "meaningShort": "How do you do; pleased to meet you.",
                 "exampleCount": 4,
                 "questionCount": 8,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "deshita",
-                "title": "〜でした",
-                "meaningShort": "Polite past copula.",
+                "slug": "san",
+                "title": "〜さん",
+                "meaningShort": "Mr, Ms, Mrs: a polite tag on another person's name.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wa-particle",
+                "title": "は (topic)",
+                "meaningShort": "Sets the topic: \"as for X\".",
+                "exampleCount": 4,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "ja-arimasen",
                 "title": "〜じゃありません",
-                "meaningShort": "Polite negative copula.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              }
-            ]
-          },
-          {
-            "code": "construction",
-            "title": "Sentence patterns",
-            "imageUrl": null,
-            "lessons": [
-              {
-                "slug": "verb-classes",
-                "title": "Verb classes",
-                "meaningShort": "Every Japanese verb belongs to one of three groups, and the group decides how it changes.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "dictionary-form",
-                "title": "Dictionary form",
-                "meaningShort": "The unconjugated verb: how it is listed, and the base every other form is built from.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-form",
-                "title": "〜て form",
-                "meaningShort": "Links clauses, and is the base for many other patterns.",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "teiru",
-                "title": "〜ている",
-                "meaningShort": "Ongoing action, or a resulting state.",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kara-made",
-                "title": "〜から〜まで",
-                "meaningShort": "From A to B, in time or space.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "hou-ga",
-                "title": "〜ほうが",
-                "meaningShort": "Marks the preferred or greater of two options.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "i-adjective",
-                "title": "い-adjectives",
-                "meaningShort": "Adjectives that conjugate on their own.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "na-adjective",
-                "title": "な-adjectives",
-                "meaningShort": "Adjectives that behave like nouns.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ta-koto-ga-aru",
-                "title": "〜たことがある",
-                "meaningShort": "Experience: \"have done X before\".",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mae-ni",
-                "title": "〜前に",
-                "meaningShort": "Before doing something.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ato-de",
-                "title": "〜後で",
-                "meaningShort": "After doing something.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "toki",
-                "title": "〜とき",
-                "meaningShort": "When: the time at which something happens.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tara",
-                "title": "〜たら",
-                "meaningShort": "If / when: the general-purpose conditional.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "naru",
-                "title": "〜になる / 〜くなる",
-                "meaningShort": "Become.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kosoado",
-                "title": "これ・それ・あれ・どれ",
-                "meaningShort": "This, that, that over there, which.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-kara",
-                "title": "〜てから",
-                "meaningShort": "After doing, and then.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "shika-nai",
-                "title": "〜しか〜ない",
-                "meaningShort": "Only, and not enough.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "i-adj-negative",
-                "title": "い-adjective negative",
-                "meaningShort": "Not (adjective).",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "i-adj-past",
-                "title": "い-adjective past",
-                "meaningShort": "Was (adjective).",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "na-adj-past",
-                "title": "な-adjective past",
-                "meaningShort": "Was (adjective).",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "adverb-ku",
-                "title": "Adjective → adverb",
-                "meaningShort": "Turns an adjective into an adverb.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "question-words",
-                "title": "Question words",
-                "meaningShort": "What, who, where, when, how.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "doushite",
-                "title": "どうして / なぜ",
-                "meaningShort": "Why.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-tsu",
-                "title": "〜つ (counter)",
-                "meaningShort": "The general counter, one to ten.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-nin",
-                "title": "〜人 (counter)",
-                "meaningShort": "Counter for people.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-mai",
-                "title": "〜枚 (counter)",
-                "meaningShort": "Counter for flat things.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-hon",
-                "title": "〜本 (counter)",
-                "meaningShort": "Counter for long thin things.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-ji-fun",
-                "title": "〜時 / 〜分 (time)",
-                "meaningShort": "O'clock and minutes.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "counter-sai",
-                "title": "〜歳 (age)",
-                "meaningShort": "Counter for years of age.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nan-no",
-                "title": "何の / どんな",
-                "meaningShort": "What kind of.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "dochira",
-                "title": "どちら / どっち",
-                "meaningShort": "Which of two.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "modifying-clause",
-                "title": "Relative clause",
-                "meaningShort": "A clause describing a noun.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-negative",
-                "title": "〜ないで",
-                "meaningShort": "Without doing, or instead of doing.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nakute",
-                "title": "〜なくて",
-                "meaningShort": "Not, and so: a negative reason.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-adjective",
-                "title": "Adjective linking",
-                "meaningShort": "And: joining adjectives.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "position-nouns",
-                "title": "〜の中 / 上 / 下 / 前 / 後ろ",
-                "meaningShort": "Position words.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "teiru-habit",
-                "title": "〜ている (habit)",
-                "meaningShort": "A repeated action, not just an ongoing one.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-form-sequence",
-                "title": "〜て、〜て",
-                "meaningShort": "And then: a sequence of actions.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nani-ka",
-                "title": "何か / だれか / どこか",
-                "meaningShort": "Something, someone, somewhere.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nani-mo",
-                "title": "何も / だれも / どこも",
-                "meaningShort": "Nothing, nobody, nowhere.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-purpose",
-                "title": "に (purpose of going)",
-                "meaningShort": "Go somewhere in order to do something.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "word-order",
-                "title": "Word order",
-                "meaningShort": "The verb goes last.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "subject-drop",
-                "title": "Leaving things out",
-                "meaningShort": "Anything understood is dropped.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              }
-            ]
-          },
-          {
-            "code": "particle",
-            "title": "Particles",
-            "imageUrl": null,
-            "lessons": [
-              {
-                "slug": "wa-particle",
-                "title": "は (topic)",
-                "meaningShort": "Marks the topic: \"as for X\".",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ga-particle",
-                "title": "が (subject)",
-                "meaningShort": "Marks the grammatical subject, and new information.",
-                "exampleCount": 4,
-                "questionCount": 10,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-direction",
-                "title": "に (direction / time)",
-                "meaningShort": "Marks a destination, a point in time, or an indirect object.",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "wo-object",
-                "title": "を (object)",
-                "meaningShort": "Marks the direct object.",
-                "exampleCount": 4,
-                "questionCount": 11,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mo-particle",
-                "title": "も (also)",
-                "meaningShort": "\"Also / too\", and with a negative, \"not either\".",
-                "exampleCount": 4,
-                "questionCount": 10,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "no-possessive",
-                "title": "の (possessive / linking)",
-                "meaningShort": "Links two nouns: possession, type, or origin.",
+                "meaningShort": "The polite \"is not\".",
                 "exampleCount": 4,
                 "questionCount": 11,
                 "status": "not-started",
@@ -3503,113 +3272,219 @@
                 "title": "か (question)",
                 "meaningShort": "Turns a statement into a question.",
                 "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hai-iie",
+                "title": "はい / いいえ",
+                "meaningShort": "Yes and no, followed by the answer.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sou-desu-ka",
+                "title": "そうですか",
+                "meaningShort": "\"Is that so?\" or \"Oh, I see.\"",
+                "exampleCount": 3,
+                "questionCount": 7,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "subject-drop",
+                "title": "Leaving things out",
+                "meaningShort": "Drop what both people already understand.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mo-particle",
+                "title": "も (also)",
+                "meaningShort": "\"Also\", \"too\": replaces は.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch03",
+            "title": "Pointing and owning",
+            "description": "You can't yet point at a thing, ask what it is, or say whose it is.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "kosoado",
+                "title": "これ / それ / あれ",
+                "meaningShort": "This, that near you, that over there: pointing words for things.",
+                "exampleCount": 4,
                 "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "de-location",
-                "title": "で (place of action)",
-                "meaningShort": "Marks where an action happens.",
+                "slug": "nan-desu-ka",
+                "title": "何ですか",
+                "meaningShort": "\"What is it?\": a question word that stands where the answer will go.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "de-means",
-                "title": "で (by means of)",
-                "meaningShort": "Marks a tool, method or material.",
+                "slug": "no-possessive",
+                "title": "の (linking nouns)",
+                "meaningShort": "Joins two nouns: the first describes the second (\"my book\").",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "he-direction",
-                "title": "へ (toward)",
-                "meaningShort": "Marks direction of movement.",
+                "slug": "nan-no",
+                "title": "何の",
+                "meaningShort": "\"What kind of?\": 何 in the slot in front of の.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "to-with",
-                "title": "と (with / and)",
-                "meaningShort": "Joins nouns exhaustively, or marks who you do something with.",
+                "slug": "no-mine",
+                "title": "の (noun left out)",
+                "meaningShort": "Stop after の and the noun is understood: \"mine\".",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kono-sono-ano",
+                "title": "この / その / あの",
+                "meaningShort": "\"This / that ___\": pointing words that must have a noun after them.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dare",
+                "title": "だれ / だれの",
+                "meaningShort": "\"Who?\" and \"whose?\": question words for people.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dore-dono",
+                "title": "どれ / どの",
+                "meaningShort": "\"Which one?\": the question form of これ and この.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "koko-soko-asoko",
+                "title": "ここ / そこ / あそこ",
+                "meaningShort": "Here, there near you, over there: pointing words for places.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "doko",
+                "title": "どこ",
+                "meaningShort": "\"Where?\": the question form of ここ.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "o-go",
+                "title": "お〜 / ご〜",
+                "meaningShort": "A polite prefix on things that belong to someone else, and on a few everyday words.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-and",
+                "title": "と (and)",
+                "meaningShort": "Joins nouns as equals and says the list is complete.",
+                "exampleCount": 4,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "ya-particle",
-                "title": "や (and, among others)",
-                "meaningShort": "Joins nouns as examples, not a complete list.",
+                "title": "や〜など",
+                "meaningShort": "Gives a few examples and leaves the list open; など says \"and so on\" aloud.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch04",
+            "title": "Numbers, clocks and calendars",
+            "description": "You can't yet say a price, an age, a time or a date.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "numbers",
+                "title": "Numbers 1 to 9,999 / 何番",
+                "meaningShort": "Counting from one to nine thousand nine hundred and ninety-nine.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "yori",
-                "title": "〜より (than)",
-                "meaningShort": "Marks the thing compared against.",
+                "slug": "counter-en",
+                "title": "〜円 / いくら",
+                "meaningShort": "Yen, and how to ask the price.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "dake",
-                "title": "〜だけ (only)",
-                "meaningShort": "Only, just.",
+                "slug": "counter-sai",
+                "title": "〜歳 (age)",
+                "meaningShort": "Years of age, and how to ask it.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "ne-particle",
-                "title": "ね (agreement)",
-                "meaningShort": "Seeking agreement: \"isn't it?\"",
+                "slug": "counter-ji",
+                "title": "〜時 / 半",
+                "meaningShort": "The hour on the clock, and the half hour.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "yo-particle",
-                "title": "よ (telling)",
-                "meaningShort": "Telling the listener something new.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "made-time",
-                "title": "〜まで",
-                "meaningShort": "Until, as far as.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kara-from",
-                "title": "〜から (from)",
-                "meaningShort": "From: a starting point.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "gurai",
-                "title": "〜ぐらい / 〜くらい",
-                "meaningShort": "About, approximately.",
+                "slug": "counter-fun",
+                "title": "〜分",
+                "meaningShort": "Minutes after the hour.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
@@ -3618,43 +3493,1085 @@
               {
                 "slug": "goro",
                 "title": "〜ごろ",
-                "meaningShort": "Around (a point in time).",
+                "meaningShort": "\"Around\": loosens a point in time.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-youbi",
+                "title": "〜曜日 (weekdays)",
+                "meaningShort": "The seven days of the week, and how to ask which.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ka-or",
+                "title": "か (or)",
+                "meaningShort": "Between two nouns: \"A or B\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-gatsu",
+                "title": "〜月 / 〜年",
+                "meaningShort": "The twelve months and the year.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-nichi",
+                "title": "〜日 (dates)",
+                "meaningShort": "The day of the month.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "itsu",
+                "title": "いつ",
+                "meaningShort": "\"When?\": a question that does not choose a unit.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "deshita",
+                "title": "〜でした",
+                "meaningShort": "The polite \"was\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ja-arimasen-deshita",
+                "title": "〜じゃありませんでした",
+                "meaningShort": "The polite \"was not\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-from",
+                "title": "から (from a time)",
+                "meaningShort": "\"From\": marks where a time starts.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "made-time",
+                "title": "まで (until)",
+                "meaningShort": "\"Until\": marks where a stretch of time ends.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch05",
+            "title": "Describing things",
+            "description": "You can name things, but you can't say what they are like.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "i-adjective",
+                "title": "い-adjectives",
+                "meaningShort": "Words like 高い that describe, and end in い.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "i-adj-modifying",
+                "title": "い-adjective + noun",
+                "meaningShort": "An adjective straight in front of a noun describes it.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "i-adj-negative",
+                "title": "〜くないです",
+                "meaningShort": "The negative of an い-adjective: \"is not\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ii-yoi",
+                "title": "いい → よくない",
+                "meaningShort": "いい (\"good\") makes its negative from an older form, よい.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "i-adj-past",
+                "title": "〜かったです",
+                "meaningShort": "The past of an い-adjective: \"was\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "i-adj-negative-past",
+                "title": "〜くなかったです",
+                "meaningShort": "The negative past of an い-adjective: \"was not\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "na-adjective",
+                "title": "な-adjectives",
+                "meaningShort": "The second kind of adjective: it leans on です like a noun.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "na-adj-modifying",
+                "title": "な-adjective + noun",
+                "meaningShort": "A な-adjective needs な to join a noun.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "na-adj-negative",
+                "title": "な-adjectives: not, was, was not",
+                "meaningShort": "A な-adjective takes every noun ending: is not, was, was not.",
+                "exampleCount": 4,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "totemo",
+                "title": "とても",
+                "meaningShort": "\"Very\": turns an adjective up.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "amari",
+                "title": "あまり〜ない",
+                "meaningShort": "\"Not very\": softens a negative.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "zenzen",
+                "title": "ぜんぜん〜ない",
+                "meaningShort": "\"Not at all\": the strongest negative.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dou",
+                "title": "どうですか",
+                "meaningShort": "\"How is it?\": asks for a description.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "donna",
+                "title": "どんな",
+                "meaningShort": "\"What sort of ___?\": asks for a description of the noun.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "no-pronoun",
+                "title": "の (one)",
+                "meaningShort": "の stands in for a noun after an adjective: \"the new one\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch06",
+            "title": "Reacting and joining",
+            "description": "Your sentences are correct but each one stands alone. You can't yet share a feeling or join two thoughts.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ne-particle",
+                "title": "ね",
+                "meaningShort": "Shares what you both can see: \"isn't it\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sou-desu-ne",
+                "title": "そうですね",
+                "meaningShort": "\"Yes, isn't it\" or \"well, let me see\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "yo-particle",
+                "title": "よ",
+                "meaningShort": "Tells the listener something they may not know.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "soshite",
+                "title": "そして",
+                "meaningShort": "\"And\", \"and also\": adds a whole sentence.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-adjective",
+                "title": "〜くて (joining い-adjectives)",
+                "meaningShort": "Joins two い-adjectives in one sentence: \"and\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "de-linking",
+                "title": "〜で (joining な-adjectives and nouns)",
+                "meaningShort": "Joins な-adjectives and nouns in one sentence: \"and\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "demo",
+                "title": "でも",
+                "meaningShort": "\"But\": starts a sentence that turns against the last.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ga-but",
+                "title": "〜が (but)",
+                "meaningShort": "\"But\": joins two sentences without stopping.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch07",
+            "title": "は and が",
+            "description": "は sets a topic, but you can't yet pick one thing out, or say what you like, are good at, or want.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ga-particle",
+                "title": "が (picking out)",
+                "meaningShort": "Points at one thing as the answer: \"it is X\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wa-ga",
+                "title": "〜は〜が",
+                "meaningShort": "A topic first, then the part of it that the adjective is about.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "suki",
+                "title": "〜が好き / きらい",
+                "meaningShort": "\"Like\" in the は〜が frame: the thing liked takes が.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "jouzu-heta",
+                "title": "〜が上手 / 下手",
+                "meaningShort": "\"Good at\" and \"bad at\": the skill takes が.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hoshii",
+                "title": "〜がほしい",
+                "meaningShort": "\"Want\" a thing: the thing wanted takes が.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wa-contrast",
+                "title": "は (contrast)",
+                "meaningShort": "Two は in a row hold two things up against each other.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch08",
+            "title": "Comparing",
+            "description": "You can describe one thing, but you can't weigh it against another.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "yori",
+                "title": "〜より",
+                "meaningShort": "\"Than\": marks the thing you measure against.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hou-ga",
+                "title": "〜のほうが",
+                "meaningShort": "\"The X side is more\": marks the winner of a comparison.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dochira",
+                "title": "どちら / どっち",
+                "meaningShort": "\"Which of the two?\": asks for the winner.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ichiban",
+                "title": "一番",
+                "meaningShort": "\"Number one\": the most, out of three or more.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "motto",
+                "title": "もっと",
+                "meaningShort": "\"More\": more than what you have just seen.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "onaji",
+                "title": "同じ",
+                "meaningShort": "\"Same\": says that two things match.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch09",
+            "title": "Doing things",
+            "description": "Everything so far has been \"is\". You can't yet say that anyone does anything.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "masu",
+                "title": "〜ます",
+                "meaningShort": "The polite ending of a verb: \"do\", \"will do\".",
+                "exampleCount": 4,
+                "questionCount": 8,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wo-object",
+                "title": "を (object)",
+                "meaningShort": "Marks the thing the action lands on.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wo-kudasai",
+                "title": "〜をください",
+                "meaningShort": "\"Please give me\": asks for a thing.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "suru-verbs",
+                "title": "〜します",
+                "meaningShort": "します is \"do\": turns an activity noun into a verb.",
                 "exampleCount": 4,
                 "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "masen",
+                "title": "〜ません",
+                "meaningShort": "The polite \"do not\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mashita",
+                "title": "〜ました",
+                "meaningShort": "The polite past: \"did\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "masen-deshita",
+                "title": "〜ませんでした",
+                "meaningShort": "The polite past negative: \"did not\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mou",
+                "title": "もう (already)",
+                "meaningShort": "\"Already\": it has happened by now.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "frequency-adverbs",
+                "title": "いつも / よく / ときどき / たまに",
+                "meaningShort": "How often: always, often, sometimes, occasionally.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sorekara",
+                "title": "それから",
+                "meaningShort": "\"After that\": the next thing, in time order.",
+                "exampleCount": 3,
+                "questionCount": 8,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch10",
+            "title": "Going places",
+            "description": "You can act, but you can't say where to, where, how, or with whom.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ni-destination",
+                "title": "に / へ (destination)",
+                "meaningShort": "Marks where a movement ends up.",
+                "exampleCount": 5,
+                "questionCount": 13,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-time",
+                "title": "に (point in time)",
+                "meaningShort": "Marks the exact time something happens.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-place",
+                "title": "から (from a place)",
+                "meaningShort": "Marks the place something starts from.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-made",
+                "title": "〜から〜まで (places)",
+                "meaningShort": "From one place to another: the stretch between.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wo-leaving",
+                "title": "を (place you leave)",
+                "meaningShort": "Marks the place you leave behind.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wo-path",
+                "title": "を (place you pass through)",
+                "meaningShort": "Marks the space you move across.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-onto",
+                "title": "に (getting in or on)",
+                "meaningShort": "Marks the thing you end up on or in.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "de-location",
+                "title": "で (place of action)",
+                "meaningShort": "Marks the place where an action happens.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "word-order",
+                "title": "Word order",
+                "meaningShort": "The verb goes last. The rest can move.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "de-means",
+                "title": "で (means)",
+                "meaningShort": "Marks what you use: a vehicle, a tool, a language.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "douyatte",
+                "title": "どうやって / 何で",
+                "meaningShort": "How? By what means?",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-together",
+                "title": "と (together with) / といっしょに",
+                "meaningShort": "Marks who you do something with.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iimasu",
+                "title": "〜と言います",
+                "meaningShort": "\"I am called ...\": と marks the words said.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch11",
+            "title": "Inviting and wanting",
+            "description": "You can report what you do, but you can't yet suggest, invite, offer or want.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "mashou",
+                "title": "〜ましょう",
+                "meaningShort": "\"Let's\": proposes an action together.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mashou-ka",
+                "title": "〜ましょうか",
+                "meaningShort": "\"Shall we?\" or \"Shall I?\": a suggestion or an offer.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "masen-ka",
+                "title": "〜ませんか",
+                "meaningShort": "\"Would you like to ...?\": the polite invitation.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ja-dewa",
+                "title": "じゃ / では",
+                "meaningShort": "\"Well then\": moves on from what was said.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-purpose",
+                "title": "stem + に行きます",
+                "meaningShort": "Go in order to do something.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tai",
+                "title": "〜たいです",
+                "meaningShort": "Want to do something.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nagara",
+                "title": "〜ながら",
+                "meaningShort": "While doing: two actions at the same time.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sugiru",
+                "title": "〜すぎます (verbs)",
+                "meaningShort": "Do too much.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sugiru-adjective",
+                "title": "〜すぎます (adjectives)",
+                "meaningShort": "Too much of a quality: too big, too expensive.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nasai",
+                "title": "〜なさい",
+                "meaningShort": "An order from above: \"do it\".",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch12",
+            "title": "What exists",
+            "description": "You can say what things are and what they do, but not that they are there at all.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "arimasu",
+                "title": "あります",
+                "meaningShort": "There is: says that a thing exists.",
+                "exampleCount": 4,
+                "questionCount": 8,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "imasu",
+                "title": "います",
+                "meaningShort": "There is: says that a person or animal exists.",
+                "exampleCount": 4,
+                "questionCount": 8,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-existence",
+                "title": "に (where something is)",
+                "meaningShort": "Marks the place where something exists.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "position-nouns",
+                "title": "〜の上 / 下 / 中 / 前 / 後ろ / となり",
+                "meaningShort": "On, under, in, in front of, behind, next to.",
+                "exampleCount": 5,
+                "questionCount": 13,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wa-ni-arimasu",
+                "title": "〜は〜にあります",
+                "meaningShort": "Says where a known thing is.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "aru-iru-possession",
+                "title": "Having: あります / います",
+                "meaningShort": "Having is existing, and the owner is the topic.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "arimasu-event",
+                "title": "で + あります (events)",
+                "meaningShort": "An event takes place somewhere.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wakaru",
+                "title": "〜が分かります",
+                "meaningShort": "Understanding: what you understand takes が.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dekiru",
+                "title": "〜ができます",
+                "meaningShort": "Can do: a skill or activity is possible for you.",
+                "exampleCount": 5,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nani-ka",
+                "title": "何か / だれか / どこか",
+                "meaningShort": "Something, someone, somewhere.",
+                "exampleCount": 5,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nani-mo",
+                "title": "何も / だれも + negative",
+                "meaningShort": "Nothing, no one.",
+                "exampleCount": 3,
+                "questionCount": 5,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mo-mo",
+                "title": "〜も〜も",
+                "meaningShort": "Both A and B, or neither with a negative.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "particle-stacking",
+                "title": "には / にも / からは",
+                "meaningShort": "は and も ride on top of other particles.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch13",
+            "title": "Counting things",
+            "description": "You can read numbers off clocks and price tags, but you can't yet count objects, people or hours.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "counter-tsu",
+                "title": "〜つ / いくつ",
+                "meaningShort": "The general counter: one thing, two things, three things.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-nin",
+                "title": "〜人",
+                "meaningShort": "The counter for people.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-mai",
+                "title": "〜枚",
+                "meaningShort": "The counter for flat things.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-hon",
+                "title": "〜本",
+                "meaningShort": "The counter for long, thin things.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "counter-others",
+                "title": "〜冊 / 〜台 / 〜匹 / 〜杯 / 〜個 / 〜階",
+                "meaningShort": "More counters: books, machines, small animals, cups, lumps, floors.",
+                "exampleCount": 5,
+                "questionCount": 13,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dake",
+                "title": "〜だけ",
+                "meaningShort": "Only: this much and no more.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "shika-nai",
+                "title": "〜しか〜ません",
+                "meaningShort": "Only, with regret: it is less than you would like.",
+                "exampleCount": 4,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "zutsu",
                 "title": "〜ずつ",
-                "meaningShort": "Each, apiece, at a time.",
+                "meaningShort": "Each: the same amount to every one.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "de-total",
+                "title": "で (as a group, in total)",
+                "meaningShort": "Marks the group or total an action is carried out with.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mou-hitotsu",
+                "title": "もう + amount",
+                "meaningShort": "Another: that much again.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "nado",
-                "title": "〜など",
-                "meaningShort": "And so on.",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "slug": "counter-jikan",
+                "title": "〜時間 / 〜日 / 〜週間 / 〜か月 / 〜年 (durations)",
+                "meaningShort": "How long: lengths of time.",
+                "exampleCount": 5,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "toka",
-                "title": "〜とか",
-                "meaningShort": "Things like, a casual list.",
+                "slug": "gurai",
+                "title": "〜ぐらい / 〜くらい",
+                "meaningShort": "About: an approximate amount or length.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "ni-existence",
-                "title": "に (place of existence)",
-                "meaningShort": "Marks where something is.",
+                "slug": "counter-kai",
+                "title": "〜回",
+                "meaningShort": "The counter for times: how many times.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-frequency",
+                "title": "に (per)",
+                "meaningShort": "Per: how often within a period.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch14",
+            "title": "Giving and getting",
+            "description": "You can act on things, but you can't yet aim an action at a person.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ni-indirect-object",
+                "title": "に (to a person)",
+                "meaningShort": "Marks the person an action is aimed at.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ageru",
+                "title": "あげます",
+                "meaningShort": "Give: to someone outside yourself.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kureru",
+                "title": "くれます",
+                "meaningShort": "Give: to me or to my own people.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "morau",
+                "title": "もらいます",
+                "meaningShort": "Receive: told from the receiver's side.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch15",
+            "title": "Giving reasons",
+            "description": "You can say what happened, but not why.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "kara-reason",
+                "title": "〜から (because)",
+                "meaningShort": "Because: ends the sentence that gives the reason.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "doushite",
+                "title": "どうして / なぜ",
+                "meaningShort": "Why: asks for a reason.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
@@ -3663,390 +4580,433 @@
               {
                 "slug": "de-reason",
                 "title": "で (cause)",
-                "meaningShort": "Because of.",
+                "meaningShort": "Because of: marks the cause behind a result.",
                 "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-frequency",
-                "title": "に (per)",
-                "meaningShort": "Per: how often.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "no-pronoun",
-                "title": "の (one)",
-                "meaningShort": "Stands in for a noun already understood.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ga-desire",
-                "title": "が with feelings",
-                "meaningShort": "Marks the object of a feeling or ability.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "to-quotation",
-                "title": "と (quotation)",
-                "meaningShort": "Marks reported speech or thought.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "de-tool",
-                "title": "で (tool, material)",
-                "meaningShort": "With, by, out of.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "to-together-n5",
-                "title": "と (together with)",
-                "meaningShort": "With someone.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ka-or",
-                "title": "か (or)",
-                "meaningShort": "Or.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ga-in-clause",
-                "title": "が inside a clause",
-                "meaningShort": "The subject of a describing clause.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mo-mo",
-                "title": "〜も〜も",
-                "meaningShort": "Both (or, with a negative, neither).",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               }
             ]
           },
           {
-            "code": "expression",
-            "title": "Expressions",
+            "code": "n5-ch16",
+            "title": "How, and how things change",
+            "description": "You can describe things, but not actions, and nothing in your sentences ever changes.",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "kudasai",
-                "title": "〜てください",
-                "meaningShort": "Polite request: \"please do X\".",
+                "slug": "adverb-ku",
+                "title": "〜く (adverbs from い-adjectives)",
+                "meaningShort": "Turns an い-adjective into \"how\": 早い becomes 早く.",
+                "exampleCount": 4,
+                "questionCount": 8,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "adverb-ni",
+                "title": "〜に (adverbs from な-adjectives)",
+                "meaningShort": "Turns a な-adjective into \"how\": しずか becomes しずかに.",
                 "exampleCount": 4,
                 "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "arimasu-imasu",
-                "title": "あります / います",
-                "meaningShort": "Existence: \"there is\".",
+                "slug": "naru",
+                "title": "〜くなります",
+                "meaningShort": "Become: says what something turns into.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "te-mo-ii",
-                "title": "〜てもいい",
-                "meaningShort": "Permission: \"may I / it's fine to\".",
+                "slug": "ni-naru",
+                "title": "〜になります",
+                "meaningShort": "Become: for nouns and な-adjectives.",
                 "exampleCount": 4,
                 "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "nakereba-narimasen",
-                "title": "〜なければなりません",
-                "meaningShort": "Obligation: \"must\".",
+                "slug": "ni-suru",
+                "title": "〜にします (deciding)",
+                "meaningShort": "Decide on: chooses one from a set.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mada",
+                "title": "まだ",
+                "meaningShort": "Not yet, still.",
                 "exampleCount": 4,
                 "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "masen-ka",
-                "title": "〜ませんか",
-                "meaningShort": "Invitation: \"won't you…?\"",
+                "slug": "mou-sugu",
+                "title": "もうすぐ / これから",
+                "meaningShort": "Soon; from now.",
                 "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "naide-kudasai",
-                "title": "〜ないでください",
-                "meaningShort": "Polite negative request: \"please don't\".",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tsumori",
-                "title": "〜つもり",
-                "meaningShort": "Intention: \"I plan to\".",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "suki",
-                "title": "〜が好き",
-                "meaningShort": "Like something.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "no-explanatory",
-                "title": "〜のです / 〜んです",
-                "meaningShort": "Explaining, or asking for an explanation.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "jouzu-heta",
-                "title": "〜が上手 / 〜が下手",
-                "meaningShort": "Good at / bad at.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "hoshii",
-                "title": "〜がほしい",
-                "meaningShort": "Want (a thing).",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "te-wa-ikemasen",
-                "title": "〜てはいけません",
-                "meaningShort": "Must not.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nakutemo-ii-n5",
-                "title": "〜なくてもいい",
-                "meaningShort": "Don't have to.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ichiban",
-                "title": "一番",
-                "meaningShort": "The most, the -est.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "wakaru",
-                "title": "分かる / できる",
-                "meaningShort": "Understand / be able to.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "aru-iru-possession",
-                "title": "Having something",
-                "meaningShort": "Have.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nan-desu-ka",
-                "title": "何ですか",
-                "meaningShort": "What is it?",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "dekiru-n5",
-                "title": "〜ことができます",
-                "meaningShort": "Can do.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mada-teimasen",
-                "title": "まだ〜ていません",
-                "meaningShort": "Haven't done it yet.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "onaji",
-                "title": "同じ",
-                "meaningShort": "The same.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nasai",
-                "title": "〜なさい",
-                "meaningShort": "Do it: a gentle order.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "douzo-doumo",
-                "title": "どうぞ / どうも",
-                "meaningShort": "Please, here you are / thanks.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "greetings",
-                "title": "Greetings",
-                "meaningShort": "Set greetings by time of day.",
-                "exampleCount": 4,
-                "questionCount": 5,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "itadakimasu",
-                "title": "いただきます / ごちそうさま",
-                "meaningShort": "Before and after eating.",
-                "exampleCount": 4,
-                "questionCount": 6,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "sumimasen",
-                "title": "すみません",
-                "meaningShort": "Excuse me, sorry, and thank you.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "onegaishimasu",
-                "title": "お願いします",
-                "meaningShort": "Please, I'd like.",
-                "exampleCount": 4,
-                "questionCount": 7,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "sou-desu-ka",
-                "title": "そうですか / そうですね",
-                "meaningShort": "Is that so / let me see.",
-                "exampleCount": 4,
-                "questionCount": 5,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               }
             ]
           },
           {
-            "code": "conjunction",
-            "title": "Joining clauses",
+            "code": "n5-ch17",
+            "title": "The て-form",
+            "description": "Every verb you say ends its sentence. You can't yet ask someone to do something, or chain one action to the next.",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "kara-reason",
-                "title": "〜から (because)",
-                "meaningShort": "Gives a reason: \"because / so\".",
+                "slug": "verb-classes",
+                "title": "Verb groups: る-verbs, う-verbs, irregular",
+                "meaningShort": "The three kinds of verb, and why the group matters.",
+                "exampleCount": 4,
+                "questionCount": 9,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kudasai",
+                "title": "〜てください",
+                "meaningShort": "Please do: the て-form, and asking someone to act.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-form-godan",
+                "title": "〜て (う-verbs)",
+                "meaningShort": "The て-form of an う-verb depends on its last sound.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-form-sequence",
+                "title": "〜て、〜て",
+                "meaningShort": "And then: joins actions in order.",
                 "exampleCount": 4,
                 "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "ga-but",
-                "title": "〜が (but)",
-                "meaningShort": "Joins two clauses with mild contrast.",
+                "slug": "te-kara",
+                "title": "〜てから",
+                "meaningShort": "After doing: the order matters.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-reason",
+                "title": "〜て / 〜くて (cause)",
+                "meaningShort": "Because: the first part leads to the second.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-mo-ii",
+                "title": "〜てもいいです",
+                "meaningShort": "May I: asks or gives permission.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-wa-ikemasen",
+                "title": "〜てはいけません",
+                "meaningShort": "Must not: forbids an action.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch18",
+            "title": "In the middle of things",
+            "description": "ます covers habits and the future. You can't yet say what is happening right now, or what state something is in.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "teiru",
+                "title": "〜ています (in progress)",
+                "meaningShort": "Is doing: an action in the middle of happening.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "teiru-state",
+                "title": "〜ています (lasting result)",
+                "meaningShort": "Is in the state that a change left behind.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "teiru-habit",
+                "title": "〜ています (habit)",
+                "meaningShort": "Does regularly, over a period of life: a routine or a job.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mada-teimasen",
+                "title": "まだ〜ていません",
+                "meaningShort": "Has not yet: still in the state of not having done it.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch19",
+            "title": "The coat comes off: nouns and adjectives",
+            "description": "Everything you say is polite. You can't yet talk to a friend, and grammar itself will soon ask for plain forms.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "da",
+                "title": "だ",
+                "meaningShort": "The plain \"is\": です without the polite coat.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "i-adj-plain",
+                "title": "い-adjectives without です",
+                "meaningShort": "An い-adjective is already plain once です comes off.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ja-nai",
+                "title": "〜じゃない",
+                "meaningShort": "The plain \"is not\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "datta",
+                "title": "〜だった",
+                "meaningShort": "The plain \"was\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ja-nakatta",
+                "title": "〜じゃなかった",
+                "meaningShort": "The plain \"was not\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "plain-question",
+                "title": "Plain questions",
+                "meaningShort": "Friends ask by raising the voice, with no か.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "un-uun",
+                "title": "うん / ううん",
+                "meaningShort": "Yes and no, the way friends say them.",
+                "exampleCount": 4,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "kedo",
-                "title": "〜けど (but)",
-                "meaningShort": "Casual \"but\".",
+                "title": "〜けど",
+                "meaningShort": "\"But\": the everyday way to join two halves.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "nagara",
-                "title": "〜ながら",
-                "meaningShort": "Doing two things at once.",
+                "slug": "dakara",
+                "title": "だから / ですから",
+                "meaningShort": "\"So\": opens the next sentence with the result.",
                 "exampleCount": 4,
-                "questionCount": 8,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "node",
-                "title": "〜ので (because)",
-                "meaningShort": "Gives a reason, softly.",
+                "slug": "toka",
+                "title": "〜とか",
+                "meaningShort": "\"And things like\": examples in casual speech.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch20",
+            "title": "The coat comes off: the dictionary form",
+            "description": "Verbs still wear ます. You can't look one up in a dictionary, and you can't put one anywhere except the end of a sentence.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "dictionary-form",
+                "title": "Dictionary form (ます → る)",
+                "meaningShort": "The plain verb: ます with the coat off, and the form dictionaries list.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mae-ni",
+                "title": "〜前に",
+                "meaningShort": "Before: the verb stays in the dictionary form.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dekiru-n5",
+                "title": "〜ことができます",
+                "meaningShort": "Can do: wraps a verb so it can stand where a noun stands.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tsumori",
+                "title": "〜つもりです",
+                "meaningShort": "Intend to: a decision already made.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "deshou",
+                "title": "〜でしょう",
+                "meaningShort": "Probably: です turned into a guess.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "deshou-confirm",
+                "title": "〜でしょう？",
+                "meaningShort": "\"Right?\": checks that the listener agrees.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n5-ch21",
+            "title": "The coat comes off: the ない-form",
+            "description": "You can say a plain \"do\", but not a plain \"don't\", and several everyday patterns are built on it.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "nai",
+                "title": "〜ない",
+                "meaningShort": "The plain negative of a verb: \"do not\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "naide-kudasai",
+                "title": "〜ないでください",
+                "meaningShort": "Please do not: a polite request against an action.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-negative",
+                "title": "〜ないで",
+                "meaningShort": "Without doing: a negative that joins to the next action.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nakute",
+                "title": "〜なくて",
+                "meaningShort": "Not, and so: a negative that gives a cause.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nakutemo-ii-n5",
+                "title": "〜なくてもいいです",
+                "meaningShort": "You do not have to: it is fine if you do not.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nakereba-narimasen",
+                "title": "〜なければなりません",
+                "meaningShort": "Must: it will not do if you do not.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-request-casual",
+                "title": "〜て / 〜ないで (casual request)",
+                "meaningShort": "The bare て-form as a request between friends.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
@@ -4055,61 +5015,133 @@
             ]
           },
           {
-            "code": "adverb",
-            "title": "Adverbs",
+            "code": "n5-ch22",
+            "title": "The coat comes off: the た-form",
+            "description": "You can't yet say a plain past, and with it come experience, advice, lists of actions and \"if\".",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "totemo",
-                "title": "とても / あまり",
-                "meaningShort": "Very / not very.",
+                "slug": "ta-form",
+                "title": "〜た",
+                "meaningShort": "The plain past of a verb: \"did\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nakatta",
+                "title": "〜なかった",
+                "meaningShort": "The plain negative past: \"did not\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-koto-ga-aru",
+                "title": "〜たことがあります",
+                "meaningShort": "Have done: experience, not a past event.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ato-de",
+                "title": "〜た後で",
+                "meaningShort": "After doing: the first action is done, then the next.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-hou-ga-ii",
+                "title": "〜たほうがいい / 〜ないほうがいい",
+                "meaningShort": "You should: advice to do something, or not to.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tari",
+                "title": "〜たり〜たりします",
+                "meaningShort": "Do things like this and that: examples of actions.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tara",
+                "title": "〜たら",
+                "meaningShort": "If, or once: a condition and what follows.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
                 "score": null
-              },
+              }
+            ]
+          },
+          {
+            "code": "n5-ch23",
+            "title": "Sentences inside sentences",
+            "description": "Each sentence says one thing. You can't yet describe a noun with a whole sentence, report someone's words, or explain yourself.",
+            "imageUrl": null,
+            "lessons": [
               {
-                "slug": "zenzen",
-                "title": "ぜんぜん",
-                "meaningShort": "Not at all.",
+                "slug": "modifying-clause",
+                "title": "Plain sentence + noun",
+                "meaningShort": "A whole sentence describes a noun, like \"the book I bought\".",
                 "exampleCount": 4,
-                "questionCount": 5,
+                "questionCount": 12,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "mada-mou",
-                "title": "まだ / もう",
-                "meaningShort": "Still, not yet / already.",
+                "slug": "ga-in-clause",
+                "title": "が inside a describing clause",
+                "meaningShort": "Inside a describing clause, the doer takes が.",
                 "exampleCount": 4,
-                "questionCount": 5,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "frequency-adverbs",
-                "title": "いつも / よく / ときどき / たまに",
-                "meaningShort": "Always, often, sometimes, rarely.",
+                "slug": "toki",
+                "title": "〜とき",
+                "meaningShort": "When: the time at which something is true.",
                 "exampleCount": 4,
-                "questionCount": 5,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "motto",
-                "title": "もっと",
-                "meaningShort": "More.",
+                "slug": "to-quotation",
+                "title": "〜と言いました",
+                "meaningShort": "Reports what someone said: \"said that\".",
                 "exampleCount": 4,
-                "questionCount": 6,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "mou-sugu",
-                "title": "もうすぐ / これから",
-                "meaningShort": "Soon / from now on.",
+                "slug": "no-explanatory",
+                "title": "〜んです / 〜のです",
+                "meaningShort": "Marks a sentence as an explanation, or asks for one.",
                 "exampleCount": 4,
-                "questionCount": 5,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "node",
+                "title": "〜ので",
+                "meaningShort": "Because: a softer reason than から.",
+                "exampleCount": 4,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               }
@@ -4125,6 +5157,7 @@
           {
             "code": "construction",
             "title": "Sentence patterns",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4231,6 +5264,7 @@
           {
             "code": "conjunction",
             "title": "Joining clauses",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4346,6 +5380,7 @@
           {
             "code": "expression",
             "title": "Expressions",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4587,6 +5622,7 @@
           {
             "code": "auxiliary",
             "title": "Verb and adjective endings",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4675,6 +5711,7 @@
           {
             "code": "particle",
             "title": "Particles",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4716,6 +5753,7 @@
           {
             "code": "expression",
             "title": "Expressions",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -4903,6 +5941,7 @@
           {
             "code": "conjunction",
             "title": "Joining clauses",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5045,6 +6084,7 @@
           {
             "code": "particle",
             "title": "Particles",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5160,6 +6200,7 @@
           {
             "code": "auxiliary",
             "title": "Verb and adjective endings",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5246,6 +6287,7 @@
           {
             "code": "conjunction",
             "title": "Joining clauses",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5406,6 +6448,7 @@
           {
             "code": "expression",
             "title": "Expressions",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5692,6 +6735,7 @@
           {
             "code": "particle",
             "title": "Particles",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5726,6 +6770,7 @@
           {
             "code": "auxiliary",
             "title": "Verb and adjective endings",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5776,6 +6821,7 @@
           {
             "code": "expression",
             "title": "Expressions",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -5990,6 +7036,7 @@
           {
             "code": "conjunction",
             "title": "Joining clauses",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -6186,6 +7233,7 @@
           {
             "code": "particle",
             "title": "Particles",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -6247,6 +7295,7 @@
           {
             "code": "auxiliary",
             "title": "Verb and adjective endings",
+            "description": null,
             "imageUrl": null,
             "lessons": [
               {
@@ -12217,10 +13266,10 @@
         "kind": null,
         "unit": null,
         "imageUrl": null,
-        "total": 33212,
+        "total": 33283,
         "due": 0,
         "learning": 0,
-        "unseen": 1079,
+        "unseen": 1150,
         "locked": 32133
       },
       {
@@ -12245,10 +13294,10 @@
         "kind": "grammar",
         "unit": null,
         "imageUrl": null,
-        "total": 355,
+        "total": 426,
         "due": 0,
         "learning": 0,
-        "unseen": 355,
+        "unseen": 426,
         "locked": 0
       },
       {
@@ -12404,6 +13453,328 @@
         "learning": 0,
         "unseen": 0,
         "locked": 123
+      },
+      {
+        "id": "unit:n5-ch01",
+        "group": "scenario",
+        "label": "Words that work whole",
+        "description": "You can't yet say anything at all. These phrases work before you know why.",
+        "kind": null,
+        "unit": "n5-ch01",
+        "imageUrl": null,
+        "total": 5,
+        "due": 0,
+        "learning": 0,
+        "unseen": 5,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch02",
+        "group": "scenario",
+        "label": "Saying what something is",
+        "description": "You can greet people, but you can't yet say who you are or what anything is.",
+        "kind": null,
+        "unit": "n5-ch02",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch03",
+        "group": "scenario",
+        "label": "Pointing and owning",
+        "description": "You can't yet point at a thing, ask what it is, or say whose it is.",
+        "kind": null,
+        "unit": "n5-ch03",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch04",
+        "group": "scenario",
+        "label": "Numbers, clocks and calendars",
+        "description": "You can't yet say a price, an age, a time or a date.",
+        "kind": null,
+        "unit": "n5-ch04",
+        "imageUrl": null,
+        "total": 15,
+        "due": 0,
+        "learning": 0,
+        "unseen": 15,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch05",
+        "group": "scenario",
+        "label": "Describing things",
+        "description": "You can name things, but you can't say what they are like.",
+        "kind": null,
+        "unit": "n5-ch05",
+        "imageUrl": null,
+        "total": 15,
+        "due": 0,
+        "learning": 0,
+        "unseen": 15,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch06",
+        "group": "scenario",
+        "label": "Reacting and joining",
+        "description": "Your sentences are correct but each one stands alone. You can't yet share a feeling or join two thoughts.",
+        "kind": null,
+        "unit": "n5-ch06",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch07",
+        "group": "scenario",
+        "label": "は and が",
+        "description": "は sets a topic, but you can't yet pick one thing out, or say what you like, are good at, or want.",
+        "kind": null,
+        "unit": "n5-ch07",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch08",
+        "group": "scenario",
+        "label": "Comparing",
+        "description": "You can describe one thing, but you can't weigh it against another.",
+        "kind": null,
+        "unit": "n5-ch08",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch09",
+        "group": "scenario",
+        "label": "Doing things",
+        "description": "Everything so far has been \"is\". You can't yet say that anyone does anything.",
+        "kind": null,
+        "unit": "n5-ch09",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch10",
+        "group": "scenario",
+        "label": "Going places",
+        "description": "You can act, but you can't say where to, where, how, or with whom.",
+        "kind": null,
+        "unit": "n5-ch10",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch11",
+        "group": "scenario",
+        "label": "Inviting and wanting",
+        "description": "You can report what you do, but you can't yet suggest, invite, offer or want.",
+        "kind": null,
+        "unit": "n5-ch11",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch12",
+        "group": "scenario",
+        "label": "What exists",
+        "description": "You can say what things are and what they do, but not that they are there at all.",
+        "kind": null,
+        "unit": "n5-ch12",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch13",
+        "group": "scenario",
+        "label": "Counting things",
+        "description": "You can read numbers off clocks and price tags, but you can't yet count objects, people or hours.",
+        "kind": null,
+        "unit": "n5-ch13",
+        "imageUrl": null,
+        "total": 14,
+        "due": 0,
+        "learning": 0,
+        "unseen": 14,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch14",
+        "group": "scenario",
+        "label": "Giving and getting",
+        "description": "You can act on things, but you can't yet aim an action at a person.",
+        "kind": null,
+        "unit": "n5-ch14",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch15",
+        "group": "scenario",
+        "label": "Giving reasons",
+        "description": "You can say what happened, but not why.",
+        "kind": null,
+        "unit": "n5-ch15",
+        "imageUrl": null,
+        "total": 3,
+        "due": 0,
+        "learning": 0,
+        "unseen": 3,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch16",
+        "group": "scenario",
+        "label": "How, and how things change",
+        "description": "You can describe things, but not actions, and nothing in your sentences ever changes.",
+        "kind": null,
+        "unit": "n5-ch16",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch17",
+        "group": "scenario",
+        "label": "The て-form",
+        "description": "Every verb you say ends its sentence. You can't yet ask someone to do something, or chain one action to the next.",
+        "kind": null,
+        "unit": "n5-ch17",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch18",
+        "group": "scenario",
+        "label": "In the middle of things",
+        "description": "ます covers habits and the future. You can't yet say what is happening right now, or what state something is in.",
+        "kind": null,
+        "unit": "n5-ch18",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch19",
+        "group": "scenario",
+        "label": "The coat comes off: nouns and adjectives",
+        "description": "Everything you say is polite. You can't yet talk to a friend, and grammar itself will soon ask for plain forms.",
+        "kind": null,
+        "unit": "n5-ch19",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch20",
+        "group": "scenario",
+        "label": "The coat comes off: the dictionary form",
+        "description": "Verbs still wear ます. You can't look one up in a dictionary, and you can't put one anywhere except the end of a sentence.",
+        "kind": null,
+        "unit": "n5-ch20",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch21",
+        "group": "scenario",
+        "label": "The coat comes off: the ない-form",
+        "description": "You can say a plain \"do\", but not a plain \"don't\", and several everyday patterns are built on it.",
+        "kind": null,
+        "unit": "n5-ch21",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch22",
+        "group": "scenario",
+        "label": "The coat comes off: the た-form",
+        "description": "You can't yet say a plain past, and with it come experience, advice, lists of actions and \"if\".",
+        "kind": null,
+        "unit": "n5-ch22",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch23",
+        "group": "scenario",
+        "label": "Sentences inside sentences",
+        "description": "Each sentence says one thing. You can't yet describe a noun with a whole sentence, report someone's words, or explain yourself.",
+        "kind": null,
+        "unit": "n5-ch23",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
       }
     ]
   },
@@ -12417,10 +13788,10 @@
         "kind": null,
         "unit": null,
         "imageUrl": null,
-        "total": 5109,
+        "total": 5180,
         "due": 0,
         "learning": 0,
-        "unseen": 229,
+        "unseen": 300,
         "locked": 4880
       },
       {
@@ -12445,10 +13816,10 @@
         "kind": "grammar",
         "unit": null,
         "imageUrl": null,
-        "total": 129,
+        "total": 200,
         "due": 0,
         "learning": 0,
-        "unseen": 129,
+        "unseen": 200,
         "locked": 0
       },
       {
@@ -12604,6 +13975,328 @@
         "learning": 0,
         "unseen": 0,
         "locked": 123
+      },
+      {
+        "id": "unit:n5-ch01",
+        "group": "scenario",
+        "label": "Words that work whole",
+        "description": "You can't yet say anything at all. These phrases work before you know why.",
+        "kind": null,
+        "unit": "n5-ch01",
+        "imageUrl": null,
+        "total": 5,
+        "due": 0,
+        "learning": 0,
+        "unseen": 5,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch02",
+        "group": "scenario",
+        "label": "Saying what something is",
+        "description": "You can greet people, but you can't yet say who you are or what anything is.",
+        "kind": null,
+        "unit": "n5-ch02",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch03",
+        "group": "scenario",
+        "label": "Pointing and owning",
+        "description": "You can't yet point at a thing, ask what it is, or say whose it is.",
+        "kind": null,
+        "unit": "n5-ch03",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch04",
+        "group": "scenario",
+        "label": "Numbers, clocks and calendars",
+        "description": "You can't yet say a price, an age, a time or a date.",
+        "kind": null,
+        "unit": "n5-ch04",
+        "imageUrl": null,
+        "total": 15,
+        "due": 0,
+        "learning": 0,
+        "unseen": 15,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch05",
+        "group": "scenario",
+        "label": "Describing things",
+        "description": "You can name things, but you can't say what they are like.",
+        "kind": null,
+        "unit": "n5-ch05",
+        "imageUrl": null,
+        "total": 15,
+        "due": 0,
+        "learning": 0,
+        "unseen": 15,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch06",
+        "group": "scenario",
+        "label": "Reacting and joining",
+        "description": "Your sentences are correct but each one stands alone. You can't yet share a feeling or join two thoughts.",
+        "kind": null,
+        "unit": "n5-ch06",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch07",
+        "group": "scenario",
+        "label": "は and が",
+        "description": "は sets a topic, but you can't yet pick one thing out, or say what you like, are good at, or want.",
+        "kind": null,
+        "unit": "n5-ch07",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch08",
+        "group": "scenario",
+        "label": "Comparing",
+        "description": "You can describe one thing, but you can't weigh it against another.",
+        "kind": null,
+        "unit": "n5-ch08",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch09",
+        "group": "scenario",
+        "label": "Doing things",
+        "description": "Everything so far has been \"is\". You can't yet say that anyone does anything.",
+        "kind": null,
+        "unit": "n5-ch09",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch10",
+        "group": "scenario",
+        "label": "Going places",
+        "description": "You can act, but you can't say where to, where, how, or with whom.",
+        "kind": null,
+        "unit": "n5-ch10",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch11",
+        "group": "scenario",
+        "label": "Inviting and wanting",
+        "description": "You can report what you do, but you can't yet suggest, invite, offer or want.",
+        "kind": null,
+        "unit": "n5-ch11",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch12",
+        "group": "scenario",
+        "label": "What exists",
+        "description": "You can say what things are and what they do, but not that they are there at all.",
+        "kind": null,
+        "unit": "n5-ch12",
+        "imageUrl": null,
+        "total": 13,
+        "due": 0,
+        "learning": 0,
+        "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch13",
+        "group": "scenario",
+        "label": "Counting things",
+        "description": "You can read numbers off clocks and price tags, but you can't yet count objects, people or hours.",
+        "kind": null,
+        "unit": "n5-ch13",
+        "imageUrl": null,
+        "total": 14,
+        "due": 0,
+        "learning": 0,
+        "unseen": 14,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch14",
+        "group": "scenario",
+        "label": "Giving and getting",
+        "description": "You can act on things, but you can't yet aim an action at a person.",
+        "kind": null,
+        "unit": "n5-ch14",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch15",
+        "group": "scenario",
+        "label": "Giving reasons",
+        "description": "You can say what happened, but not why.",
+        "kind": null,
+        "unit": "n5-ch15",
+        "imageUrl": null,
+        "total": 3,
+        "due": 0,
+        "learning": 0,
+        "unseen": 3,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch16",
+        "group": "scenario",
+        "label": "How, and how things change",
+        "description": "You can describe things, but not actions, and nothing in your sentences ever changes.",
+        "kind": null,
+        "unit": "n5-ch16",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch17",
+        "group": "scenario",
+        "label": "The て-form",
+        "description": "Every verb you say ends its sentence. You can't yet ask someone to do something, or chain one action to the next.",
+        "kind": null,
+        "unit": "n5-ch17",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch18",
+        "group": "scenario",
+        "label": "In the middle of things",
+        "description": "ます covers habits and the future. You can't yet say what is happening right now, or what state something is in.",
+        "kind": null,
+        "unit": "n5-ch18",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch19",
+        "group": "scenario",
+        "label": "The coat comes off: nouns and adjectives",
+        "description": "Everything you say is polite. You can't yet talk to a friend, and grammar itself will soon ask for plain forms.",
+        "kind": null,
+        "unit": "n5-ch19",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch20",
+        "group": "scenario",
+        "label": "The coat comes off: the dictionary form",
+        "description": "Verbs still wear ます. You can't look one up in a dictionary, and you can't put one anywhere except the end of a sentence.",
+        "kind": null,
+        "unit": "n5-ch20",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch21",
+        "group": "scenario",
+        "label": "The coat comes off: the ない-form",
+        "description": "You can say a plain \"do\", but not a plain \"don't\", and several everyday patterns are built on it.",
+        "kind": null,
+        "unit": "n5-ch21",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch22",
+        "group": "scenario",
+        "label": "The coat comes off: the た-form",
+        "description": "You can't yet say a plain past, and with it come experience, advice, lists of actions and \"if\".",
+        "kind": null,
+        "unit": "n5-ch22",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n5-ch23",
+        "group": "scenario",
+        "label": "Sentences inside sentences",
+        "description": "Each sentence says one thing. You can't yet describe a noun with a whole sentence, report someone's words, or explain yourself.",
+        "kind": null,
+        "unit": "n5-ch23",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
       }
     ]
   },
@@ -12617,7 +14310,7 @@
       "extrasLeft": 20
     },
     "extrasLeft": 0,
-    "newAvailable": 599,
+    "newAvailable": 670,
     "stageWait": null
   },
   "stageProgress": [

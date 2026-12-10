@@ -17,6 +17,7 @@ import Dropdown from '@/components/ui/dropdown.vue'
 import Input from '@/components/ui/input.vue'
 import Segmented from '@/components/ui/segmented.vue'
 import SwitchRow from '@/components/ui/switch-row.vue'
+import { pickInsteadOfTyping } from '@/composables/use-answer-mode'
 import { setStreakCelebrations, streakCelebrationsOn } from '@/composables/use-answer-streak'
 import { chimesEnabled, playChime } from '@/composables/use-chime'
 import { FURIGANA_MODE_LABELS, useFurigana } from '@/composables/use-furigana'
@@ -459,6 +460,7 @@ async function turnOnPush() {
       <div class="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)]">
         <SwitchRow v-model="darkMode" title="Dark mode" text="A dark background, easier on the eyes at night. On this device." />
         <SwitchRow v-model="chimes" title="Sound effects" text="A chime for a right answer, and a softer one for a wrong one. On this device." />
+        <SwitchRow v-model="pickInsteadOfTyping" title="Pick instead of typing" text="Questions that ask you to type show four options instead, and a sentence you hear comes as words to put in order. A right pick counts the same. On this device." />
         <SwitchRow
           id="leagues"
           :model-value="leaguesOn ?? false"

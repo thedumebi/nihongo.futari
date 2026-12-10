@@ -3,6 +3,8 @@ import type { GrammarExample, GrammarListResponse, GrammarPointView, StudyHint, 
 import { ROUTE_BASE_PATHS } from '@nihongo/shared/constants'
 import db from '@nihongo/shared/db'
 import {
+  curriculumUnitItems,
+  curriculumUnits,
   etymologyEntries,
   etymologySources,
   grammarFormations,
@@ -14,9 +16,10 @@ import {
   languages,
   sentences,
   sentenceTranslations,
-  sources
+  sources,
+  studyItems
 } from '@nihongo/shared/db/schema'
-import { and, asc, eq, inArray } from 'drizzle-orm'
+import { aliasedTable, and, asc, eq, inArray, sql } from 'drizzle-orm'
 
 import { assetUrl } from '../lib/assets.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
@@ -37,7 +40,13 @@ import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
  */
 export async function loadExamples(
   languageCode: string,
-  pointIds: string[]
+  pointIds: string[],
+  /**
+   * `example` teaches the point. `before` and `after` are the minimal pair on
+   * the "Last time" card: a sentence from the lesson this one builds on, and
+   * the same sentence changed by this one.
+   */
+  role: 'example' | 'before' | 'after' = 'example'
 ): Promise<Map<string, GrammarExample[]>> {
   const out = new Map<string, GrammarExample[]>()
   if (pointIds.length === 0)
@@ -59,7 +68,7 @@ export async function loadExamples(
     ))
     .where(and(
       inArray(grammarPointSentences.grammarPointId, pointIds),
-      eq(grammarPointSentences.role, 'example'),
+      eq(grammarPointSentences.role, role),
       eq(sentences.published, true)
     ))
     .orderBy(asc(grammarPointSentences.grammarPointId), asc(grammarPointSentences.sortIndex))
@@ -84,7 +93,10 @@ export async function loadExamples(
       reading: row.reading,
       translation: row.translation,
       audio: clip ? assetUrl(clip) : null,
-      tokens: glossLine(row.text, g, row.reading ?? undefined)
+      // The author's word breaks keep a kana word whole, exactly as the stored
+      // tokens were cut (`lib/authored-tokens.ts`), so the word you tap here is
+      // the chip you order in the quiz.
+      tokens: glossLine(row.text, g, row.reading ?? undefined, { regroupKana: true })
     })
     out.set(row.pointId, list)
   }
@@ -171,8 +183,10 @@ async function shapeLessons(
     .where(inArray(grammarMistakes.grammarPointId, points.map(p => p.id)))
     .orderBy(asc(grammarMistakes.sortIndex))
 
-  const examples = withExamples ? await loadExamples(languageCode, points.map(p => p.id)) : new Map()
+  const ids = points.map(p => p.id)
+  const examples = withExamples ? await loadExamples(languageCode, ids) : new Map()
   const readings = await grammarReadings()
+  const { buildsOn, chapters } = await lessonLinks(languageCode, ids)
 
   for (const p of points) {
     out.set(p.id, {
@@ -188,11 +202,80 @@ async function shapeLessons(
         ? (({ grammarPointId: _d, ...r }) => r)(mistakes.find(m => m.grammarPointId === p.id)!)
         : null,
       examples: examples.get(p.id) ?? [],
-      href: `${ROUTE_BASE_PATHS.GRAMMAR}/${encodeURIComponent(p.slug)}`
+      href: `${ROUTE_BASE_PATHS.GRAMMAR}/${encodeURIComponent(p.slug)}`,
+      buildsOn: buildsOn.get(p.id) ?? null,
+      chapter: chapters.get(p.id) ?? null
     })
   }
 
   return out
+}
+
+/** The point a relation leads to, joined alongside the point it leads from. */
+const callbackPoint = aliasedTable(grammarPoints, 'callback_point')
+
+/** A curriculum chapter's unit code (`n5-ch01`), as opposed to a scenario deck's. */
+const CHAPTER_CODE = '^n[1-5]-ch[0-9]{2}$'
+
+/**
+ * What links a lesson into the curriculum: the earlier lesson it builds on,
+ * with the bridge and the before/after pair, and the chapter it sits in.
+ */
+async function lessonLinks(languageCode: string, pointIds: string[]): Promise<{
+  buildsOn: Map<string, NonNullable<StudyLesson['buildsOn']>>
+  chapters: Map<string, NonNullable<StudyLesson['chapter']>>
+}> {
+  const [links, before, after, units] = await Promise.all([
+    db.select({
+      fromId: grammarPointRelationships.fromId,
+      slug: callbackPoint.slug,
+      title: callbackPoint.title,
+      bridge: grammarPointRelationships.note
+    })
+      .from(grammarPointRelationships)
+      .innerJoin(callbackPoint, eq(callbackPoint.id, grammarPointRelationships.toId))
+      .where(and(
+        inArray(grammarPointRelationships.fromId, pointIds),
+        eq(grammarPointRelationships.kind, 'builds-on'),
+        eq(callbackPoint.published, true)
+      )),
+    loadExamples(languageCode, pointIds, 'before'),
+    loadExamples(languageCode, pointIds, 'after'),
+    db.select({
+      pointId: studyItems.grammarPointId,
+      code: curriculumUnits.code,
+      title: curriculumUnits.title,
+      arc: curriculumUnits.description,
+      opens: sql<boolean>`${curriculumUnitItems.sortIndex} = (
+        select min(x.sort_index) from curriculum_unit_items x where x.unit_id = ${curriculumUnitItems.unitId}
+      )`
+    })
+      .from(studyItems)
+      .innerJoin(curriculumUnitItems, eq(curriculumUnitItems.studyItemId, studyItems.id))
+      .innerJoin(curriculumUnits, eq(curriculumUnits.id, curriculumUnitItems.unitId))
+      .where(and(
+        inArray(studyItems.grammarPointId, pointIds),
+        eq(curriculumUnits.published, true),
+        sql`${curriculumUnits.code} ~ ${CHAPTER_CODE}`
+      ))
+  ])
+
+  const buildsOn = new Map<string, NonNullable<StudyLesson['buildsOn']>>()
+  for (const l of links) {
+    buildsOn.set(l.fromId, {
+      slug: l.slug,
+      title: l.title,
+      bridge: l.bridge ?? '',
+      before: before.get(l.fromId)?.[0] ?? null,
+      after: after.get(l.fromId)?.[0] ?? null
+    })
+  }
+  const chapters = new Map<string, NonNullable<StudyLesson['chapter']>>()
+  for (const u of units) {
+    if (u.pointId)
+      chapters.set(u.pointId, { code: u.code, title: u.title, arc: u.arc, opens: u.opens })
+  }
+  return { buildsOn, chapters }
 }
 
 /** The Show Hints payload: the pattern and how it attaches, never the answer. */

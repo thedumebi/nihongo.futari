@@ -143,7 +143,6 @@ onMounted(async () => {
     <SessionBar
       v-if="phase === 'teach' || phase === 'quiz'"
       :progress="progress"
-      :combo="combo"
       :close-to="ROUTES.TODAY"
       :furigana="phase === 'quiz' ? mode !== 'off' : null"
       :english-option="Boolean(detail?.lesson)"

@@ -45,6 +45,14 @@ describe('tokenise', () => {
     expect(tokenise('食べたい', INDEX)).toEqual([{ t: '食べたい', key: '食べる' }])
   })
 
+  it('on a tie, takes the form with the least left unmatched', () => {
+    // 見に shares only 見 with both, and the longer word sorts first; the
+    // stem of 見る is what is written.
+    const index = buildTokenIndex(['見せびらかす', '見る', '食べれませんでした', '食べる'])
+    expect(tokenise('見に', index)).toEqual([{ t: '見に', key: '見る' }])
+    expect(tokenise('食べすぎました', index)).toEqual([{ t: '食べすぎました', key: '食べる' }])
+  })
+
   it('does not claim a kanji on one character of agreement', () => {
     // 校長 shares only 校 with nothing in reach; a single shared kanji is not
     // evidence, so the character is left bare rather than mis-glossed.

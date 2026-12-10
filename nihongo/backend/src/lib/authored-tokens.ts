@@ -45,7 +45,10 @@ export async function wordIdsByForm(): Promise<Map<string, string>> {
 }
 
 export function tokenise(id: string, text: string, reading: string | null, g: Awaited<ReturnType<typeof glossary>>, ids: Map<string, string>): Row[] {
-  const tokens = glossLine(text, g, reading ?? undefined)
+  // Cut with the author's own word breaks (`regroupKana`), so a word written
+  // in kana stays one word: ねこ, ここ, きれい. Every authored sentence carries
+  // a spaced reading, and the lesson renders it the same way (loadExamples).
+  const tokens = glossLine(text, g, reading ?? undefined, { regroupKana: true })
   const rows: Row[] = []
   let cursor = 0
 

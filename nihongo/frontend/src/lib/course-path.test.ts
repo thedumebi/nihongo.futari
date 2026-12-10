@@ -18,6 +18,7 @@ function list(overrides: Partial<LessonListResponse> = {}): LessonListResponse {
         {
           code: 'writing-system',
           title: 'The writing system',
+          description: null,
           imageUrl: null,
           lessons: [
             lesson('kana-hiragana-basic-vowel', 'learned'),
@@ -28,6 +29,7 @@ function list(overrides: Partial<LessonListResponse> = {}): LessonListResponse {
         {
           code: 'particle',
           title: 'Particles',
+          description: null,
           imageUrl: null,
           lessons: Array.from({ length: CHAPTER_SIZE + 2 }, (_, i) => lesson(`p-${i}`, i < 2 ? 'known' : 'not-started'))
         }
@@ -81,7 +83,7 @@ describe('pathProgress', () => {
   function course(statuses: LessonSummary['status'][]) {
     const lessons = statuses.map((s, i) => lesson(`l${i}`, s))
     return buildCourses({
-      levels: [{ level: 'N5', total: lessons.length, completed: 0, groups: [{ code: 'particle', title: 'Particles', imageUrl: null, lessons }] }],
+      levels: [{ level: 'N5', total: lessons.length, completed: 0, groups: [{ code: 'particle', title: 'Particles', description: null, imageUrl: null, lessons }] }],
       next: null,
       checkpoints: []
     }).find(c => c.key === 'N5')

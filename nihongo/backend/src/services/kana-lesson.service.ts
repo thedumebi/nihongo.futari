@@ -23,8 +23,10 @@ import { exercisePrompts, exerciseTemplates, kana, studyItemFacets, studyItems }
 import { and, asc, eq, inArray } from 'drizzle-orm'
 
 import { assetUrl, withAssetUrls } from '../lib/assets.js'
+import { answersByTemplate, typedChoicesFor } from '../lib/typed-choices.js'
 import { cachedContent } from './catalogue.service.js'
 import { learnerState } from './learner-state.service.js'
+import { choicePools } from './typed-choices.service.js'
 
 /** `kana-hiragana-base-k`, and the vowel row has no consonant to name it by. */
 export const KANA_SLUG_PREFIX = 'kana-'
@@ -159,6 +161,7 @@ export async function getKanaLesson(userId: string, languageId: string, slug: st
   // The questions these characters already have. `kana-romaji` asks which sound
   // a character makes, which is exactly what the lesson just taught; handwriting
   // is excluded because it needs a canvas the quiz does not have.
+  const pools = await choicePools()
   const questions = await db
     .select({
       id: exercisePrompts.id,
@@ -183,6 +186,7 @@ export async function getKanaLesson(userId: string, languageId: string, slug: st
     // visits is harder to come back to.
     .orderBy(asc(exercisePrompts.id))
 
+  const alongside = answersByTemplate(questions)
   return {
     lesson: null,
     kana: {
@@ -197,7 +201,7 @@ export async function getKanaLesson(userId: string, languageId: string, slug: st
     mistakes: [],
     prose: {},
     examples: [],
-    questions: questions.map(q => ({ ...q, assets: withAssetUrls(q.assets) })),
+    questions: questions.map(q => ({ ...q, typedChoices: typedChoicesFor(q, pools, alongside), assets: withAssetUrls(q.assets) })),
     status: weakest(itemIds.map(id => statuses.get(id) ?? 'not-started')),
     // The first character stands for the row wherever a single id is wanted.
     studyItemId: itemIds[0]!

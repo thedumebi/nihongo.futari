@@ -204,25 +204,45 @@ SELECT
   'tpl-mcq',
   'lang-ja',
   1 + row_number() OVER (PARTITION BY gm.grammar_point_id ORDER BY gm.sort_index),
-  jsonb_build_object(
+  jsonb_strip_nulls(jsonb_build_object(
     'kind', 'grammar',
     'instruction', 'Which one is correct?',
-    'character', g.title,
+    -- The topic's name, for the card's introduction only. As \`character\` it
+    -- was drawn huge above the options, as if it were the question.
+    'introWord', g.title,
     'pattern', g.pattern,
+    -- The situation an author wrote in brackets after the wrong sentence,
+    -- "おはよう。(to a shopkeeper)". Left on the option it told the reader
+    -- which one was wrong; as the question's subtitle it says when this is.
+    'gloss', upper(left(m.situation, 1)) || substr(m.situation, 2),
     -- \`explanation\`, not \`gloss\`: the renderer prints a gloss as the question's
     -- subtitle, so "く-verbs take いて, but 行く is irregular" appeared above
     -- 行くて and 行って and gave the answer away. It shows on reveal instead.
     'explanation', gm.why_wrong
-  ),
-  jsonb_build_object('primary', gm."right", 'accepted', jsonb_build_array(gm."right")),
-  jsonb_build_array(gm.wrong),
+  )),
+  jsonb_build_object('primary', m."right", 'accepted', jsonb_build_array(m."right")),
+  jsonb_build_array(m.wrong),
   '{}'::jsonb,
   'published'
 FROM grammar_mistakes gm
+-- Split only when the right sentence has no note of its own: "見ます(う-verb)"
+-- against "見ます(る-verb)" is a question about the notes, and keeps them.
+CROSS JOIN LATERAL (
+  SELECT
+    CASE WHEN split THEN regexp_replace(gm.wrong, '[[:space:]]*[（(][^）)]*[）)][[:space:]]*$', '') ELSE gm.wrong END AS wrong,
+    gm."right",
+    CASE WHEN split THEN substring(gm.wrong from '[（(]([^）)]*)[）)][[:space:]]*$') END AS situation
+  FROM (SELECT gm."right" !~ '[）)][[:space:]]*$' AS split) x
+) m
 JOIN grammar_points g ON g.id = gm.grammar_point_id AND g.published
 JOIN study_items si ON si.grammar_point_id = gm.grammar_point_id
 JOIN study_item_facets f ON f.study_item_id = si.id AND f.facet = 'usage'
-ON CONFLICT (facet_id, template_id, version) DO NOTHING;
+-- Rewritten, not skipped: questions already served change their wording, and
+-- a card's schedule hangs on its facet, never on the prompt's text.
+ON CONFLICT (facet_id, template_id, version) DO UPDATE
+  SET prompt = EXCLUDED.prompt, answer = EXCLUDED.answer, distractors = EXCLUDED.distractors
+  WHERE (exercise_prompts.prompt, exercise_prompts.answer, exercise_prompts.distractors)
+    IS DISTINCT FROM (EXCLUDED.prompt, EXCLUDED.answer, EXCLUDED.distractors);
 `
 
 export async function deriveQuizPrompts(): Promise<void> {

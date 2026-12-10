@@ -139,15 +139,24 @@ export function tokenise(text: string, index: Map<string, string[]>): Token[] {
 
       let best = ''
       let bestShared = 0
+      let bestLeft = Number.POSITIVE_INFINITY
       for (const form of candidates) {
         const shared = sharedPrefix(run, form)
         // Every kanji in the candidate must be accounted for. Among those that
         // qualify, the longest agreement wins: 食べて admits both 食う and
         // 食べる, and 食べる shares more, which is why this does not repeat
         // annotate's old bug of reading 食べて as くべて.
-        if (shared > lastKanjiIndex(form) && shared > bestShared) {
+        //
+        // On a tie, the form with the least left over that the run did not
+        // match: inflection replaces a short tail, so the nearest form is the
+        // word. Candidates come longest first, so without this 見に (見る's
+        // stem, "go to see") went to 見せびらかす "to show off", and
+        // 食べすぎました to 食べれませんでした.
+        const left = form.length - shared
+        if (shared > lastKanjiIndex(form) && (shared > bestShared || (shared === bestShared && left < bestLeft))) {
           best = form
           bestShared = shared
+          bestLeft = left
         }
       }
 

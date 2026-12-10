@@ -28,7 +28,7 @@ import {
   words
 } from '@nihongo/shared/db/schema'
 import { clozeFurigana, correctedAnswers, withLineReading } from '@nihongo/shared/lib'
-import { correctionProposalSchema, particleProposalSchema } from '@nihongo/shared/types'
+import { correctionProposalSchema, curriculumProposalSchema, particleProposalSchema } from '@nihongo/shared/types'
 import { aliasedTable, and, asc, eq, inArray, like, sql } from 'drizzle-orm'
 
 import { invalidateCatalogue } from './catalogue.service.js'
@@ -288,6 +288,8 @@ export async function listPending(
       meaningShort: r.gpShort,
       meaningLong: r.gpLong,
       nuance: r.gpNuance,
+      // Only a curriculum lesson's row carries one; anything else parses to null.
+      curriculum: r.targetTable === 'grammar_points' ? curriculumProposalSchema.safeParse(r.proposed).data ?? null : null,
       citations: citations
         .filter(c => c.etymologyId === r.targetId)
         .map(({ etymologyId: _drop, ...rest }) => rest),

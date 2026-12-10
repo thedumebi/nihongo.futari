@@ -68,7 +68,7 @@ export function buildCourses(list: LessonListResponse) {
       const lessons = kanaLessons.filter(l => sec.match(l.slug))
       const chapters = chaptersOf(lessons, KANA_CHAPTER_SIZE, passed, number)
       number += chapters.length
-      return { key: sec.key, title: sec.title, chapters }
+      return { key: sec.key, title: sec.title, description: null as string | null, chapters }
     }).filter(sec => sec.chapters.length > 0)
     courses.push({
       key: KANA_COURSE,
@@ -90,7 +90,8 @@ export function buildCourses(list: LessonListResponse) {
     const sections = groups.map((g, i) => {
       const chapters = chaptersOf(g.lessons, CHAPTER_SIZE, passed, number)
       number += chapters.length
-      return { key: g.code ?? `group-${i}`, title: g.title ?? 'More grammar', chapters }
+      // A curriculum chapter carries its story: what you can't yet say.
+      return { key: g.code ?? `group-${i}`, title: g.title ?? 'More grammar', description: g.description, chapters }
     })
     courses.push({
       key: level.level,

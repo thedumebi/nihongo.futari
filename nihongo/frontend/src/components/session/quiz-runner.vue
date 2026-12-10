@@ -14,6 +14,7 @@ import ClozePrompt from '@/components/study/cloze-prompt.vue'
 import OrderInput from '@/components/study/order-input.vue'
 import Button from '@/components/ui/button.vue'
 import Input from '@/components/ui/input.vue'
+import { answerModeFor, instructionFor, scriptFor } from '@/composables/use-answer-mode'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio } from '@/composables/use-audio'
 import { useFurigana } from '@/composables/use-furigana'
@@ -73,13 +74,15 @@ const correct = ref(false)
 
 const question = computed(() => queue.value[0])
 /** What the question wants, said above the answer as Study says it. */
-const answerScript = computed<AnswerScript | null>(() => question.value ? answerScriptFor(question.value) : null)
-const { changed: scriptChanged } = useScriptChange(question, answerScript)
-const answerPlaceholder = computed(() => (answerScript.value && ANSWER_SCRIPT_INFO[answerScript.value].placeholder) || 'Your answer')
 const total = computed(() => props.questions.length)
 
-const isChoice = computed(() => question.value?.inputMode === 'choice')
-const isOrdering = computed(() => question.value?.inputMode === 'ordering')
+/** Typed, or picked from options, or built from tiles: the "Pick instead of typing" setting decides. */
+const answerMode = computed(() => answerModeFor(question.value))
+const answerScript = computed<AnswerScript | null>(() => question.value ? scriptFor(answerScriptFor(question.value), answerMode.value) : null)
+const { changed: scriptChanged } = useScriptChange(question, answerScript)
+const answerPlaceholder = computed(() => (answerScript.value && ANSWER_SCRIPT_INFO[answerScript.value].placeholder) || 'Your answer')
+const isChoice = computed(() => question.value?.inputMode === 'choice' || answerMode.value === 'pick')
+const isOrdering = computed(() => question.value?.inputMode === 'ordering' || answerMode.value === 'tiles')
 // Dictation and listening ask about the SOUND, so the clip is the question
 // rather than a hint beside it.
 const isListening = computed(() =>
@@ -89,6 +92,9 @@ const choices = computed(() => {
   const q = question.value
   if (!q)
     return []
+  // A typed question's options come shuffled from the server, stable per question.
+  if (answerMode.value === 'pick' && q.typedChoices?.kind === 'pick')
+    return q.typedChoices.options
   const options = [q.answer.primary, ...q.distractors.filter((d): d is string => typeof d === 'string')]
   // Stable per question rather than per render, or the options reshuffle under
   // the reader's finger between clicking and the reveal.
@@ -96,7 +102,10 @@ const choices = computed(() => {
 })
 
 const orderTiles = computed(() => {
-  const t = question.value?.prompt?.tokens
+  const q = question.value
+  if (answerMode.value === 'tiles' && q?.typedChoices?.kind === 'tiles')
+    return q.typedChoices.tiles
+  const t = q?.prompt?.tokens
   return Array.isArray(t) ? t.filter((x): x is string => typeof x === 'string') : []
 })
 /**
@@ -153,7 +162,7 @@ const promptText = computed(() => {
     : ['', '']
 
   return {
-    instruction: str(p.instruction),
+    instruction: instructionFor(str(p.instruction), answerMode.value),
     subject: str(p.character) || str(p.word) || '',
     before: str(p.before) || gapBefore,
     after: str(p.after) || gapAfter,
@@ -185,6 +194,14 @@ watch(question, (q) => {
 const explanation = computed(() => {
   const v = question.value?.prompt?.explanation
   return typeof v === 'string' ? v : ''
+})
+
+// The setting switched from the gear mid-question: start that answer afresh.
+watch(answerMode, () => {
+  if (!revealed.value) {
+    answer.value = ''
+    placed.value = []
+  }
 })
 
 function reset() {

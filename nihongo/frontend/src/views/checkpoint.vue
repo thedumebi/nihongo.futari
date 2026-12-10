@@ -121,7 +121,6 @@ async function afterDone() {
     <SessionBar
       v-if="phase === 'quiz' || phase === 'loading'"
       :progress="progress.answered / Math.max(1, progress.total)"
-      :combo="combo"
       :close-to="ROUTES.TODAY"
       :furigana="mode !== 'off'"
       @toggle-furigana="toggleReadings"

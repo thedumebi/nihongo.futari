@@ -98,6 +98,7 @@ import { and, asc, desc, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, notIn
 import { assetUrl, withAssetUrls, withDialogueAudio, withSpeakAudio } from '@/lib/assets.js'
 import { pickPrompt } from '@/lib/prompt-pick.js'
 import { perRequest } from '@/lib/request-scope.js'
+import { answersByTemplate, typedChoicesFor } from '@/lib/typed-choices.js'
 
 import { cachedContent, catalogue, catalogueUnits, languageByCode } from './catalogue.service.js'
 import { withCurrentAudio } from './clips.service.js'
@@ -107,6 +108,7 @@ import { learnerState } from './learner-state.service.js'
 import { loadSeries } from './phonetics.service.js'
 import { learnerProfile, loadUserContext, recomputeProgress, studyLevelOf } from './progress.service.js'
 import { deferAnswer, deferProgress } from './recompute.service.js'
+import { choicePools } from './typed-choices.service.js'
 
 /**
  * SRS persistence.
@@ -1658,10 +1660,12 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
   // One dictionary load for the whole queue, not one per dialogue. Cached for
   // the process lifetime, so this is a map lookup after the first request.
   const gloss = await glossary(query.languageCode)
+  const pools = await choicePools()
 
   // Clips only while they say what the sentence or word says now, and the
   // dictation hint from the current translation (see clips.service).
   const [dueServed, newServed] = await Promise.all([withCurrentAudio(dueRows), withCurrentAudio(newRows)])
+  const alongside = answersByTemplate([...dueServed, ...newServed])
 
   let items: StudyQueueItem[] = [
     ...dueServed.map(r => ({
@@ -1692,6 +1696,7 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
       prompt: withPromptTokens(withDialogueTokens(withDialogueAudio(withSpeakAudio(r.prompt)), gloss), gloss, r.answer),
       answer: r.answer,
       distractors: r.distractors,
+      typedChoices: r.promptId ? typedChoicesFor({ ...r, id: r.promptId }, pools, alongside) : null,
       assets: withAssetUrls(r.assets)
     })),
     ...newServed.map(r => ({
@@ -1711,6 +1716,7 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
       prompt: withPromptTokens(withDialogueTokens(withDialogueAudio(withSpeakAudio(r.prompt)), gloss), gloss, r.answer),
       answer: r.answer,
       distractors: r.distractors,
+      typedChoices: r.promptId ? typedChoicesFor({ ...r, id: r.promptId }, pools, alongside) : null,
       assets: withAssetUrls(r.assets)
     }))
   ]

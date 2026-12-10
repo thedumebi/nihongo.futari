@@ -10,12 +10,17 @@ import { sql } from 'drizzle-orm'
  * though the JLPT kanji lists put them at N4 and N3. It used to be stored as
  * the kanji's own level; that now follows the JLPT kanji lists (seed 190), so
  * the checks work it out from the words instead.
+ *
+ * The easier of the two wins, so a kanji on a level's own list is always
+ * allowed there: the word data labels 円 and 中 N3, which barred two kanji
+ * every N5 textbook teaches in its first weeks.
  */
 export async function kanjiWordRanks(languageCode: string): Promise<Map<string, number | null>> {
   const rows = await db.execute(sql`
-    select k.character, min(l.rank) as rank
+    select k.character, least(min(l.rank), min(kl.rank)) as rank
     from kanji k
     join languages lang on lang.id = k.language_id and lang.code = ${languageCode}
+    left join language_levels kl on kl.id = k.level_id
     left join words w
       on w.language_id = k.language_id
      and w.published

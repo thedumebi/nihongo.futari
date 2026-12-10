@@ -394,6 +394,22 @@ async function decide(action: 'approve' | 'reject') {
                 </ol>
 
                 <div v-if="expanded.has(item.id) && item.kind !== 'reading' && item.kind !== 'speak' && item.kind !== 'particles' && item.kind !== 'correction'" class="mt-3 space-y-4">
+                  <!-- A curriculum lesson: judge the link as well as the prose. -->
+                  <div v-if="item.curriculum" class="rounded-lg border border-[var(--color-border)] p-4 text-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+                      Chapter {{ item.curriculum.chapter }}
+                    </p>
+                    <p class="mt-2">
+                      <span class="text-[var(--color-muted)]">Builds on</span>
+                      <span style="font-family: var(--font-jp)"> {{ item.curriculum.buildsOn ?? 'nothing (the first lesson)' }}</span>
+                    </p>
+                    <p class="mt-2 leading-relaxed">
+                      {{ item.curriculum.bridge }}
+                    </p>
+                    <p class="mt-2" style="font-family: var(--font-jp)">
+                      <span v-if="item.curriculum.before">{{ item.curriculum.before }} → </span>{{ item.curriculum.after }}
+                    </p>
+                  </div>
                   <p v-if="item.kind === 'grammar' && item.pattern" class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
                     {{ item.pattern }}
                   </p>

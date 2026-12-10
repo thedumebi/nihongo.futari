@@ -9,7 +9,7 @@ import { and, asc, eq } from 'drizzle-orm'
 import { glueAuthorWords, regroupKana } from '../lib/author-segments.js'
 import { counterWords } from '../lib/counters.js'
 import { posLabel } from '../lib/pos.js'
-import { setPhrases } from '../lib/set-phrases.js'
+import { kanaWords, setPhrases } from '../lib/set-phrases.js'
 
 /**
  * Turning a line of Japanese into words you can tap.
@@ -92,7 +92,23 @@ const KANA_SPELLED = new Set([
   '初めに:はじめに',
   '歳:さい',
   '静か:しずか',
-  '寿司:すし'
+  '寿司:すし',
+  // Both labelled above N5 in the data, both met at N5 in kana: よい is how
+  // いい conjugates (よくない, よかった), and さかな is on every menu.
+  '良い:よい',
+  '魚:さかな',
+  // Everyday N5 words the data labels higher (頭 N1, 遅い N2, 町 N3), or
+  // whose kanji is beyond a beginner. 暑い, not 熱い or 厚い: weather is how
+  // N5 meets あつい, beside さむい. かぜ is left out: wind and a cold are both
+  // N5, and kana cannot say which.
+  '頭:あたま',
+  '遅い:おそい',
+  '遅れる:おくれる',
+  '嬉しい:うれしい',
+  '町:まち',
+  '熱:ねつ',
+  '暑い:あつい',
+  '使う:つかう'
 ])
 
 /** Verbs whose KANA spelling conjugates too — see the note where it is used. */
@@ -177,6 +193,9 @@ const JAPANESE_RUN = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3005]+/g
 
 const RARE_TAGS = new Set(['oK', 'iK', 'rK', 'ok', 'ik', 'rk'])
 
+/** `language_levels.sort_index` of N5, the level a beginner reads at. */
+const N5_LEVEL = 0
+
 /** Whether a spelling contains any kanji at all. */
 const HAS_KANJI = /[\u3400-\u4DBF\u4E00-\u9FFF\u3005]/
 
@@ -241,12 +260,41 @@ async function build(languageCode: string): Promise<Glossary> {
   const byForm = new Map<string, WordGloss>()
   const byReading = new Map<string, WordGloss>()
 
+  /**
+   * N5 words that may be found in kana: the readings exactly one N5 word
+   * written with kanji has, two kana or longer.
+   *
+   * A beginner meets ねこ, きれい, たまご and きのう written in kana, because
+   * the kanji are beyond them, and a lesson written that way shredded each one
+   * into single kana, so the tappable words and the word-order chips were
+   * cut from nonsense. KANA_SPELLED fixed these one at a time; at N5 the list
+   * would be most of the level.
+   *
+   * Safe for the reason KANA_SPELLED is: the reading index is consulted only
+   * through `regroupKana`, where the author's own word breaks say the kana IS
+   * one word. A reading two N5 words share (あめ 雨 and 飴, かぜ 風 and 風邪) is
+   * left out, so the wrong homophone can never claim it.
+   */
+  const n5Kana = new Map<string, Set<string>>()
+  for (const r of rows) {
+    if (r.level === N5_LEVEL && r.form === r.primaryForm && HAS_KANJI.test(r.primaryForm) && [...r.reading].length >= 2) {
+      const key = toHiragana(r.reading)
+      n5Kana.set(key, (n5Kana.get(key) ?? new Set()).add(r.wordId))
+    }
+  }
+  const kanaAtN5 = (row: { level: number | null, form: string, primaryForm: string, reading: string }) =>
+    row.level === N5_LEVEL && row.form === row.primaryForm && n5Kana.get(toHiragana(row.reading))?.size === 1
+
   /** Same first-wins rule as `claim`, on the reading index. */
   const claimReading = (kana: string, gloss: WordGloss) => {
     const key = toHiragana(kana)
     if (!byReading.has(key))
       byReading.set(key, gloss)
   }
+
+  // First, so no dictionary homophone can take them — see `kanaWords`.
+  for (const w of kanaWords())
+    claimReading(w.reading, w)
 
   /** Claim a spelling for a word, unless something better already has it. */
   const claim = (form: string, gloss: WordGloss) => {
@@ -325,7 +373,7 @@ async function build(languageCode: string): Promise<Glossary> {
     }
 
     claim(row.form, gloss)
-    const kanaSpelled = row.form === row.primaryForm && KANA_SPELLED.has(`${row.primaryForm}:${row.reading}`)
+    const kanaSpelled = row.form === row.primaryForm && (KANA_SPELLED.has(`${row.primaryForm}:${row.reading}`) || kanaAtN5(row))
     if (kanaSpelled) {
       claimReading(row.reading, gloss)
       // The plain i-adjective inflections, for the reading index only — こわかった
@@ -373,6 +421,15 @@ async function build(languageCode: string): Promise<Glossary> {
     // わかりました was read as two particles and a stem.
     if (row.form !== row.primaryForm && !(KANA_CONJUGATING.has(row.primaryForm) && !HAS_KANJI.test(row.form)))
       continue
+
+    // An i-adjective plus すぎる, "too": 小さすぎます. Without it the exact
+    // single-kanji match 小 wins before the inflection fallback is tried, and
+    // 小|さすぎます is two pieces of nothing.
+    if ((sense?.pos ?? []).includes('adj-i') && row.form.endsWith('い') && HAS_KANJI.test(row.form)) {
+      const stem = row.form.slice(0, -1)
+      for (const tail of ['すぎる', 'すぎます', 'すぎました', 'すぎません', 'すぎて', 'すぎた'])
+        inflections.push({ surface: `${stem}${tail}`, gloss })
+    }
 
     // Verbs only. `conjugate` has no adjective branch — its switch covers the
     // five verb classes and nothing else — so handing it 寒い as an ichidan
@@ -563,7 +620,14 @@ async function patterns(languageCode: string, claimed: Map<string, WordGloss>): 
       // Only those two particles. An earlier version used every particle
       // character and knocked out です, which begins with で, and とても, which
       // begins with と: the copula stopped being a word for the second time.
-      const stripped = form.replace(/^[をへ]/, '')
+      // は and が come off the front too, but only when what is left is
+      // already a word: 「A と B は同じです」 claimed は同じです and swallowed the
+      // topic は the lesson is about, while はず must keep its は.
+      const topicless = form.replace(/^[はが]/, '')
+      const bare = topicless !== form && claimed.has(topicless.replace(/(?:です|ます|でした)$/, ''))
+        ? topicless.replace(/(?:です|ます|でした)$/, '')
+        : form
+      const stripped = bare.replace(/^[をへ]/, '')
       if ([...stripped].length < 2)
         continue
       // Forms that are correct for the topic that produced them and wrong

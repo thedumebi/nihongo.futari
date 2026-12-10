@@ -1,6 +1,6 @@
 import { z } from '@hono/zod-openapi'
 
-import { glossedTokenSchema, grammarExampleSchema, studyLessonSchema } from './study.js'
+import { glossedTokenSchema, grammarExampleSchema, studyLessonSchema, typedChoicesSchema } from './study.js'
 
 /**
  * Lessons — the surface the app is organised around.
@@ -46,6 +46,8 @@ export const lessonLevelSchema = z.object({
   groups: z.array(z.object({
     code: z.string().nullable(),
     title: z.string().nullable(),
+    /** A chapter's story: what the learner can't yet say. Null for other groups. */
+    description: z.string().nullable(),
     imageUrl: z.string().nullable(),
     lessons: z.array(lessonSummarySchema)
   }))
@@ -95,6 +97,8 @@ export const lessonQuestionSchema = z.object({
     tokens: z.array(z.array(z.string())).optional()
   }),
   distractors: z.array(z.unknown()),
+  /** A typed question's options, when it has them; see `typedChoicesSchema`. */
+  typedChoices: typedChoicesSchema.nullish(),
   assets: z.record(z.string(), z.unknown())
 }).openapi('LessonQuestion')
 

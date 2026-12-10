@@ -51,6 +51,7 @@ import Button from '@/components/ui/button.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
 import WritingCanvas from '@/components/writing/writing-canvas.vue'
+import { answerModeFor, instructionFor, scriptFor } from '@/composables/use-answer-mode'
 import { celebrationOpen, useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio } from '@/composables/use-audio'
 import { useFurigana } from '@/composables/use-furigana'
@@ -580,6 +581,13 @@ const scriptLabel = computed(() => {
   return script && script !== kind ? `${kind} · ${script}` : kind
 })
 const isChoice = computed(() => current.value?.inputMode === 'choice')
+/**
+ * How this card is answered: typed, or, with "Pick instead of typing" on, a
+ * typed card picked from options or built from tiles. The card itself is drawn
+ * as what it is; only the answer area changes.
+ */
+const answerMode = computed(() => answerModeFor(current.value))
+const picksAnswer = computed(() => isChoice.value || answerMode.value === 'pick')
 
 /** The facet a taught item is being asked in for the first time, in words. */
 const FACET_WAYS: Record<string, string> = {
@@ -745,6 +753,7 @@ const grammarGloss = computed(() => {
  * what the `sequence` grader compares against.
  */
 const isOrdering = computed(() => current.value?.inputMode === 'ordering')
+const buildsAnswer = computed(() => isOrdering.value || answerMode.value === 'tiles')
 
 /**
  * Sound-series cards: which on-reading does this component predict?
@@ -800,7 +809,10 @@ const seriesReliability = computed(() => {
   return typeof value === 'number' ? Math.round(value * 100) : null
 })
 const orderTiles = computed<string[]>(() => {
-  const tokens = current.value?.prompt?.tokens
+  const item = current.value
+  if (answerMode.value === 'tiles' && item?.typedChoices?.kind === 'tiles')
+    return item.typedChoices.tiles
+  const tokens = item?.prompt?.tokens
   return Array.isArray(tokens) ? tokens.map(String) : []
 })
 /**
@@ -997,8 +1009,22 @@ const HANDWRITING_ISSUE_TEXT: Record<string, string> = {
  * the same position — otherwise you learn the position, not the word.
  */
 const choices = ref<string[]>([])
+// The setting switched from the gear mid-card: rebuild the answer area now,
+// and drop anything half typed or half placed in the old one.
+watch(answerMode, () => {
+  if (revealed.value)
+    return
+  answer.value = ''
+  placed.value = []
+  buildChoices()
+})
 function buildChoices() {
   const item = current.value
+  // A typed card's options arrive shuffled, stable per question.
+  if (item && answerMode.value === 'pick' && item.typedChoices?.kind === 'pick') {
+    choices.value = item.typedChoices.options
+    return
+  }
   if (!item || item.inputMode !== 'choice') {
     choices.value = []
     return
@@ -1095,11 +1121,11 @@ function openArt(event: MouseEvent) {
  * (`answerScriptFor`), so it says what is actually checked: a fill-in that
  * only takes 車 says kanji, one that takes 車 or くるま says Japanese.
  */
-const answerScript = computed<AnswerScript | null>(() => current.value ? answerScriptFor(current.value) : null)
+const answerScript = computed<AnswerScript | null>(() => current.value ? scriptFor(answerScriptFor(current.value), answerMode.value) : null)
 const inputHint = computed(() => (answerScript.value && ANSWER_SCRIPT_INFO[answerScript.value].placeholder) || 'Your answer')
 const instruction = computed(() => {
   const value = current.value?.prompt?.instruction
-  return typeof value === 'string' ? value : ''
+  return typeof value === 'string' ? instructionFor(value, answerMode.value) : ''
 })
 /** Japanese answers get a Japanese keyboard hint; English and romaji do not. */
 const inputLang = computed(() => answerScript.value === 'english' || answerScript.value === 'romaji' ? 'en' : 'ja')
@@ -1400,7 +1426,7 @@ watch(revealed, (shown) => {
 async function focusInput() {
   buildChoices()
   await nextTick()
-  if (canAutoFocus && !isChoice.value && !isCanvas.value && !isOrdering.value)
+  if (canAutoFocus && !picksAnswer.value && !isCanvas.value && !buildsAnswer.value)
     answerInput.value?.focus()
 }
 
@@ -1771,7 +1797,7 @@ watch(() => lang.code, () => {
     <!-- The session's settings, as in a lesson: how Japanese is written,
          sound, celebrations, without leaving the review. -->
     <template #bar-center>
-      <ProgressTrack v-if="sessionSize > 0" :progress="sessionProgress" :combo="answerRun" />
+      <ProgressTrack v-if="sessionSize > 0" :progress="sessionProgress" />
     </template>
     <template #bar-end>
       <button
@@ -2391,7 +2417,7 @@ watch(() => lang.code, () => {
                 :changed="scriptChanged"
               />
               <ChoiceInput
-                v-if="isChoice"
+                v-if="picksAnswer"
                 :options="choices"
                 :label="seriesView ? seriesChoice : undefined"
                 :correct="current.answer.primary"
@@ -2401,7 +2427,7 @@ watch(() => lang.code, () => {
               />
 
               <OrderInput
-                v-else-if="isOrdering"
+                v-else-if="buildsAnswer"
                 :tiles="orderTiles"
                 :tile-furigana="tileFurigana"
                 :placed="placed"
@@ -2464,11 +2490,11 @@ watch(() => lang.code, () => {
                 → {{ romajiPreview }}
               </p>
               <Button
-                v-if="!revealed && !isChoice"
+                v-if="!revealed && !picksAnswer"
                 type="submit"
                 variant="primary"
                 block
-                :disabled="isOrdering && placed.length !== orderTiles.length"
+                :disabled="buildsAnswer && placed.length !== orderTiles.length"
               >
                 Check
               </Button>

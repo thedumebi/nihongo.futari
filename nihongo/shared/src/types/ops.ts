@@ -130,6 +130,22 @@ export const particleProposalSchema = z.object({
 export type ParticleProposal = z.infer<typeof particleProposalSchema>
 
 /**
+ * What a curriculum lesson's review row proposes, as `seed:grammar-lessons`
+ * writes it into `content_review_queue.proposed`: the chapter, the earlier
+ * lesson it builds on, the bridge between them and the before/after pair.
+ */
+export const curriculumProposalSchema = z.object({
+  curriculum: z.literal(true),
+  chapter: z.string(),
+  buildsOn: z.string().nullable(),
+  bridge: z.string(),
+  before: z.string().nullable(),
+  after: z.string()
+})
+
+export type CurriculumProposal = z.infer<typeof curriculumProposalSchema>
+
+/**
  * One item awaiting sign-off, with everything a reviewer needs on screen at
  * once: the claim, the prose, and the exact source quotes behind it. Reviewing
  * without the quotes in view is just rubber-stamping.
@@ -157,6 +173,8 @@ export const reviewItemSchema = z.object({
   meaningShort: z.string().nullable(),
   meaningLong: z.string().nullable(),
   nuance: z.string().nullable(),
+  /** A curriculum lesson: where it sits and what it builds on, to judge the link. */
+  curriculum: curriculumProposalSchema.nullable(),
   citations: z.array(z.object({
     source: z.string(),
     abbreviation: z.string().nullable(),
