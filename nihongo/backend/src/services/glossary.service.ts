@@ -9,7 +9,7 @@ import { and, asc, eq } from 'drizzle-orm'
 import { glueAuthorWords, regroupKana } from '../lib/author-segments.js'
 import { counterWords } from '../lib/counters.js'
 import { posLabel } from '../lib/pos.js'
-import { kanaWords, setPhrases } from '../lib/set-phrases.js'
+import { kanaVerbs, kanaWords, setPhrases, SOU_SENSES } from '../lib/set-phrases.js'
 
 /**
  * Turning a line of Japanese into words you can tap.
@@ -189,12 +189,66 @@ function PATTERN_VERB_CLASS(form: string): 'ichidan' | 'suru' | 'godan' | null {
 
 const PATTERN_STOPLIST = new Set(['とて', 'がち', 'の中', 'なり', 'たま', 'あり'])
 
+/**
+ * A run of a pattern column that is only the copula and a particle: the
+ * "+ ですか" of "どこ + ですか" frames the topic, and claimed as a word it
+ * glossed every ですか in the app as "Where?".
+ */
+const COPULA_ONLY = /^(?:です|でした|ます|ました|だ|だった)[かねよ]?$/
+
 const JAPANESE_RUN = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3005]+/g
 
 const RARE_TAGS = new Set(['oK', 'iK', 'rK', 'ok', 'ik', 'rk'])
 
-/** `language_levels.sort_index` of N5, the level a beginner reads at. */
-const N5_LEVEL = 0
+/**
+ * The highest level whose kanji-spelled words are also found in kana. N4
+ * lessons write やる, はく and もらえる in kana, as learners meet them.
+ */
+const KANA_READ_UP_TO = 1
+
+/** Particles that can join two words inside a lesson title. */
+const JOINING_PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'も', 'と'])
+
+/** Whether `form` is word + particle + word, each word already indexed. */
+function gluesTwoWords(form: string, byForm: Map<string, WordGloss>): boolean {
+  const chars = [...form]
+  for (let i = 1; i < chars.length - 1; i++) {
+    if (JOINING_PARTICLES.has(chars[i]!) && byForm.has(chars.slice(0, i).join('')) && byForm.has(chars.slice(i + 1).join('')))
+      return true
+  }
+  return false
+}
+
+/** The ます stem of a conjugated verb: 食べ from 食べます. */
+function masuStem(forms: ReturnType<typeof conjugateAll>): string | undefined {
+  const masu = forms.find(c => c.form === 'masu')?.surface
+  return masu?.endsWith('ます') ? masu.slice(0, -'ます'.length) : undefined
+}
+
+/**
+ * Spellings built on a verb's forms that `conjugateAll` does not list, each of
+ * which otherwise cuts into a real word plus stray kana:
+ *
+ * - stem + たい, "want to": 見たい was 見た | い, a chip meaning "saw" in the
+ *   lesson on wanting. Not added to `CONJUGATION_FORMS`, which drives the
+ *   drills and is no place to fix a tokenising problem.
+ * - stem + そう, "looks about to": 降りそう, not 降り "down train" | そう.
+ * - past + らしい, "apparently did": 来たらしい, not the conditional 来たら | しい.
+ * - ない + で, the negative て and the "must" stems: やらないで, しなくては
+ *   (otherwise し | なくて | は), しなければ, しなきゃ, しなくちゃ.
+ */
+function verbExtras(forms: ReturnType<typeof conjugateAll>): string[] {
+  const stem = masuStem(forms)
+  const ta = forms.find(c => c.form === 'ta')?.surface
+  const nai = forms.find(c => c.form === 'nai')?.surface
+  return [
+    ...(stem ? [`${stem}たい`, `${stem}そう`] : []),
+    ...(ta ? [`${ta}らしい`] : []),
+    ...(nai?.endsWith('ない')
+      ? [`${nai}で`, ...['くて', 'ければ', 'きゃ', 'くちゃ'].map(tail => `${nai.slice(0, -'い'.length)}${tail}`)]
+      : [])
+  ]
+}
 
 /** Whether a spelling contains any kanji at all. */
 const HAS_KANJI = /[\u3400-\u4DBF\u4E00-\u9FFF\u3005]/
@@ -261,8 +315,7 @@ async function build(languageCode: string): Promise<Glossary> {
   const byReading = new Map<string, WordGloss>()
 
   /**
-   * N5 words that may be found in kana: the readings exactly one N5 word
-   * written with kanji has, two kana or longer.
+   * Words up to KANA_READ_UP_TO that may be found in kana, by their reading.
    *
    * A beginner meets ねこ, きれい, たまご and きのう written in kana, because
    * the kanji are beyond them, and a lesson written that way shredded each one
@@ -272,18 +325,55 @@ async function build(languageCode: string): Promise<Glossary> {
    *
    * Safe for the reason KANA_SPELLED is: the reading index is consulted only
    * through `regroupKana`, where the author's own word breaks say the kana IS
-   * one word. A reading two N5 words share (あめ 雨 and 飴, かぜ 風 and 風邪) is
-   * left out, so the wrong homophone can never claim it.
+   * one word. A reading two words of one level share (あめ 雨 and 飴, かぜ 風
+   * and 風邪) is left out, so the wrong homophone can never claim it.
+   *
+   * Earlier levels win: a word is found by its kana only when no EARLIER level
+   * has the reading, so the N5 明日 keeps あした and the N5 九 keeps きゅう when
+   * N4 adds 急. A common word outranks an uncommon one: the import carries an
+   * archaic 朝 read あした "morning", which otherwise took あした from 明日.
    */
-  const n5Kana = new Map<string, Set<string>>()
+  interface Sharing { all: Set<string>, common: Set<string> }
+  const kanaByLevel = new Map<number, Map<string, Sharing>>()
   for (const r of rows) {
-    if (r.level === N5_LEVEL && r.form === r.primaryForm && HAS_KANJI.test(r.primaryForm) && [...r.reading].length >= 2) {
+    if (r.level !== null && r.level <= KANA_READ_UP_TO && r.form === r.primaryForm && HAS_KANJI.test(r.primaryForm) && [...r.reading].length >= 2) {
       const key = toHiragana(r.reading)
-      n5Kana.set(key, (n5Kana.get(key) ?? new Set()).add(r.wordId))
+      const level = kanaByLevel.get(r.level) ?? kanaByLevel.set(r.level, new Map()).get(r.level)!
+      const sharing = level.get(key) ?? level.set(key, { all: new Set(), common: new Set() }).get(key)!
+      sharing.all.add(r.wordId)
+      if (r.isCommon)
+        sharing.common.add(r.wordId)
     }
   }
-  const kanaAtN5 = (row: { level: number | null, form: string, primaryForm: string, reading: string }) =>
-    row.level === N5_LEVEL && row.form === row.primaryForm && n5Kana.get(toHiragana(row.reading))?.size === 1
+  /** The ids a reading at one level counts as: its common words, if it has any. */
+  const contenders = (sharing: Sharing | undefined): Set<string> => {
+    if (!sharing)
+      return new Set()
+    return sharing.common.size > 0 ? sharing.common : sharing.all
+  }
+  /** Whether a level before this one already reads `key`, as far as `row` is concerned. */
+  const earlierLevelHolds = (level: number, isCommon: boolean, key: string) => {
+    for (let earlier = 0; earlier < level; earlier++) {
+      const before = kanaByLevel.get(earlier)?.get(key)
+      // An uncommon earlier word does not hold it against a common one.
+      if (before && (!isCommon || before.common.size > 0))
+        return true
+    }
+    return false
+  }
+  /** Whether a common word anywhere in the read levels has `key`. */
+  const commonWordHolds = (key: string) => [...kanaByLevel.values()].some(level => (level.get(key)?.common.size ?? 0) > 0)
+  const kanaAtLevel = (row: typeof rows[number]) => {
+    if (row.level === null || row.level > KANA_READ_UP_TO || row.form !== row.primaryForm)
+      return false
+    const key = toHiragana(row.reading)
+    const isCommon = row.isCommon === true
+    const outranked = !isCommon && commonWordHolds(key)
+    if (outranked || earlierLevelHolds(row.level, isCommon, key))
+      return false
+    const own = contenders(kanaByLevel.get(row.level)?.get(key))
+    return own.size === 1 && own.has(row.wordId)
+  }
 
   /** Same first-wins rule as `claim`, on the reading index. */
   const claimReading = (kana: string, gloss: WordGloss) => {
@@ -300,6 +390,35 @@ async function build(languageCode: string): Promise<Glossary> {
   const claim = (form: string, gloss: WordGloss) => {
     if (!byForm.has(form))
       byForm.set(form, gloss)
+  }
+
+  // The few kana words whose dictionary spelling belongs to a later, rarer
+  // sense take their spelling too, ahead of the dictionary: see `kanaWords`.
+  for (const w of kanaWords()) {
+    if (w.claimsForm)
+      claim(w.form, w)
+  }
+
+  // The kana verbs the import lacks, in every form. Most only fill gaps, so
+  // they are claimed after the dictionary (くださる must not take ください
+  // from "please"). The few marked `ahead` replace a wrong dictionary entry:
+  // its only かかる is 罹る "to fall ill", and every 時間がかかります took it.
+  const kanaVerbClaims: Array<{ surface: string, gloss: WordGloss }> = []
+  for (const v of kanaVerbs()) {
+    const gloss: WordGloss = { form: v.form, reading: v.form, meanings: [v.meaning], pos: 'verb' }
+    const plain = conjugateAll({ surface: v.form, reading: v.form, verbClass: v.verbClass })
+    // The passive is itself an ichidan verb, and させられました is what the
+    // causative-passive lesson is about.
+    const passive = plain.find(c => c.form === 'passive')?.surface
+    const forms = passive ? [...plain, ...conjugateAll({ surface: passive, reading: passive, verbClass: 'ichidan' })] : plain
+    for (const surface of [v.form, ...forms.map(c => c.surface), ...verbExtras(forms)]) {
+      if (v.ahead) {
+        claim(surface, gloss)
+        claimReading(surface, gloss)
+      } else {
+        kanaVerbClaims.push({ surface, gloss })
+      }
+    }
   }
 
   /** Conjugations, deferred to a second pass — see the loop below. */
@@ -373,14 +492,14 @@ async function build(languageCode: string): Promise<Glossary> {
     }
 
     claim(row.form, gloss)
-    const kanaSpelled = row.form === row.primaryForm && (KANA_SPELLED.has(`${row.primaryForm}:${row.reading}`) || kanaAtN5(row))
+    const kanaSpelled = row.form === row.primaryForm && (KANA_SPELLED.has(`${row.primaryForm}:${row.reading}`) || kanaAtLevel(row))
     if (kanaSpelled) {
       claimReading(row.reading, gloss)
       // The plain i-adjective inflections, for the reading index only — こわかった
       // and おいしく written in kana have no other way to be found whole.
       if ((sense?.pos ?? []).includes('adj-i') && row.reading.endsWith('い')) {
         const stem = row.reading.slice(0, -1)
-        for (const tail of ['く', 'くて', 'かった', 'くない', 'くなかった', 'ければ'])
+        for (const tail of ['く', 'くて', 'かった', 'くない', 'くなかった', 'ければ', 'そう'])
           claimReading(`${stem}${tail}`, gloss)
       }
     }
@@ -429,6 +548,12 @@ async function build(languageCode: string): Promise<Glossary> {
       const stem = row.form.slice(0, -1)
       for (const tail of ['すぎる', 'すぎます', 'すぎました', 'すぎません', 'すぎて', 'すぎた'])
         inflections.push({ surface: `${stem}${tail}`, gloss })
+      // And plus そう, "looks": 高そう. The same single-kanji trap, and a stem
+      // left on its own (高, おいし) is no word a learner can tap.
+      inflections.push({ surface: `${stem}そう`, gloss })
+      // And plus さ, the "-ness" noun: 高さ, 長さ. Before a particle the
+      // reading runs on (たかさ わ), and 高 | さは fits no word.
+      inflections.push({ surface: `${stem}さ`, gloss })
     }
 
     // Verbs only. `conjugate` has no adjective branch — its switch covers the
@@ -439,24 +564,23 @@ async function build(languageCode: string): Promise<Glossary> {
     const verbClass = classifyVerb(sense?.pos ?? [])
     if (verbClass) {
       const forms = conjugateAll({ surface: row.form, reading: row.reading, verbClass })
-      for (const c of forms)
-        inflections.push({ surface: c.surface, gloss })
-      // The same forms spelled in kana — ねます for 寝る — for the reading index.
+      for (const surface of [...forms.map(c => c.surface), ...verbExtras(forms)])
+        inflections.push({ surface, gloss })
+
+      // The same forms spelled in kana, ねます and ねそう for 寝る, for the
+      // reading index.
       if (kanaSpelled) {
-        for (const c of conjugateAll({ surface: row.reading, reading: row.reading, verbClass }))
-          claimReading(c.surface, gloss)
+        const kanaForms = conjugateAll({ surface: row.reading, reading: row.reading, verbClass })
+        for (const surface of [...kanaForms.map(c => c.surface), ...verbExtras(kanaForms)])
+          claimReading(surface, gloss)
       }
 
-      // 〜たい, off the ます stem.
-      //
-      // Not in `CONJUGATION_FORMS`, which drives the conjugation drills and is
-      // not the place to fix a tokenising problem. Without it 見たい cut as
-      // 見た | い — the PAST tense plus a stray kana — so the lesson teaching
-      // "want to" showed a chip meaning "saw". A single unmatched kana after a
-      // real word is exactly the shape the sentence checker cannot see.
-      const masu = forms.find(c => c.form === 'masu')
-      if (masu?.surface.endsWith('ます'))
-        inflections.push({ surface: `${masu.surface.slice(0, -2)}たい`, gloss })
+      // お + stem, the keigo frame: お持ちします, お待ちになる. Without it
+      // 持ちします is read whole as some other noun. Only for verbs a learner
+      // meets by N4, the level that teaches the frame.
+      const stem = masuStem(forms)
+      if (stem && row.level !== null && row.level <= KANA_READ_UP_TO && HAS_KANJI.test(row.form))
+        inflections.push({ surface: `お${stem}`, gloss })
     }
   }
 
@@ -465,6 +589,10 @@ async function build(languageCode: string): Promise<Glossary> {
   // take a spelling that is some other word's plain dictionary entry.
   for (const { surface, gloss } of inflections)
     claim(surface, gloss)
+  for (const { surface, gloss } of kanaVerbClaims) {
+    claim(surface, gloss)
+    claimReading(surface, gloss)
+  }
 
   // Counted things, which the dictionary generates rather than lists.
   //
@@ -504,6 +632,10 @@ async function build(languageCode: string): Promise<Glossary> {
     // dictionary lacks, not when it is a word with something stuck to it.
     const tail = [...p.form].slice(1).join('')
     if (tail.length > 1 && byForm.has(tail))
+      continue
+    // Nor if it is two words joined by a particle: 必要はない is 必要 | は |
+    // ない, and claimed whole it hid the は that 〜必要はない turns on.
+    if (gluesTwoWords(p.form, byForm))
       continue
     // Asked BEFORE the claim, or the pattern would find itself and every
     // pattern would look decomposable.
@@ -569,76 +701,87 @@ async function patterns(languageCode: string, claimed: Map<string, WordGloss>): 
 
   const seen = new Set<string>()
   const out: WordGloss[] = []
-  for (const row of rows) {
-    // The `pattern` column as well as the title, because they cut differently
-    // and both cuts are needed. The title of the 〜てもいい topic is 〜てもいい,
-    // which can never match: the verb's own conjugation takes the て first, so
-    // the string to look for is もいい — and that is what `pattern` holds,
-    // "Verb-て + もいい".
-    //
-    // ・ is katakana-block punctuation, so it sits inside the run pattern and
-    // これ・それ・あれ・どれ matched as ONE form. Split on it first.
-    const source = `${row.title} ${row.pattern ?? ''}`.replace(/・/g, ' ')
-    for (const raw of source.match(JAPANESE_RUN) ?? []) {
-      // Trailing copula and particles come off, because they are indexed in
-      // their own right and a pattern that keeps them swallows them: the 〜つもり
-      // pattern is written "つもりです" and cut 行くつもりです as 行く | つもりです,
-      // and a これは pattern hid the は the reader is meant to place.
-      // Trimmed only when what remains is ALREADY A WORD.
+  // Every title before any pattern column. A form belongs to the topic that is
+  // ABOUT it, and a title is that topic's name; a pattern column only frames
+  // it. Read in one pass, row order decided who won: "Verb + つもり + です"
+  // claimed です for the つもり topic, and every です in the app was glossed
+  // "Intend to: a decision already made".
+  for (const fromTitle of [true, false]) {
+    for (const row of rows) {
+      // The `pattern` column as well as the title, because they cut differently
+      // and both cuts are needed. The title of the 〜てもいい topic is 〜てもいい,
+      // which can never match: the verb's own conjugation takes the て first, so
+      // the string to look for is もいい — and that is what `pattern` holds,
+      // "Verb-て + もいい".
       //
-      // The trim exists because a pattern written with its copula or its
-      // particle attached swallows them — "つもりです" cut 行くつもりです as
-      // 行く | つもりです. But applied blindly it mangles the pattern instead:
-      // とても ends with も and became とて, もっと became もっ, and
-      // をお願いします became をお願いし — a truncated verb stem with a particle
-      // stuck on the front, which then claimed 93 lines and put the kanji 願
-      // inside answers that were supposed to be kana.
-      //
-      // Requiring the remainder to be something already claimed keeps the
-      // cases the trim was for (つもりです → つもり, これは → これ) and drops
-      // the ones it was breaking.
-      const trim = (r: RegExp): string => {
-        const cut = raw.replace(r, '')
-        return cut !== raw && [...cut].length >= 2 && claimed.has(cut) ? cut : raw
+      // ・ is katakana-block punctuation, so it sits inside the run pattern and
+      // これ・それ・あれ・どれ matched as ONE form. Split on it first.
+      const source = (fromTitle ? row.title : row.pattern ?? '').replace(/・/g, ' ')
+      const ownRuns = new Set((row.pattern ?? '').match(JAPANESE_RUN) ?? [])
+      for (const raw of source.match(JAPANESE_RUN) ?? []) {
+        // Trailing copula and particles come off, because they are indexed in
+        // their own right and a pattern that keeps them swallows them: the 〜つもり
+        // pattern is written "つもりです" and cut 行くつもりです as 行く | つもりです,
+        // and a これは pattern hid the は the reader is meant to place.
+        // Trimmed only when what remains is ALREADY A WORD.
+        //
+        // The trim exists because a pattern written with its copula or its
+        // particle attached swallows them — "つもりです" cut 行くつもりです as
+        // 行く | つもりです. But applied blindly it mangles the pattern instead:
+        // とても ends with も and became とて, もっと became もっ, and
+        // をお願いします became をお願いし — a truncated verb stem with a particle
+        // stuck on the front, which then claimed 93 lines and put the kanji 願
+        // inside answers that were supposed to be kana.
+        //
+        // Requiring the remainder to be something already claimed keeps the
+        // cases the trim was for (つもりです → つもり, これは → これ) and drops
+        // the ones it was breaking.
+        //
+        // A piece the topic's own pattern column names counts as a word too:
+        // 〜つもりです is titled with its copula, and つもり is no dictionary word.
+        const trim = (r: RegExp): string => {
+          const cut = raw.replace(r, '')
+          return cut !== raw && [...cut].length >= 2 && (claimed.has(cut) || ownRuns.has(cut)) ? cut : raw
+        }
+        const copula = trim(/(?:です|ます|でした)$/)
+        const form = copula !== raw ? copula : trim(/[はをにがでもとやへか]$/)
+        // Single characters are left alone. They are particles the dictionary
+        // already holds, and claiming the rest — い from an adjective pattern, た
+        // from the past tense — told `check:examples` that a shredded run was
+        // fine, because every piece of it now had a gloss. The check exists to
+        // catch exactly that, and this blinded it.
+        // を and へ never begin a pattern — they are the frame it attaches to,
+        // so they come OFF rather than taking the pattern down with them.
+        //
+        // Skipping the whole form was the first attempt, and it lost the patterns
+        // written with their particle attached: をものともせず and を余儀なくされる
+        // are how those topics state themselves, and both then shredded, taking
+        // their own lessons with them — a topic cannot teach a pattern its
+        // example sentences pull apart.
+        //
+        // Only those two particles. An earlier version used every particle
+        // character and knocked out です, which begins with で, and とても, which
+        // begins with と: the copula stopped being a word for the second time.
+        // は and が come off the front too, but only when what is left is
+        // already a word: 「A と B は同じです」 claimed は同じです and swallowed the
+        // topic は the lesson is about, while はず must keep its は.
+        const topicless = form.replace(/^[はが]/, '')
+        const bare = topicless !== form && claimed.has(topicless.replace(/(?:です|ます|でした)$/, ''))
+          ? topicless.replace(/(?:です|ます|でした)$/, '')
+          : form
+        const stripped = bare.replace(/^[をへ]/, '')
+        if ([...stripped].length < 2)
+          continue
+        // Forms that are correct for the topic that produced them and wrong
+        // everywhere else. かった is the i-adjective past, but the FIRST topic to
+        // claim it was 〜なかった, so every 楽しかった was glossed "plain negative
+        // past"; とて and がち are real N1 patterns that sit on the front of far
+        // commoner words (とても, がちょうど).
+        if (PATTERN_STOPLIST.has(stripped) || seen.has(stripped) || (!fromTitle && COPULA_ONLY.test(stripped)))
+          continue
+        seen.add(stripped)
+        out.push({ form: stripped, reading: stripped, meanings: [row.meaning], pos: 'grammar' })
       }
-      const copula = trim(/(?:です|ます|でした)$/)
-      const form = copula !== raw ? copula : trim(/[はをにがでもとやへか]$/)
-      // Single characters are left alone. They are particles the dictionary
-      // already holds, and claiming the rest — い from an adjective pattern, た
-      // from the past tense — told `check:examples` that a shredded run was
-      // fine, because every piece of it now had a gloss. The check exists to
-      // catch exactly that, and this blinded it.
-      // を and へ never begin a pattern — they are the frame it attaches to,
-      // so they come OFF rather than taking the pattern down with them.
-      //
-      // Skipping the whole form was the first attempt, and it lost the patterns
-      // written with their particle attached: をものともせず and を余儀なくされる
-      // are how those topics state themselves, and both then shredded, taking
-      // their own lessons with them — a topic cannot teach a pattern its
-      // example sentences pull apart.
-      //
-      // Only those two particles. An earlier version used every particle
-      // character and knocked out です, which begins with で, and とても, which
-      // begins with と: the copula stopped being a word for the second time.
-      // は and が come off the front too, but only when what is left is
-      // already a word: 「A と B は同じです」 claimed は同じです and swallowed the
-      // topic は the lesson is about, while はず must keep its は.
-      const topicless = form.replace(/^[はが]/, '')
-      const bare = topicless !== form && claimed.has(topicless.replace(/(?:です|ます|でした)$/, ''))
-        ? topicless.replace(/(?:です|ます|でした)$/, '')
-        : form
-      const stripped = bare.replace(/^[をへ]/, '')
-      if ([...stripped].length < 2)
-        continue
-      // Forms that are correct for the topic that produced them and wrong
-      // everywhere else. かった is the i-adjective past, but the FIRST topic to
-      // claim it was 〜なかった, so every 楽しかった was glossed "plain negative
-      // past"; とて and がち are real N1 patterns that sit on the front of far
-      // commoner words (とても, がちょうど).
-      if (PATTERN_STOPLIST.has(stripped) || seen.has(stripped))
-        continue
-      seen.add(stripped)
-      out.push({ form: stripped, reading: stripped, meanings: [row.meaning], pos: 'grammar' })
     }
   }
   // Longest first, so 〜てもいい is claimed before 〜て can take the front of it.
@@ -646,6 +789,82 @@ async function patterns(languageCode: string, claimed: Map<string, WordGloss>): 
 }
 
 export function glossLine(
+  line: string,
+  g: Glossary,
+  reading?: string | readonly FuriganaSegment[],
+  opts: { regroupKana?: boolean } = {}
+): GlossedToken[] {
+  return withSouSense(glossTokens(line, g, reading, opts), g)
+}
+
+/** Words a そう after them is the N5 "so" for: はい、そうです. */
+const SOU_OPENERS = new Set(['はい', 'ええ', 'うん', 'ううん', 'いいえ', 'ああ', 'まあ', 'あ', 'へえ'])
+/** A plain form ends here, so a そう after it passes on what was heard: 降るそうです. */
+const PLAIN_ENDING = /(?:[うくぐすつぬぶむるただい]|ない)$/u
+
+/**
+ * A そう standing alone, given the sense its neighbour decides.
+ *
+ * One spelling, three words. At the start, or after はい, it is the N5 "so,
+ * like that" (そうです, "that's right"). After a complete plain form it passes
+ * on hearsay (雨が降るそうです). After a な-adjective it is "looks" (元気そう).
+ * An い-adjective or a verb stem with そう is indexed whole (高そう, 降りそう),
+ * so it never reaches here.
+ */
+function withSouSense(tokens: GlossedToken[], g: Glossary): GlossedToken[] {
+  const out: GlossedToken[] = []
+  for (const token of tokens) {
+    if (!token.t.startsWith('そう')) {
+      out.push(token)
+      continue
+    }
+    // そうですね is a set phrase, "that's right", and the tokeniser takes it
+    // whole wherever it is spelled: 元気そうですね became 元気 | "that's right".
+    // After a word it is not the phrase, so it goes back to its pieces, cut at
+    // the author's spaces. A lesson title claims そうだ the same way, and that
+    // is never a phrase.
+    const pieces = token.r?.trim().split(/\s+/) ?? []
+    const phrase = token.w?.pos === 'expression'
+    if ((!phrase || !opensLine(out)) && pieces.length > 1 && pieces.join('') === token.t) {
+      for (const piece of pieces) {
+        const w = g.byForm.get(piece)
+        out.push(souSense({ t: piece, r: ` ${piece}`, f: [{ t: piece }], ...(w ? { w } : {}) }, out))
+      }
+      continue
+    }
+    out.push(souSense(token, out))
+  }
+  return out
+}
+
+/** The last token placed that is not blank, walking back without a copy. */
+function lastWord(placed: readonly GlossedToken[]): GlossedToken | undefined {
+  for (let i = placed.length - 1; i >= 0; i--) {
+    if (placed[i]!.t.trim() !== '')
+      return placed[i]
+  }
+  return undefined
+}
+
+/** Whether what comes next starts the utterance: nothing yet, punctuation, or はい. */
+function opensLine(placed: readonly GlossedToken[]): boolean {
+  const before = lastWord(placed)
+  return !before || /^[\p{P}\p{S}]+$/u.test(before.t) || SOU_OPENERS.has(before.t)
+}
+
+/** One token's そう sense, from the tokens already placed before it. */
+function souSense(token: GlossedToken, placed: readonly GlossedToken[]): GlossedToken {
+  if (token.t !== 'そう' && token.t !== 'そうだ')
+    return token
+  const before = lastWord(placed)
+  const sense = !before || opensLine(placed)
+    ? SOU_SENSES.so
+    : PLAIN_ENDING.test(before.t) ? SOU_SENSES.hearsay : SOU_SENSES.looks
+  return { ...token, w: { form: token.t, reading: token.t, meanings: [sense.meaning], pos: sense.pos } }
+}
+
+/** The tokeniser and reading pass, before `withSouSense` settles each そう. */
+function glossTokens(
   line: string,
   g: Glossary,
   reading?: string | readonly FuriganaSegment[],

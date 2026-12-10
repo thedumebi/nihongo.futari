@@ -106,7 +106,7 @@ Now you can describe change: getting cold, getting big, getting dark.`,
       mistakes: [
         { wrong: 'さむいなりました。', right: 'さむくなりました。', why: 'Before なります the adjective needs く, as it does before any verb.' }
       ],
-      patterns: ['くなります', 'くなりました']
+      patterns: ['くなる', 'くなります', 'くなりました', 'くなって']
     },
     {
       slug: 'ni-naru',
@@ -211,7 +211,7 @@ Now you can answer "not yet", and say that something is still going on.`,
         { wrong: 'いいえ、もうです。', right: 'いいえ、まだです。', why: 'もう says it has already happened. For "not yet", the word is まだ.' },
         { wrong: 'まだ食べました。', right: 'もう食べました。', why: 'まだ goes with something that has not happened. For something done, use もう.' }
       ],
-      patterns: []
+      patterns: ['まだ']
     },
     {
       slug: 'mou-sugu',

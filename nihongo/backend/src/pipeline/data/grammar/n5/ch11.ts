@@ -103,7 +103,7 @@ Now you can invite people politely. A natural answer is はい、飲みましょ
       mistakes: [
         { wrong: '日曜日にテニスをしますか。(as an invitation)', right: '日曜日にテニスをしませんか。', why: 'しますか asks about your plans. しませんか invites.' }
       ],
-      patterns: ['飲みませんか']
+      patterns: ['ませんか']
     },
     {
       slug: 'ja-dewa',
@@ -136,7 +136,7 @@ Now you can respond to news and carry the talk forward. A plain 行きましょ�
       mistakes: [
         { wrong: 'そうですか。そして、行きましょう。', right: 'そうですか。じゃ、行きましょう。', why: 'そして adds the next sentence. じゃ draws a conclusion from what you have just heard.' }
       ],
-      patterns: ['では、']
+      patterns: ['では']
     },
     {
       slug: 'ni-purpose',
@@ -273,7 +273,7 @@ Now you can complain, kindly, about excess: 飲みすぎました, 見すぎま�
       mistakes: [
         { wrong: '食べますすぎました。', right: '食べすぎました。', why: 'すぎます plugs into the stem, so ます comes off first.' }
       ],
-      patterns: ['すぎました']
+      patterns: ['すぎ']
     },
     {
       slug: 'sugiru-adjective',

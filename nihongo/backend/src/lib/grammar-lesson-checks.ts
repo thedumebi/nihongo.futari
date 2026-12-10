@@ -172,19 +172,31 @@ export function grammarPatternsBeforeTaught(
       const surfaces = new Set(tokens.map(t => t.t))
       const outside = tokens.map(t => t.t).join('')
       // Where each token ends, in characters of \`outside\`.
-      const ends = new Set<number>()
+      const ends = new Set<number>([0])
       let end = 0
       for (const t of tokens) {
         end += [...t.t].length
         ends.add(end)
       }
+      // Whether a match starting at `start` has a word break strictly inside it.
+      const spansWordBreak = (start: number, length: number) => {
+        for (let k = 1; k < length; k++) {
+          if (ends.has(start + k))
+            return true
+        }
+        return false
+      }
       // A longer pattern counts only where it ends on a word boundary, so
-      // なので is not found in な|の|です, nor どこか in どこ|から.
+      // なので is not found in な|の|です, nor どこか in どこ|から. And it must
+      // either start on one too, or sit inside a single word: ませんか inside
+      // 食べませんか counts, but のに across かいもの|に is two words touching.
       const endsOnBoundary = (pattern: string) => {
         const chars = [...outside]
         const want = [...pattern]
         for (let i = 0; i + want.length <= chars.length; i++) {
-          if (want.every((c, k) => chars[i + k] === c) && ends.has(i + want.length))
+          if (!want.every((c, k) => chars[i + k] === c) || !ends.has(i + want.length))
+            continue
+          if (ends.has(i) || !spansWordBreak(i, want.length))
             return true
         }
         return false

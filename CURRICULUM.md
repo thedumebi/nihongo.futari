@@ -143,15 +143,20 @@ Infrastructure (done once, reused by every level):
 - [x] Reference page: "Builds on" shown apart from "Don't confuse this with"
 - [x] Admin review queue shows chapter, callback, bridge and pair (`curriculumProposalSchema`)
 - [x] Guard: `check:grammar-lessons` refuses forward use of patterns; `grammar-links.db.test.ts` covers the lesson links
-- [ ] Learner reset seed (owner confirms first)
+- [x] Learner reset (2026-12-11, owner chose "all study progress"): run as
+  direct queries on prod, not a seed, so it can never re-run on another DB.
+  Wiped cards, review logs, lesson views and misses, checkpoints, known kanji
+  and stage marks for all 4 accounts. Kept XP, achievements, streak and the
+  day history it is folded from. Backup on nagaya:
+  ~/backups/nihongo-study-progress-2026-12-11.sql.gz
 
 N5 content:
 
-- [ ] Retire old N5 lessons not in the spine
-- [ ] Chapters and order seeded
-- [ ] New and rewritten lessons drafted (Sonnet)
+- [x] Retire old N5 lessons not in the spine (seed 191 unpublishes them: prod has 200 published, 13 retired)
+- [x] Chapters and order seeded (seed 191: 23 chapter units in order on prod; the 12 empty scenario units are conversation groups and stay)
+- [x] New and rewritten lessons drafted (Sonnet)
   - [x] Pilot: Ch 1-2 (15 lessons) drafted, checker passes, style approved
-  - [ ] Wave 1: Ch 3-14
+  - [x] Wave 1: Ch 3-14
     - Ch 6-8 drafted (20 lessons). Merge candidates: sou-desu-ne with
       ne-particle or sou-desu-ka; de-linking with te-adjective; motto with
       yori or totemo.
@@ -183,8 +188,7 @@ N5 content:
     "salt"); みかん, アメリカ, どのくらい, ううん in CORE.
   - [x] Follow-up: じゃ (11.4), なか (12.4), さつ/びき (13.5), みかん (13.8),
     どのくらい (13.11), アメリカ (10.4) restored
-  - [ ] 19.7 un-uun: put ううん back into examples (glossary now has it)
-  - Known gloss issue: そう glosses as "appearing that" (the 〜そう sense).
+  - [x] 19.7 un-uun: put ううん back into examples (glossary now has it)
   - [x] Wave 2: Ch 15-23 drafted (だ is 19.1). 207 lessons, `check:grammar-lessons -- n5`: All checks pass (2026-12-10)
   - Third glossary pass: 頭, 遅い, 遅れる, 嬉しい, 町, 熱, 暑い, 使う in KANA_SPELLED (data labels them above N5). かぜ deliberately out (wind/cold). Checker: names exempt like set phrases; longer patterns match only when they end on a word boundary (なので not in な|の|です).
   - [x] Seed dry run (2026-12-10): generated 191/192, applied in a rolled-back
@@ -193,14 +197,14 @@ N5 content:
     level-prefixed (gp-n5-slug, gf-n5-…, gm-n5-…) after gp-to-together
     collided with an old row; formation/mistake upserts now DO UPDATE.
     Generated files deleted again until review is done.
-  - [ ] Review round 1: four Opus reviewers, findings in curriculum/reviews/
+  - [x] Review round 1: four Opus reviewers, findings in curriculum/reviews/
     - [x] Ch 13-18 reviewed: 17 must, 50 should, 2 merge (17.2→17.3, 17.5→17.4)
     - [x] Ch 13-18 fixes applied: all must/should, merged te-form→kudasai, te-form-irregular→te-form-godan; 0 ✗ in 13-18
     - [x] n5.md marked superseded by the data, merges listed; n4.md refs repointed
     - [x] Ch 1-6 reviewed: 18 must, 42 should, 2 merge (3.13+3.14 や…など, 5.9+5.10 な-adj); gap: teach ありがとうございます (1.3), よろしくお願いします (2.2)
     - [x] Ch 1-6 fixes applied: all must/should, merged nado→ya-particle, na-adj-past→na-adj-negative; ありがとうございます (1.3), よろしくお願いします (2.2) taught
     - Kanji rank fix: `kanji-word-ranks.ts` now takes the easier of word level and the kanji's own JLPT level, so 円 and 中 are allowed at N5
-    - [ ] Restore 円 (4.2 uses えん) and 中 (12.4 uses なか) in verification round
+    - [x] Restore 円 (4.2 uses えん) and 中 (12.4 uses なか) in verification round
     - [x] Ch 7-12 reviewed: 16 must, 65 should, 2 merge (he-direction→ni-destination, masu-stem→ni-purpose)
     - [x] Ch 7-12 fixes applied: merged he-direction→ni-destination, masu-stem→ni-purpose; 7.6 wa-contrast now builds on suki
     - [x] Ch 19-23 reviewed: 13 must, 71 should, 1 merge (nai-hou-ga-ii→ta-hou-ga-ii 22.5)
@@ -208,7 +212,7 @@ N5 content:
     - Checker now rejects spaces in displayed Japanese (`t`, mistake `right`): 144 hits, mostly Ch 15-18
   - Tokeniser fix (shared): inflection fallback ties go to the form with the least unmatched tail (見に was 見せびらかす "show off", 食べすぎました was 食べれませんでした). i-adj + すぎ forms indexed (小さすぎます); kana すぎます etc. in CORE.
   - [x] DB tests after the glossary/tokeniser changes: only learner goldens moved, and every change is expected: the new group `description` field, and dialogue coverage in two dialogues (とても used to shred into と|て|も and count the particle と as a known word). Goldens updated with -u (2026-12-11).
-  - [ ] Round 2: Fable verification (two agents: Ch 1-11, Ch 12-23)
+  - [x] Round 2: Fable verification (two agents: Ch 1-11, Ch 12-23)
     - [x] Ch 1-11 verified by Fable: ready; 37 lessons touched (note: curriculum/reviews/n5-verify-ch01-11.md). Readings: 日本語 made one word (にほんご) in Ch 1-11
     - [x] Ch 12-23 verified by Fable: ready; 44 lessons touched (curriculum/reviews/n5-verify-ch12-23.md)
   - [x] Seeds generated and applied locally (2026-12-11): 191-grammar-n5.sql, 192-grammar-n5-quiz.seed.ts, 193-grammar-furigana.sql, 194-clip-audio.sql. Re-apply proven idempotent. 200 published drafts, 199 builds-on, 2023 quiz prompts, 200 review-queue rows.
@@ -216,24 +220,87 @@ N5 content:
   - [x] Code review (7 agents + verification): no security/requirements/integrity findings; fixed readdir ENOENT, redundant casts, stale comments, duplicate check, magic numbers, shared sentences(). Perf note (before/after load on hint path) left: LOW.
   - [x] Glossary pattern fix: a leading は/が comes off a grammar pattern when the rest is a word (は同じです swallowed the topic は); tsumori pattern written つもり + です
   - [x] Learner goldens updated for the new curriculum order (chapters replace category groups)
-  - [ ] Browser QA at phone width with preview@go.test
-  - [ ] Owner: approve in admin review queue; commit when asked
-  - [ ] Widen the narrow workaround patterns drafters used (ch 9, 11, 12, 16.6 まだ, 21-23) now that matching is boundary-aware
-  - [ ] Put back avoided words: ううん (19.7), あたま (23.5/23.6)
+  - [x] Browser QA at phone width with preview@go.test
+  - [x] Owner: approve in admin review queue; commit when asked (3be3d88, approved 2026-12-11)
+  - [x] Widen the narrow workaround patterns drafters used (ch 9, 11, 12, 16.6 まだ, 21-23) now that matching is boundary-aware
+    - Widened: ませんか, すぎ, では, くなる/くなって; まだ given a pattern.
+    - Kept narrow on purpose, each guards an earlier lesson that already
+      uses the same ending as a whole: ません (すみません), ませんでした
+      (じゃありませんでした), います (言います), んです (さんです), ない and
+      なかった (大きくない, じゃなかった).
+  - [x] そう glossed as "appearing that": the N5 そう ("so, like that") now
+    claims its spelling ahead of the dictionary's N3 ending (`kanaWords`,
+    `claimsForm`). N4 must give 〜そう (おいしそう) its own entry.
+  - [x] Put back avoided words: ううん (19.7), あたま (23.5/23.6)
   - Merge candidates (thin, per drafters): sumimasen+douzo-doumo;
     hajimemashite into desu or san; sou-desu-ka into hai-iie;
-    subject-drop into wa-particle. Decide after review.
+    subject-drop into wa-particle. Decided in review: 7 other merges made, these kept apart.
   - Drafter notes: 願, 田中, 山田 are above N5 for the checker (write
     names in kana or katakana; たなか tokenises badly, use すずき).
-- [ ] Reviewed (Opus), fixed (Sonnet), verified (Fable)
-- [ ] Examples authored, tokenised, quiz prompts derived
-- [ ] Furigana seed regenerated
-- [ ] Owner approved in the review queue
+- [x] Reviewed (Opus), fixed (Sonnet), verified (Fable)
+- [x] Examples authored, tokenised, quiz prompts derived
+- [x] Furigana seed regenerated
+- [x] Owner approved in the review queue
+- [x] Deployed and checked on a phone (owner, 2026-12-11)
+
+## Phase 2: N4
+
+Brief: `curriculum/drafter-brief-n4.md`. Reviews and verification:
+`curriculum/reviews/n4-*.md`.
+
+- [x] Drafted (Sonnet, six drafters): 22 chapters, 136 lessons
+- [x] Reviewed (Opus, four reviewers): 41 must, about 150 should
+- [x] Merged at review: 10.8 te-iku-change into 10.7 (〜てくる / 〜ていく),
+  18.4 nakya into 18.3 (〜なくちゃ / 〜なきゃ), 22.7 sashiageru and 22.9
+  itadaku into kudasaru (さしあげる / くださる / いただく). 132 lessons.
+  Spines updated (`n4.md`, and the n3 ippou-da callback now
+  `n4:te-kuru-change`).
+- [x] Fixed (Sonnet), verified (Fable): both halves "ready for owner
+  approval"
+- [x] Glossary taught to read N4 (so lessons use natural words, not
+  workarounds):
+  - です was glossed "Intend to" everywhere: the つもり topic's pattern
+    column claimed it. Titles are now read before pattern columns, and a
+    pattern run that is only the copula (ですか) is never claimed.
+    Likely live on prod until the next deploy.
+  - そう by context: "so" after はい or at the start, "I hear" after a
+    plain form, "looks" after a な-adjective; そうですね split after a word.
+  - Indexed: stem+そう, adjective+さ, past+らしい, ないで, なくて,
+    なければ, なきゃ, なくちゃ, お+stem (keigo frame).
+  - Hand-listed words the import lacks: やる, もらえる, ほしがる, かかる (the
+    import's only かかる was 罹る "fall ill"), くる in kana, おっしゃる,
+    いらっしゃる, なさる, くださる, いただく, いただける, させる, みたい,
+    かもしれない, けれども, それに, いけない, せずに.
+  - Kana spellings of N4 words found, earlier levels and common words
+    first (an archaic 朝 read あした was taking あした from 明日).
+  - Checker: a pattern no longer matches across two words (のに in
+    かいもの|に).
+- [x] Prose furigana fixed for every level: the lexicon took whichever row
+  came first for a spelling, so the live N5 prose read 先生 せんじょう,
+  二 りゃん, 私 わちき, 人 と, 店 てん, 好き ずき. Common words now win and
+  suffix-only entries go last. 566 N5 prose texts corrected.
+- [x] Seeds: 195-grammar-n4.sql, 196-grammar-n4-quiz.seed.ts,
+  197-grammar-furigana.sql, 198-grammar-n5-tokens.sql. Applied locally;
+  132 published, the 14 old N4 points retired, 22 chapter units.
+- [x] N5 sentences re-cut (198, tokens only, so N5 stays approved: re-running
+  191 would return all 200 lessons to draft). Fixes two bugs live on prod:
+  every ですか in an N5 example was one token glossed "Where?", and あした
+  was linked to an archaic 朝 "morning". 138 of 1206 sentences change.
+- [x] N4 patterns made specific where they sat inside N5 words: みたい
+  (飲みたい), れば/ければ (行かなければ), しろ (おもしろい), おります (降ります).
+  `check:grammar-lessons -- n4` does NOT re-check N5 lessons against N4
+  patterns: run `-- n5` too after touching N4.
+- [ ] Owner approves in the review queue
 - [ ] Deployed and checked on a phone
+- Left for the owner (from the Fable reports): 18 in-N4 before sentences
+  are from the callback's world, not verbatim from it; 8.8 has no
+  measured-figure example (風の強さ instead of 山の高さ, now tappable);
+  22.12 glosses 二階 "second floor"; readings are spaced slightly
+  differently between chapters (たべ ない vs こない).
 
-## Phase 2: N4  ·  Phase 3: N3  ·  Phase 4: N2  ·  Phase 5: N1
+## Phase 3: N3  ·  Phase 4: N2  ·  Phase 5: N1
 
-Same N5 content checklist per level, once Phase 1 has shipped.
+Same content checklist per level.
 
 ## Log
 
@@ -262,4 +329,4 @@ Same N5 content checklist per level, once Phase 1 has shipped.
     subtitle, and the lesson title is no longer drawn as the question
     (derive-quiz-prompts.ts, now DO UPDATE so served prompts are rewritten);
   - progress bar is plain go blue, no streak gradient.
-- [ ] Owner re-check, then review agents + commit
+- [x] Owner re-check, then review agents + commit (3be3d88, deployed 2026-12-11)

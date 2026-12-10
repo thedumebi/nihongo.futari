@@ -15,6 +15,7 @@
  * Claimed after the real words, so anything JMdict does hold keeps its own
  * gloss — すみません is already an entry and stays one.
  */
+import type { VerbClass } from '@nihongo/shared/lib'
 import type { WordGloss } from '@nihongo/shared/types'
 
 const PHRASES: Array<[form: string, reading: string, meaning: string]> = [
@@ -152,7 +153,14 @@ const CORE: Array<[form: string, reading: string, meaning: string, pos: string]>
   ['すぎます', 'すぎます', 'too (much) (polite)', 'verb'],
   ['すぎました', 'すぎました', 'was too (much) (polite)', 'verb'],
   ['すぎません', 'すぎません', 'not too (much) (polite)', 'verb'],
-  ['コーヒー', 'こーひー', 'coffee', 'noun']
+  ['コーヒー', 'こーひー', 'coffee', 'noun'],
+  // N4 endings the import holds no entry for.
+  ['みたい', 'みたい', 'seems like, like (casual ようだ)', 'auxiliary'],
+  ['みたいな', 'みたいな', 'like (before a noun; casual ような)', 'auxiliary'],
+  ['みたいに', 'みたいに', 'like, as if (casual ように)', 'auxiliary'],
+  ['かもしれない', 'かもしれない', 'maybe, might', 'expression'],
+  ['かもしれません', 'かもしれません', 'maybe, might (polite)', 'expression'],
+  ['かもしれなかった', 'かもしれなかった', 'might have been', 'expression']
 ]
 
 /** Every phrase and name, longest first so the fuller form is claimed before its start. */
@@ -164,6 +172,13 @@ export function setPhrases(): WordGloss[] {
   ].sort((a, b) => b.form.length - a.form.length)
 }
 
+/** The three words spelled そう; the word before one decides which (`withSouSense`). */
+export const SOU_SENSES = {
+  so: { meaning: 'so, like that (そうです: that\'s right)', pos: 'adverb' },
+  hearsay: { meaning: 'I hear that, they say (passing on what you were told)', pos: 'auxiliary' },
+  looks: { meaning: 'looks, seems (judging by how it looks)', pos: 'auxiliary' }
+} as const
+
 /**
  * Short N5 words found ONLY where an author's spaced reading marks them as one
  * word (`regroupKana`), and claimed there before any dictionary word.
@@ -173,8 +188,10 @@ export function setPhrases(): WordGloss[] {
  * 塩 "salt", and 中 and 円 are labelled above N5, so a counter lesson could
  * write neither 円 nor えん.
  */
-export function kanaWords(): Array<{ form: string, reading: string, meanings: string[], pos: string }> {
-  const words: Array<[form: string, reading: string, meaning: string, pos: string]> = [
+export function kanaWords(): Array<Pick<WordGloss, 'form' | 'reading' | 'meanings' | 'pos'> & { claimsForm?: boolean }> {
+  // `claimsForm`: found wherever it is written, not only where a reading spaces
+  // it off, because the dictionary's own entry for the spelling would win.
+  const words: Array<[form: string, reading: string, meaning: string, pos: string, claimsForm?: boolean]> = [
     ['じゃ', 'じゃ', 'casual では (じゃない: is not; じゃ、: well then)', 'particle'],
     ['なか', 'なか', 'inside, in', 'noun'],
     ['えん', 'えん', 'yen', 'counter'],
@@ -183,7 +200,42 @@ export function kanaWords(): Array<{ form: string, reading: string, meanings: st
     ['ぴき', 'ぴき', 'counter for small animals', 'counter'],
     ['びき', 'びき', 'counter for small animals', 'counter'],
     ['ぱい', 'ぱい', 'counter for cupfuls', 'counter'],
-    ['ばい', 'ばい', 'counter for cupfuls', 'counter']
+    ['ばい', 'ばい', 'counter for cupfuls', 'counter'],
+    // The dictionary's only kana そう is the N3 ending 〜そう, "appearing that",
+    // so はい、そうです glossed as "yes, appearing that is". This is the N5 word.
+    ['そう', 'そう', SOU_SENSES.so.meaning, SOU_SENSES.so.pos, true],
+    // いい and ない take an extra さ before そう, so no stem rule reaches them.
+    ['よさそう', 'よさそう', 'looks good', 'adjective', true],
+    ['なさそう', 'なさそう', 'seems not (to be)', 'adjective', true],
+    // N4 words the import holds no entry for at all.
+    ['けれども', 'けれども', 'but, however (polite けど)', 'conjunction', true],
+    ['それに', 'それに', 'besides, on top of that', 'conjunction', true],
+    ['いけない', 'いけない', 'must not, no good (plain いけません)', 'expression'],
+    ['せずに', 'せずに', 'without doing (する + ずに)', 'expression'],
+    ['せず', 'せず', 'without doing (written; する + ず)', 'expression']
   ]
-  return words.map(([form, reading, meaning, pos]) => ({ form, reading, meanings: [meaning], pos }))
+  return words.map(([form, reading, meaning, pos, claimsForm]) => ({ form, reading, meanings: [meaning], pos, claimsForm }))
+}
+
+/**
+ * Verbs N4 writes in kana that the import holds no entry for. Conjugated like
+ * any dictionary verb, so やります and もらえませんか are found whole.
+ */
+export function kanaVerbs(): Array<{ form: string, meaning: string, verbClass: VerbClass, ahead?: boolean }> {
+  return [
+    { form: 'やる', meaning: 'to give (to someone lower, a plant, an animal); to do (casual)', verbClass: 'godan' },
+    { form: 'もらえる', meaning: 'can receive, could get (もらう, potential)', verbClass: 'ichidan' },
+    { form: 'ほしがる', meaning: '(someone else) wants, shows they want', verbClass: 'godan' },
+    { form: 'おっしゃる', meaning: 'to say (respectful: someone else says)', verbClass: 'honorific' },
+    { form: 'いらっしゃる', meaning: 'to come, go, be (respectful)', verbClass: 'honorific' },
+    { form: 'なさる', meaning: 'to do (respectful)', verbClass: 'honorific' },
+    { form: 'くださる', meaning: 'to give me (respectful)', verbClass: 'honorific' },
+    { form: 'いただく', meaning: 'to receive (humble); to eat, drink (humble)', verbClass: 'godan' },
+    { form: 'いただける', meaning: 'can receive (humble; いただけませんか: could you)', verbClass: 'ichidan' },
+    { form: 'させる', meaning: 'to make or let (someone) do (する, causative)', verbClass: 'ichidan' },
+    { form: 'かかる', meaning: 'to take (time or money)', verbClass: 'godan', ahead: true },
+    // The import files 来る under N1, so its kana is never read; after a て
+    // form くる is written in kana: 買ってきます, 寒くなってきました.
+    { form: 'くる', meaning: 'to come (after a て form: towards now)', verbClass: 'kuru' }
+  ]
 }
