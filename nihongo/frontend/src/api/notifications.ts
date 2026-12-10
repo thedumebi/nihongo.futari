@@ -1,4 +1,4 @@
-import type { NotificationPrefs, PushDevicesResponse, VapidKeyResponse } from '@nihongo/shared/types'
+import type { NotificationPrefs, PushDevicesResponse, TestPushResult, VapidKeyResponse } from '@nihongo/shared/types'
 
 import { API_ENDPOINTS } from '@nihongo/shared/constants'
 
@@ -68,4 +68,10 @@ export async function listPushDevices(deviceId?: string): Promise<PushDevicesRes
 
 export async function removePushDevice(id: string): Promise<void> {
   await client.delete(API_ENDPOINTS.NOTIFICATIONS.DEVICE(id))
+}
+
+/** Send a test notification to this account's own push devices, as a reminder would arrive. */
+export async function sendTestPush(): Promise<TestPushResult> {
+  const { data } = await client.post<TestPushResult>(API_ENDPOINTS.NOTIFICATIONS.TEST)
+  return data
 }

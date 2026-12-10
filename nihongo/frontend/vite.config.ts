@@ -20,6 +20,9 @@ export default defineConfig(({ mode }) => {
         srcDir: 'src',
         filename: 'sw.ts',
         registerType: 'prompt',
+        // Registered by our own code (offline/register-sw.ts), which hears
+        // every update. Without this the plugin would inject its own script.
+        injectRegister: false,
         injectManifest: {
           // Media is cached at runtime, not precached. Audio because precaching
           // ~90 MB of kana, word, sentence and dialogue clips on first load
@@ -44,7 +47,13 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { '@': path.resolve(__dirname, './src') }
     },
-    define: { __VUE_PROD_DEVTOOLS__: false },
+    define: {
+      __VUE_PROD_DEVTOOLS__: false,
+      // Which build is running, shown at the foot of Profile. CI passes the
+      // commit as GIT_SHA (see the Dockerfile); a local build says "dev".
+      __BUILD_ID__: JSON.stringify((viteEnv.GIT_SHA || 'dev').slice(0, 7)),
+      __BUILD_TIME__: JSON.stringify(new Date().toISOString())
+    },
     esbuild: { drop: mode === 'production' ? ['console', 'debugger'] : [] },
     server: {
       hmr: { overlay: true },

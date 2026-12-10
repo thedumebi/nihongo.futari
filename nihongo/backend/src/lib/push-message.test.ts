@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildPushMessage } from './push-message.js'
+import { buildPushMessage, testPushContent } from './push-message.js'
 
 describe('buildPushMessage', () => {
   it('wraps the content as a mutable declarative message with an absolute link', () => {
@@ -28,5 +28,37 @@ describe('buildPushMessage', () => {
   it('writes a badge of zero so the icon clears', () => {
     const message = buildPushMessage({ title: 't', body: 'b', url: '/study', badge: 0 }, 'https://go.example')
     expect(message.notification.app_badge).toBe('0')
+  })
+})
+
+describe('testPushContent', () => {
+  it('badges the count of waiting reviews', () => {
+    expect(testPushContent(3, '/study?mode=due')).toEqual({
+      title: 'Test notification',
+      body: 'Reminders reach this device. 3 items are waiting for review.',
+      url: '/study?mode=due',
+      badge: 3
+    })
+  })
+
+  it('says one item in the singular', () => {
+    expect(testPushContent(1, '/study?mode=due').body).toBe('Reminders reach this device. 1 item is waiting for review.')
+  })
+
+  it('clears the badge when nothing is due', () => {
+    expect(testPushContent(0, '/study')).toEqual({
+      title: 'Test notification',
+      body: 'Reminders reach this device. Nothing is waiting for review.',
+      url: '/study',
+      badge: 0
+    })
+  })
+
+  it('leaves the badge alone when there is no language to count in', () => {
+    expect(testPushContent(null, '/study')).toEqual({
+      title: 'Test notification',
+      body: 'Reminders reach this device. Nothing is waiting for review.',
+      url: '/study'
+    })
   })
 })

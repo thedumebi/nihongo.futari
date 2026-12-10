@@ -49,6 +49,13 @@ export const pushDevicesResponseSchema = z.object({
 }).openapi('PushDevices')
 export type PushDevicesResponse = z.infer<typeof pushDevicesResponseSchema>
 
+/** What a test notification reached: devices it was delivered to, and ones that refused it. */
+export const testPushResultSchema = z.object({
+  sent: z.number().int(),
+  failed: z.number().int()
+}).openapi('TestPushResult')
+export type TestPushResult = z.infer<typeof testPushResultSchema>
+
 export const pushDevicesQuerySchema = z.object({
   /** The asking device's id, so its own row can be marked. */
   deviceId: z.string().optional()

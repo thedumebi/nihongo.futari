@@ -6,7 +6,7 @@ import { ChevronRight, FileText, LogOut, Shield, Sparkles } from 'lucide-vue-nex
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { getPrefs, listPushDevices, removePushDevice, savePrefs } from '@/api/notifications'
+import { getPrefs, listPushDevices, removePushDevice, savePrefs, sendTestPush } from '@/api/notifications'
 import { getStudySettings, updateStudySettings } from '@/api/settings'
 import AppShell from '@/components/layout/app-shell.vue'
 import DeleteAccount from '@/components/settings/delete-account.vue'
@@ -22,6 +22,7 @@ import { chimesEnabled, playChime } from '@/composables/use-chime'
 import { FURIGANA_MODE_LABELS, useFurigana } from '@/composables/use-furigana'
 import { useToast } from '@/composables/use-toast'
 import { ROUTES, SUPPORT_URL } from '@/constants'
+import { apiErrorMessage } from '@/lib/api-error'
 import { authClient } from '@/lib/auth-client'
 import { deviceId } from '@/offline/db'
 import { disablePushHere, enablePush, pushSupport, syncPushSubscription } from '@/offline/push'
@@ -284,6 +285,8 @@ const prefs = ref<NotificationPrefs | null>(null)
 const loading = ref(true)
 const saving = ref(false)
 const enabling = ref(false)
+/** A test notification on its way. */
+const testing = ref(false)
 /** Every device that gets this account's push, this one marked. */
 const pushDevices = ref<PushDevice[]>([])
 const thisPushDevice = computed(() => pushDevices.value.find(d => d.thisDevice) ?? null)
@@ -407,6 +410,25 @@ async function removeAllOtherDevices() {
 
 function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+}
+
+/**
+ * Send a test notification to every device with push on, so a change to how
+ * reminders look can be checked at once rather than at the next reminder.
+ */
+async function testPush() {
+  testing.value = true
+  try {
+    const { sent, failed } = await sendTestPush()
+    if (sent === 0)
+      toast.error('No device accepted it. Turn push off and on again on this device.')
+    else
+      toast.success(failed > 0 ? `Sent to ${sent} of ${sent + failed} devices. It should arrive in a few seconds.` : 'Sent. It should arrive in a few seconds.')
+  } catch (e) {
+    toast.error(apiErrorMessage(e) ?? 'Could not send a test notification. Try again.')
+  } finally {
+    testing.value = false
+  }
 }
 
 async function turnOnPush() {
@@ -640,6 +662,17 @@ async function turnOnPush() {
               <span v-else-if="thisPushDevice" class="block text-sm text-[var(--color-muted)]">{{ thisPushDevice.label }}, since {{ shortDate(thisPushDevice.createdAt) }}.</span>
             </span>
           </label>
+
+          <!-- Admins only: a reminder on demand, to check what arrives, where a tap lands and the icon's count. -->
+          <Button
+            v-if="auth.isAdmin && prefs.reminderPushEnabled && thisPushDevice"
+            class="mt-3 ml-7"
+            variant="ghost"
+            :loading="testing"
+            @click="testPush"
+          >
+            Send a test notification
+          </Button>
 
           <!--
             Every other device that gets push. Web push cannot tell the server

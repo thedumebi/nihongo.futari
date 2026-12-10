@@ -36,6 +36,15 @@ type Listener = (state: SyncState) => void
 const listeners = new Set<Listener>()
 let lastSyncedAt: number | null = null
 
+/**
+ * Whether the sync notice is on screen: offline, or answers the server refused.
+ * The notice (layout/sync-status.vue) shows on exactly this, and Home's Review
+ * shortcut, which floats in the same corner, moves up to make room for it.
+ */
+export function syncNoticeShowing(state: SyncState): boolean {
+  return !state.online || state.dead > 0
+}
+
 export function onSyncChange(fn: Listener): () => void {
   listeners.add(fn)
   return () => listeners.delete(fn)

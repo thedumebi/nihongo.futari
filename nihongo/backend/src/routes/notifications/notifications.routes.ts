@@ -1,5 +1,5 @@
 import { HttpStatusCodes, NOTIFICATION_ROUTES } from '@nihongo/shared/constants'
-import { createPublicRoute, createSecuredRoute, ErrorSchema, jsonContent, jsonContentRequired } from '@nihongo/shared/openapi'
+import { createAdminRoute, createPublicRoute, createSecuredRoute, ErrorSchema, jsonContent, jsonContentRequired } from '@nihongo/shared/openapi'
 import {
   MessageResponseSchema,
   notificationPrefsSchema,
@@ -8,10 +8,12 @@ import {
   pushDevicesResponseSchema,
   pushSubscribeSchema,
   reminderRunResultSchema,
+  testPushResultSchema,
   timezoneSchema,
   vapidKeyResponseSchema
 } from '@nihongo/shared/types'
 
+import adminMiddleware from '@/middlewares/admin.js'
 import authMiddleware from '@/middlewares/auth.js'
 import { strictLimiter } from '@/middlewares/rate-limit.js'
 
@@ -69,6 +71,27 @@ export const removeDevice = createSecuredRoute({
   }
 })
 export type RemoveDeviceRoute = typeof removeDevice
+
+/**
+ * Admin only: a tool for checking how reminders arrive, not something a
+ * learner needs. The role is re-read from the database on the request
+ * (middlewares/admin.ts), as on every admin route.
+ */
+export const testPush = createAdminRoute({
+  tags,
+  path: NOTIFICATION_ROUTES.TEST,
+  method: 'post',
+  summary: 'Send a test notification to your own devices (admin)',
+  description: 'Delivered like a daily reminder: same words, link and badge. Not logged, so it never takes the slot of a real reminder.',
+  middleware: [authMiddleware, adminMiddleware, strictLimiter],
+  responses: {
+    [HttpStatusCodes.OK]: jsonContent(testPushResultSchema, 'What it reached'),
+    [HttpStatusCodes.FORBIDDEN]: jsonContent(ErrorSchema, 'Not an admin'),
+    [HttpStatusCodes.NOT_FOUND]: jsonContent(ErrorSchema, 'No device has push turned on'),
+    [HttpStatusCodes.SERVICE_UNAVAILABLE]: jsonContent(ErrorSchema, 'Push is not configured on this server')
+  }
+})
+export type TestPushRoute = typeof testPush
 
 export const preferences = createSecuredRoute({
   tags,

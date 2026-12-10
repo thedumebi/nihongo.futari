@@ -26,3 +26,23 @@ export function buildPushMessage(content: PushContent, site: string): PushMessag
     url: content.url
   }
 }
+
+/**
+ * The test notification an admin sends themselves from Settings.
+ *
+ * Opens and badges exactly as a daily reminder would, so one tap checks the
+ * whole path: delivery, the words, where a tap lands and the icon's count.
+ * `url` is where the reminder would open (`reminderPath`).
+ * `dueItems` is null when there is no language to count in yet; the badge
+ * is then left alone rather than cleared on a guess.
+ */
+export function testPushContent(dueItems: number | null, url: string): PushContent {
+  return {
+    title: 'Test notification',
+    body: dueItems === null || dueItems === 0
+      ? 'Reminders reach this device. Nothing is waiting for review.'
+      : `Reminders reach this device. ${dueItems} ${dueItems === 1 ? 'item is' : 'items are'} waiting for review.`,
+    url,
+    ...(dueItems === null ? {} : { badge: dueItems })
+  }
+}

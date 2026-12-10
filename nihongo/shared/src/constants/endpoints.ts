@@ -512,6 +512,8 @@ export const NOTIFICATION_ROUTES = {
   /** This account's push devices; DEVICE removes one. */
   DEVICES: '/push/devices',
   DEVICE: '/push/devices/:id',
+  /** A test notification to the asking learner's own devices. */
+  TEST: '/push/test',
   PREFERENCES: '/preferences',
   RUN_REMINDERS: '/run-reminders'
 } as const
@@ -786,7 +788,8 @@ export const API_ENDPOINTS = {
     RUN_REMINDERS: `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.RUN_REMINDERS}`,
     TIMEZONE: `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.TIMEZONE}`,
     DEVICES: `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.DEVICES}`,
-    DEVICE: (id: string) => `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.DEVICE.replace(':id', id)}`
+    DEVICE: (id: string) => `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.DEVICE.replace(':id', id)}`,
+    TEST: `${ROUTE_BASE_PATHS.NOTIFICATIONS}${NOTIFICATION_ROUTES.TEST}`
   },
 
   MNEMONICS: {

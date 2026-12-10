@@ -11,6 +11,7 @@ import AppShell from '@/components/layout/app-shell.vue'
 import LeagueShield from '@/components/leagues/league-shield.vue'
 import AchievementCard from '@/components/progress/achievement-card.vue'
 import { ROUTES } from '@/constants'
+import { BUILD_ID, BUILD_TIME } from '@/constants/build'
 import { useAuthStore } from '@/store/auth'
 import { useLanguageStore } from '@/store/language'
 import { useTodayStore } from '@/store/today'
@@ -52,6 +53,15 @@ const shelf = computed(() => achievements.value
   })
   .slice(0, 3))
 const earned = computed(() => achievements.value.filter(a => a.unlockedAt).length)
+
+/** The running build, for "am I on the new version?": the commit, and when it was built. */
+const buildLabel = computed(() => {
+  const built = BUILD_TIME ? new Date(BUILD_TIME) : null
+  const when = built && !Number.isNaN(built.getTime())
+    ? built.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : null
+  return when ? `Version ${BUILD_ID}, built ${when}` : `Version ${BUILD_ID}`
+})
 
 const LINKS = [
   { to: ROUTES.PROGRESS, icon: TrendingUp, title: 'My progress', text: 'Words, kanji and grammar by level, and how ready you are.' },
@@ -169,6 +179,11 @@ onMounted(async () => {
           <ChevronRight class="h-5 w-5 text-[var(--color-muted)]" />
         </router-link>
       </div>
+
+      <!-- Out of the way at the very foot: which build this phone is running. -->
+      <p class="mt-8 text-center text-xs text-[var(--color-muted)] tabular-nums">
+        {{ buildLabel }}
+      </p>
     </div>
   </AppShell>
 </template>

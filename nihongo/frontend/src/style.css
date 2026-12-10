@@ -328,6 +328,24 @@ textarea.neu-input {
   color: color-mix(in srgb, var(--color-text) 72%, transparent);
 }
 
+/* Home's floating Review shortcut: plain glass, as the tab bar is. The colour
+ * is in the icon: drawn in the ink colour, with a solid copy of itself in the
+ * checkpoint's warm sand set below and to the right. A hard edge, no blur, so
+ * it reads as a second coloured layer of the icon rather than a shadow. */
+.review-shortcut {
+  color: var(--color-text);
+}
+
+.review-shortcut svg {
+  /* The checkpoint row's sand, a shade deeper: as pale as the row itself it
+     vanishes into the glass. */
+  filter: drop-shadow(3px 3.5px 0 color-mix(in srgb, var(--color-sun) 40%, var(--color-sun-soft)));
+}
+
+[data-theme='dark'] .review-shortcut svg {
+  filter: drop-shadow(3px 3.5px 0 color-mix(in srgb, var(--color-sun) 55%, transparent));
+}
+
 /* A row of choices on a glass card (a review's Hard, Good and Easy): one
  * recessed track holding them all, the way the tab bar holds its tabs, with
  * the suggested choice lit by .liquid-glass-pill inside it. */

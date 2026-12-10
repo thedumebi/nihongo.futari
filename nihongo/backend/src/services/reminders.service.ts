@@ -17,6 +17,7 @@ import { asStreakGoal, DEFAULT_DAY_BOUNDARY_HOUR, shouldSendDueAlert, streakRemi
 import { and, desc, eq, gte, inArray, or, sql } from 'drizzle-orm'
 import { DateTime } from 'luxon'
 
+import { testPushContent } from '@/lib/push-message.js'
 import { pushConfigured, sendPush } from '@/lib/push.js'
 
 import { currentStreakOf, freshStreaks, studiedToday } from './progress.service.js'
@@ -649,6 +650,23 @@ export async function runNudges(now = new Date()): Promise<ReminderRunResult> {
 
   result.skipped = result.skippedAlreadySent
   return result
+}
+
+/**
+ * A test notification to the learner's own devices, on demand from Settings.
+ *
+ * Goes through `pushToUser` like every real reminder, so what arrives is what
+ * a reminder would look like, and a dead subscription is cleaned up the same
+ * way. Logged nowhere: it is not a nudge and must not count towards the day's
+ * cap or claim a reminder's slot. The route's rate limit bounds it.
+ */
+export async function sendTestPush(userId: string, now = new Date()): Promise<{ configured: boolean, sent: number, failed: number, noSubscription: boolean }> {
+  if (!pushConfigured())
+    return { configured: false, sent: 0, failed: 0, noSubscription: false }
+  const last = await lastStudied(userId)
+  const due = last ? (await countDue(userId, last.languageId, now)).items : null
+  const outcome = await pushToUser(userId, testPushContent(due, reminderPath(due ?? 0)))
+  return { configured: true, ...outcome }
 }
 
 /** The kinds that count towards the day's cap: nudges, not the reminder the learner chose. */

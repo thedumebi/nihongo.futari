@@ -33,6 +33,9 @@ COPY packages ./packages
 COPY nihongo/shared ./nihongo/shared
 COPY nihongo/frontend ./nihongo/frontend
 RUN pnpm --filter @nihongo/shared build
+# The commit being built, shown at the foot of Profile (vite.config reads it).
+# Declared here, after everything cacheable, because it changes every build.
+ARG GIT_SHA=dev
 RUN pnpm --filter frontend build
 
 # ---- Runner (unprivileged nginx) ----

@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { SyncState } from '@/offline/sync'
 
 import Tooltip from '@/components/ui/tooltip.vue'
-import { onSyncChange } from '@/offline/sync'
+import { onSyncChange, syncNoticeShowing } from '@/offline/sync'
 
 /**
  * Says something only when there is something to know: you are offline (what
@@ -37,7 +37,7 @@ onBeforeUnmount(() => stop?.())
 
 <template>
   <Tooltip
-    v-if="state && (!state.online || state.dead > 0)"
+    v-if="state && syncNoticeShowing(state)"
     :content="explanation"
     position="bottom"
   >

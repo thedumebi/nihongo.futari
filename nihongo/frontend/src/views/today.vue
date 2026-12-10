@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { LessonListResponse } from '@nihongo/shared/types'
+import type { ComponentPublicInstance } from 'vue'
 
 import { Check, ChevronDown, Flag, Flower2, Layers, RotateCcw, Trophy } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -11,8 +12,10 @@ import GettingStarted from '@/components/onboarding/getting-started.vue'
 import CourseSheet from '@/components/path/course-sheet.vue'
 import LanguageSheet from '@/components/path/language-sheet.vue'
 import PathNode from '@/components/path/path-node.vue'
+import ReviewShortcut from '@/components/path/review-shortcut.vue'
 import StageUpModal from '@/components/study/stage-up-modal.vue'
 import { useLessonFirst } from '@/composables/use-lesson-first'
+import { useOutOfView } from '@/composables/use-out-of-view'
 import { useToast } from '@/composables/use-toast'
 import { ROUTES } from '@/constants'
 import { buildCourses, checkpointLocked, defaultCourse, pathProgress } from '@/lib/course-path'
@@ -47,9 +50,15 @@ const sheetOpen = ref(false)
 /** The language sheet, from the language at the top: not the course sheet. */
 const languageOpen = ref(false)
 const chosen = ref<string | null>(localStorage.getItem('go-course'))
+/** The pinned header, and the Review card under it: the shortcut shows once the card is out of sight. */
+const header = ref<HTMLElement | null>(null)
+const reviewCard = ref<ComponentPublicInstance | null>(null)
+const { outOfView: reviewOutOfView } = useOutOfView(reviewCard, header)
 
 // ============ Computed Properties ============
 const today = computed(() => store.today)
+/** Where Review goes, for the card and the floating shortcut alike. */
+const reviewTo = computed(() => (today.value?.due ?? 0) > 0 ? ROUTES.REVIEW : ROUTES.DUE)
 const courses = computed(() => list.value ? buildCourses(list.value) : [])
 const course = computed(() => courses.value.find(c => c.key === chosen.value)
   ?? courses.value.find(c => c.key === defaultCourse(courses.value, list.value?.next?.slug))
@@ -143,7 +152,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
     <StageUpModal :celebration="celebrate" :language-code="lang.code" />
 
     <!-- The course you are on, and the streak, pinned while the path scrolls. -->
-    <header class="sticky top-0 z-20 bg-[var(--color-bg)]/95 backdrop-blur-sm">
+    <header ref="header" class="sticky top-0 z-20 bg-[var(--color-bg)]/95 backdrop-blur-sm">
       <div class="mx-auto max-w-xl px-4 pb-3 pt-4">
         <div class="flex items-center gap-3">
           <button
@@ -196,7 +205,8 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
       <!-- Every day, whatever the course: what is due, and today's words. -->
       <div v-if="today" class="mt-2 grid grid-cols-2 gap-3">
         <RouterLink
-          :to="today.due > 0 ? ROUTES.REVIEW : ROUTES.DUE"
+          ref="reviewCard"
+          :to="reviewTo"
           class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 transition hover:border-[var(--color-primary)]"
         >
           <span class="flex items-center gap-2 text-sm text-[var(--color-muted)]">
@@ -304,6 +314,8 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
         No lessons yet for this language.
       </p>
     </div>
+
+    <ReviewShortcut :visible="!!today && reviewOutOfView" :to="reviewTo" :due="today?.due ?? 0" />
 
     <LanguageSheet :open="languageOpen" @close="languageOpen = false" />
     <CourseSheet

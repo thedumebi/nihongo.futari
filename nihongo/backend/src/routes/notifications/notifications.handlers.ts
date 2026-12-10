@@ -10,7 +10,7 @@ import { publicKey } from '@/lib/push.js'
 import { runCampaignQueue } from '@/services/email-campaigns.service.js'
 import { runBoardNudges } from '@/services/friends.service.js'
 import { removeDevice as deleteDevice, getPrefs, listDevices, subscribe as saveSubscription, setTimezone as saveTimezone, setPrefs } from '@/services/notifications.service.js'
-import { runReminders as run, runNudges, runWeeklySummaries } from '@/services/reminders.service.js'
+import { runReminders as run, runNudges, runWeeklySummaries, sendTestPush } from '@/services/reminders.service.js'
 
 import type {
   DevicesRoute,
@@ -19,6 +19,7 @@ import type {
   RunRemindersRoute,
   SetTimezoneRoute,
   SubscribeRoute,
+  TestPushRoute,
   UpdatePreferencesRoute,
   VapidKeyRoute
 } from './notifications.routes.js'
@@ -43,6 +44,16 @@ export const removeDevice: AppRouteHandler<RemoveDeviceRoute> = async (c) => {
   if (!(await deleteDevice(user.id, c.req.valid('param').id)))
     return c.json({ message: 'Not one of your devices' }, HttpStatusCodes.NOT_FOUND)
   return c.json({ message: 'Removed' }, HttpStatusCodes.OK)
+}
+
+export const testPush: AppRouteHandler<TestPushRoute> = async (c) => {
+  const user = c.get('user')!
+  const result = await sendTestPush(user.id)
+  if (!result.configured)
+    return c.json({ message: 'Push is not configured on this server.' }, HttpStatusCodes.SERVICE_UNAVAILABLE)
+  if (result.noSubscription)
+    return c.json({ message: 'No device has push turned on. Turn it on above first.' }, HttpStatusCodes.NOT_FOUND)
+  return c.json({ sent: result.sent, failed: result.failed }, HttpStatusCodes.OK)
 }
 
 export const preferences: AppRouteHandler<PreferencesRoute> = async (c) => {

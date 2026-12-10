@@ -40,6 +40,7 @@
     "check:examples": "tsx src/pipeline/check-examples.ts",
     "tokenise:authored": "tsx src/pipeline/tokenise-authored.ts",
     "admin:create": "tsx src/db/create-admin.ts",
+    "dev:test-user": "tsx src/db/create-test-user.ts",
     "typecheck": "tsc --noEmit",
     "import:vocab": "tsx src/pipeline/import-vocab.ts",
     "import:vocab-study": "tsx src/pipeline/import-vocab-study.ts",

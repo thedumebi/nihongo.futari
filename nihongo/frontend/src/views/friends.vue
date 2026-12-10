@@ -13,6 +13,7 @@ import Tooltip from '@/components/ui/tooltip.vue'
 import { useConfirm } from '@/composables/use-confirm'
 import { useToast } from '@/composables/use-toast'
 import { ROUTES } from '@/constants'
+import { apiErrorMessage } from '@/lib/api-error'
 import { useTodayStore } from '@/store/today'
 
 /**
@@ -79,8 +80,7 @@ async function add() {
     code.value = ''
     await load()
   } catch (e) {
-    const message = (e as { response?: { data?: { message?: string } } }).response?.data?.message
-    toast.error(message ?? 'Could not send that. Check the code.')
+    toast.error(apiErrorMessage(e) ?? 'Could not send that. Check the code.')
   } finally {
     adding.value = false
   }
