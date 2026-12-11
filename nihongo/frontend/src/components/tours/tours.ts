@@ -58,7 +58,7 @@ export const TOURS: Record<TourPage, { title: string, steps: TourStep[] }> = {
     steps: [
       {
         title: 'Choose what to write',
-        body: 'Pick a deck, kana or kanji, then the rows or levels. Shuffle mixes the order.'
+        body: 'The bar under the title says what you are writing. Tap it to pick a deck, kana or kanji, then the rows or levels. Shuffle mixes the order. Your choice is kept for next time.'
       },
       {
         title: 'Follow the guide',

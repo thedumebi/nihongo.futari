@@ -1,7 +1,7 @@
 import type { WritingCharacter, WritingQueue } from '@nihongo/shared/types'
 
 import db from '@nihongo/shared/db'
-import { characterStrokes, kana, kanji, kanjiReadings } from '@nihongo/shared/db/schema'
+import { characterStrokes, kana, kanji, kanjiReadings, languageLevels, words } from '@nihongo/shared/db/schema'
 import { and, asc, eq, inArray, isNotNull, sql } from 'drizzle-orm'
 
 import { languageByCode } from './catalogue.service.js'
@@ -66,6 +66,82 @@ async function strokesFor(
   return byOwner
 }
 
+/** At most this many of each kind: enough to say it aloud, short of a dictionary entry. */
+const READINGS_PER_KIND = 2
+/** Sort keys for a kun word with no level or frequency, and for a reading that spells no course word. */
+const UNRANKED = Number.MAX_SAFE_INTEGER - 1
+const NOT_A_WORD = Number.MAX_SAFE_INTEGER
+
+/**
+ * How each kanji is read, on-readings first, as KANJIDIC spells them: katakana
+ * for on, hiragana for kun with a dot before the okurigana (た.べる).
+ *
+ * The card showed only the meaning, so a learner knew 一 meant "one" and
+ * never that it is いち. Affix forms (-ゆき) are left out: they are not how
+ * anyone says the character on its own.
+ *
+ * KANJIDIC's kun order is not by use: 食 lists く.う before た.べる. Kun
+ * readings go in the order a learner meets the word they spell.
+ */
+async function readingsFor(kanjiRows: Array<{ id: string, character: string }>): Promise<Map<string, string[]>> {
+  if (kanjiRows.length === 0)
+    return new Map()
+
+  const rows = await db
+    .select({ kanjiId: kanjiReadings.kanjiId, type: kanjiReadings.type, reading: kanjiReadings.reading })
+    .from(kanjiReadings)
+    .where(and(inArray(kanjiReadings.kanjiId, kanjiRows.map(k => k.id)), inArray(kanjiReadings.type, ['on', 'kun'])))
+    .orderBy(asc(kanjiReadings.sortIndex))
+
+  const characterOf = new Map(kanjiRows.map(k => [k.id, k.character]))
+  /** 食 + た.べる is 食べる; a kun reading with no dot is the kanji alone. */
+  const kunForm = (id: string, reading: string) => `${characterOf.get(id) ?? ''}${reading.split('.')[1] ?? ''}`
+
+  const kunForms = [...new Set(rows.filter(r => r.type === 'kun').map(r => kunForm(r.kanjiId, r.reading)))]
+  /**
+   * How early a learner meets each kun word: its JLPT level, then how common
+   * it is. Frequency alone is coarse: it puts 行う ahead of 行く, but N5
+   * meets いく and N4 おこなう.
+   */
+  const orderOf = new Map<string, [number, number]>()
+  if (kunForms.length > 0) {
+    const known = await db
+      .select({
+        form: words.primaryForm,
+        level: sql<number | null>`min(${languageLevels.rank})`,
+        frequency: sql<number | null>`min(${words.frequencyRank})`
+      })
+      .from(words)
+      .leftJoin(languageLevels, eq(languageLevels.id, words.levelId))
+      .where(and(eq(words.published, true), inArray(words.primaryForm, kunForms)))
+      .groupBy(words.primaryForm)
+    for (const w of known)
+      orderOf.set(w.form, [w.level ?? UNRANKED, w.frequency ?? UNRANKED])
+  }
+
+  const ownRows = new Map<string, typeof rows>()
+  for (const r of rows) {
+    if (r.reading.includes('-'))
+      continue
+    const list = ownRows.get(r.kanjiId) ?? []
+    list.push(r)
+    ownRows.set(r.kanjiId, list)
+  }
+
+  const byKanji = new Map<string, string[]>()
+  for (const { id } of kanjiRows) {
+    const own = ownRows.get(id) ?? []
+    const on = [...new Set(own.filter(r => r.type === 'on').map(r => r.reading))]
+    const kun = [...new Set(own.filter(r => r.type === 'kun').map(r => r.reading))]
+    // A stable sort: the earliest, commonest course word first; readings
+    // that spell no course word last, in KANJIDIC's order.
+    const order = (reading: string) => orderOf.get(kunForm(id, reading)) ?? [NOT_A_WORD, NOT_A_WORD]
+    kun.sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1])
+    byKanji.set(id, [...on.slice(0, READINGS_PER_KIND), ...kun.slice(0, READINGS_PER_KIND)])
+  }
+  return byKanji
+}
+
 /** One character's reference strokes, looked up by the character itself. */
 export async function getCharacter(languageCode: string, character: string): Promise<WritingCharacter | null> {
   const langId = await languageId(languageCode)
@@ -80,23 +156,16 @@ export async function getCharacter(languageCode: string, character: string): Pro
 
   if (kanjiRow) {
     const strokes = (await strokesFor('kanjiId', [kanjiRow.id])).get(kanjiRow.id) ?? []
-    // Deliberately NOT filtered on `isCommon`: KANJIDIC has no notion of a
-    // common reading and the importer leaves the flag false on every row, so
-    // filtering by it returned an empty list for every kanji. Take the readings
-    // in KANJIDIC's own order, on-readings first.
-    const readings = await db
-      .select({ reading: kanjiReadings.reading })
-      .from(kanjiReadings)
-      .where(and(eq(kanjiReadings.kanjiId, kanjiRow.id), inArray(kanjiReadings.type, ['on', 'kun'])))
-      .orderBy(asc(kanjiReadings.type), asc(kanjiReadings.sortIndex))
-      .limit(6)
+    // Not filtered on `isCommon`: KANJIDIC has no notion of a common reading
+    // and the importer leaves the flag false on every row.
+    const readings = (await readingsFor([kanjiRow])).get(kanjiRow.id) ?? []
 
     return {
       character: kanjiRow.character,
       kind: 'kanji',
       viewBox: VIEW_BOX,
       label: meaningOf(kanjiRow.meanings),
-      readings: readings.map(r => r.reading),
+      readings,
       // KanjiVG is authoritative for drawing: it is what the grader compares
       // against, so a KANJIDIC count that disagrees would be a wrong target.
       strokeCount: strokes.length || (kanjiRow.strokeCount ?? 0),
@@ -238,13 +307,14 @@ export async function getQueue(filters: WritingQueueFilters): Promise<WritingQue
     .limit(filters.limit)
 
   const strokes = await strokesFor('kanjiId', rows.map(r => r.id))
+  const readings = await readingsFor(rows)
   return {
     items: rows.map(row => ({
       character: row.character,
       kind: 'kanji' as const,
       viewBox: VIEW_BOX,
       label: meaningOf(row.meanings),
-      readings: [],
+      readings: readings.get(row.id) ?? [],
       strokeCount: strokes.get(row.id)?.length ?? row.strokeCount ?? 0,
       strokes: strokes.get(row.id) ?? [],
       row: null,

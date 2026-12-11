@@ -1,7 +1,7 @@
 import type { WritingCharacter, WritingQueue } from '@nihongo/shared/types'
 
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import WritingView from './writing.vue'
 
@@ -41,13 +41,19 @@ function mountWriting(Canvas: object = { template: '<div />', methods: { clear()
         PageTour: true,
         Tooltip: { template: '<div><slot /></div>' },
         WritingCanvas: Canvas,
-        Dropdown: { props: ['modelValue'], emits: ['update:modelValue'], template: '<button class="deck" @click="$emit(\'update:modelValue\', \'kanji\')" />' }
+        BottomSheet: { props: ['open'], template: '<div v-if="open" class="sheet"><slot /></div>' }
       }
     }
   })
 }
 
+async function openPicker(wrapper: ReturnType<typeof mountWriting>) {
+  await wrapper.findAll('button').find(b => b.text().includes('Change'))!.trigger('click')
+}
+
 describe('writing', () => {
+  beforeEach(() => localStorage.clear())
+
   it('shows a miss in the middle card, and Try again clears it for another go', async () => {
     pending.length = 0
     const wrapper = mountWriting(CanvasStub)
@@ -78,7 +84,8 @@ describe('writing', () => {
     pending.shift()!.resolve(queue(['あ']))
     await flushPromises()
 
-    await wrapper.find('button.deck').trigger('click')
+    await openPicker(wrapper)
+    await wrapper.find('.sheet [role="radio"]:last-child').trigger('click')
     await flushPromises()
     const allLevels = pending.shift()!
     expect(allLevels.params.levelCode).toBeUndefined()
@@ -95,5 +102,37 @@ describe('writing', () => {
 
     expect(wrapper.text()).toContain('1 / 2')
     expect(wrapper.text()).not.toContain('1 / 4')
+  })
+
+  it('shows a kanji\'s readings with their romaji, not only its meaning', async () => {
+    pending.length = 0
+    const wrapper = mountWriting()
+    pending.shift()!.resolve({ items: [{ ...kanji('一'), label: 'one', readings: ['イチ', 'ひと.つ'] }], total: 1 })
+    await flushPromises()
+
+    // Kana over romaji: each reading is the kana, then its romaji.
+    expect(wrapper.findAll('li').map(li => li.text())).toEqual(['イチichi', 'ひとつhitotsu'])
+  })
+
+  it('opens on the deck, levels and shuffle chosen last time', async () => {
+    pending.length = 0
+    localStorage.setItem('go-writing-deck', 'kanji')
+    localStorage.setItem('go-writing-levels', JSON.stringify(['N4']))
+    localStorage.setItem('go-writing-shuffle', 'true')
+    const wrapper = mountWriting()
+
+    expect(pending.shift()!.params.levelCode).toBe('N4')
+    expect(wrapper.text()).toContain('Kanji · N4 · shuffled')
+  })
+
+  it('ignores saved choices of the wrong shape instead of breaking', async () => {
+    pending.length = 0
+    localStorage.setItem('go-writing-deck', 'kanji')
+    localStorage.setItem('go-writing-levels', JSON.stringify(['N0', 'N5']))
+    localStorage.setItem('go-writing-lines', 'null')
+    const wrapper = mountWriting()
+
+    expect(pending.shift()!.params.levelCode).toBe('N5')
+    expect(wrapper.text()).toContain('Kanji · N5')
   })
 })

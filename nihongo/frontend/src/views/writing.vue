@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import type { HandwritingGrade, Stroke, WritingCharacter } from '@nihongo/shared/types'
 
-import { gradeHandwriting, samplePath } from '@nihongo/shared/lib'
-import { ChevronRight, Eraser, Eye, Lightbulb, RotateCcw } from 'lucide-vue-next'
+import { gradeHandwriting, kanaToRomaji, samplePath } from '@nihongo/shared/lib'
+import { useLocalStorage } from '@vueuse/core'
+import { ChevronRight, Eraser, Eye, Lightbulb, RotateCcw, SlidersHorizontal } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { getQueue } from '@/api/writing'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import PageTour from '@/components/tours/page-tour.vue'
-import Dropdown from '@/components/ui/dropdown.vue'
+import BottomSheet from '@/components/ui/bottom-sheet.vue'
+import Segmented from '@/components/ui/segmented.vue'
+import SwitchRow from '@/components/ui/switch-row.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
 import WritingCanvas from '@/components/writing/writing-canvas.vue'
 import { celebrationOpen, useAnswerStreak } from '@/composables/use-answer-streak'
@@ -31,21 +34,56 @@ const DECKS = [
   { value: 'kanji', label: 'Kanji', kind: 'kanji' as const, script: undefined }
 ]
 
-const deck = ref('hiragana')
 /**
- * The lines chosen, as `${variant}:${row}` keys — 'base:k', 'dakuten:g'.
+ * What to write, kept on this device: picking Kanji and coming back to
+ * Hiragana next time was a choice made again on every visit.
+ */
+const savedDeck = useLocalStorage('go-writing-deck', 'hiragana')
+const deck = computed({
+  get: () => DECKS.some(d => d.value === savedDeck.value) ? savedDeck.value : 'hiragana',
+  set: (value: string) => {
+    savedDeck.value = value
+  }
+})
+/**
+ * The lines chosen, as `${variant}:${row}` keys — 'base:k', 'dakuten:g', kept
+ * per deck so the hiragana rows survive a visit to katakana.
  *
  * A set rather than one value, because the useful session is "a, k and s, then
  * shuffle through them" and a single-choice dropdown could not say that. Empty
  * means every line, which is also what it starts as.
  */
-const chosen = ref<string[]>([])
-/** Kanji only. Empty is every level; otherwise the codes chosen. */
-const levels = ref<string[]>([])
+const linesByDeck = useLocalStorage<Record<string, string[]>>('go-writing-lines', {})
+const chosen = computed({
+  // Storage is read back as written by any version of the page, so its shape
+  // is checked here rather than trusted: a wrong one would break the page
+  // until the site's data was cleared.
+  get: () => {
+    const saved: unknown = linesByDeck.value?.[deck.value]
+    return Array.isArray(saved) ? saved.filter((l): l is string => typeof l === 'string') : []
+  },
+  set: (value: string[]) => {
+    linesByDeck.value = { ...linesByDeck.value, [deck.value]: value }
+  }
+})
+const savedLevels = useLocalStorage<string[]>('go-writing-levels', [])
 /** Off by default: stroke order is taught in order, so that is how it starts. */
-const shuffle = ref(false)
+const shuffle = useLocalStorage('go-writing-shuffle', false)
+/** The picker: a sheet, so the page itself is the character and the canvas. */
+const pickerOpen = ref(false)
 
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1']
+/**
+ * Kanji only. Empty is every level; otherwise the codes chosen. A stored code
+ * the picker does not offer is dropped, as the deck's is, so it never filters
+ * the deck behind a summary that cannot name it.
+ */
+const levels = computed({
+  get: () => Array.isArray(savedLevels.value) ? savedLevels.value.filter(l => LEVELS.includes(l)) : [],
+  set: (value: string[]) => {
+    savedLevels.value = value
+  }
+})
 const all = ref<WritingCharacter[]>([])
 const items = ref<WritingCharacter[]>([])
 const index = ref(0)
@@ -148,9 +186,12 @@ function shuffled<T>(list: T[]): T[] {
 }
 
 function applyLine() {
-  const picked = chosen.value.length === 0
+  // A line saved on another visit that this deck no longer offers is dropped,
+  // rather than leaving an empty deck behind a chip nobody can see.
+  const keys = chosen.value.filter(k => lines.value.some(l => l.value === k))
+  const picked = keys.length === 0
     ? all.value
-    : all.value.filter(c => chosen.value.includes(`${c.variant}:${c.row ?? ''}`))
+    : all.value.filter(c => keys.includes(`${c.variant}:${c.row ?? ''}`))
   items.value = shuffle.value ? shuffled(picked) : picked
   index.value = 0
   reset()
@@ -219,6 +260,27 @@ function hint() {
   revealStrokes.value = Math.min(revealStrokes.value + 1, current.value?.strokeCount ?? 0)
 }
 
+/** What the picker button says: the deck, then what is chosen in it. */
+const pickerSummary = computed(() => {
+  const label = DECKS.find(d => d.value === deck.value)?.label ?? ''
+  const picked = deck.value === 'kanji'
+    ? (levels.value.length === 0 ? 'every level' : LEVELS.filter(l => levels.value.includes(l)).join(', '))
+    : (chosen.value.length === 0
+        ? 'every row'
+        : lines.value.filter(l => chosen.value.includes(l.value)).map(l => l.label).join(', ') || 'every row')
+  return [label, picked, ...(shuffle.value ? ['shuffled'] : [])].join(' · ')
+})
+
+/**
+ * A kanji reading as the card shows it: the kana, with the okurigana after
+ * KANJIDIC's dot set apart (た + べる), and the romaji under it, so 一 says
+ * いち, ichi, and not only "one".
+ */
+function readingParts(reading: string): { stem: string, okurigana: string, romaji: string } {
+  const [stem = '', okurigana = ''] = reading.split('.')
+  return { stem, okurigana, romaji: kanaToRomaji(stem + okurigana) }
+}
+
 const ISSUE_TEXT: Record<string, string> = {
   'too-few-strokes': 'Missing a stroke',
   'too-many-strokes': 'One stroke too many',
@@ -229,7 +291,7 @@ const ISSUE_TEXT: Record<string, string> = {
 
 function onKey(event: KeyboardEvent) {
   // A celebration is open on top: its button takes the key, not the page.
-  if (celebrationOpen.value)
+  if (celebrationOpen.value || pickerOpen.value)
     return
   if (event.key === 'ArrowLeft') {
     prev()
@@ -244,8 +306,6 @@ function onKey(event: KeyboardEvent) {
 }
 
 watch(deck, () => {
-  chosen.value = []
-  levels.value = []
   void load()
 })
 watch(chosen, applyLine, { deep: true })
@@ -266,7 +326,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <template>
   <AppShell immersive :back-to="ROUTES.PRACTICE">
     <div class="mx-auto max-w-2xl px-4 pb-8 pt-2">
-      <header class="mb-6 flex items-center justify-between gap-4">
+      <header class="mb-4 flex items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-3">
             <h1 class="text-2xl font-semibold text-heading">
@@ -278,73 +338,107 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             Trace it, then write it from memory.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <Dropdown
-            v-model="deck"
-            :options="DECKS.map(d => ({ value: d.value, label: d.label }))"
-            header="Deck"
-            width-class="w-44"
-          />
-          <label class="flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 text-sm text-muted">
-            <input v-model="shuffle" type="checkbox" class="accent-[var(--color-primary)]">
-            Shuffle
-          </label>
-        </div>
       </header>
 
-      <!-- Levels, chosen the same way the lines are: several at once. -->
-      <div v-if="deck === 'kanji'" class="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          class="rounded-lg border px-3 py-1.5 text-sm transition"
-          :class="levels.length === 0
-            ? 'border-[var(--color-text)] font-medium'
-            : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
-          @click="levels = []"
-        >
-          All
-        </button>
-        <button
-          v-for="l in LEVELS"
-          :key="l"
-          type="button"
-          class="rounded-lg border px-3 py-1.5 text-sm transition"
-          :class="levels.includes(l)
-            ? 'border-[var(--color-text)] font-medium'
-            : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
-          @click="toggleLevel(l)"
-        >
-          {{ l }}
-        </button>
-      </div>
+      <!-- What to write, named in one line; the choices live in a sheet so the
+           page is the character and the canvas, not a wall of chips. -->
+      <button
+        type="button"
+        class="mb-6 flex w-full items-center gap-3 rounded-xl border border-[var(--color-border)] px-4 py-3 text-left transition hover:border-[var(--color-text)]"
+        @click="pickerOpen = true"
+      >
+        <SlidersHorizontal class="size-4 shrink-0 text-muted" />
+        <span class="min-w-0 flex-1 truncate text-sm">{{ pickerSummary }}</span>
+        <span class="shrink-0 text-sm font-medium text-[var(--color-primary)]">Change</span>
+      </button>
 
-      <!-- One chip per line of the syllabary. Named in romaji with the kana
-           underneath, so the label is readable before the kana are. -->
-      <div v-if="lines.length > 1" class="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          class="rounded-lg border px-3 py-1.5 text-sm transition"
-          :class="chosen.length === 0
-            ? 'border-[var(--color-text)] font-medium'
-            : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
-          @click="chosen = []"
-        >
-          All
-        </button>
-        <button
-          v-for="l in lines"
-          :key="l.value"
-          type="button"
-          class="rounded-lg border px-3 py-1.5 text-left text-sm transition"
-          :class="chosen.includes(l.value)
-            ? 'border-[var(--color-text)] font-medium'
-            : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
-          @click="toggleLine(l.value)"
-        >
-          {{ l.label }}
-          <span class="ml-1.5 opacity-60" style="font-family: var(--font-jp)">{{ l.glyphs }}</span>
-        </button>
-      </div>
+      <BottomSheet :open="pickerOpen" label="Choose what to write" size="tall" @close="pickerOpen = false">
+        <template #header>
+          <p class="text-center text-base font-semibold">
+            What to write
+          </p>
+        </template>
+
+        <div class="space-y-6 pt-2">
+          <Segmented
+            v-model="deck"
+            label="Deck"
+            :options="DECKS.map(d => ({ value: d.value, label: d.label }))"
+          />
+
+          <!-- Levels, chosen the same way the lines are: several at once. -->
+          <div v-if="deck === 'kanji'">
+            <p class="mb-2 text-sm text-muted">
+              Levels
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="rounded-lg border px-3 py-1.5 text-sm transition"
+                :class="levels.length === 0
+                  ? 'border-[var(--color-text)] font-medium'
+                  : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
+                @click="levels = []"
+              >
+                All
+              </button>
+              <button
+                v-for="l in LEVELS"
+                :key="l"
+                type="button"
+                class="rounded-lg border px-3 py-1.5 text-sm transition"
+                :class="levels.includes(l)
+                  ? 'border-[var(--color-text)] font-medium'
+                  : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
+                @click="toggleLevel(l)"
+              >
+                {{ l }}
+              </button>
+            </div>
+          </div>
+
+          <!-- One chip per line of the syllabary. Named in romaji with the kana
+               underneath, so the label is readable before the kana are. -->
+          <div v-else-if="lines.length > 1">
+            <p class="mb-2 text-sm text-muted">
+              Rows
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="rounded-lg border px-3 py-1.5 text-sm transition"
+                :class="chosen.length === 0
+                  ? 'border-[var(--color-text)] font-medium'
+                  : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
+                @click="chosen = []"
+              >
+                All
+              </button>
+              <button
+                v-for="l in lines"
+                :key="l.value"
+                type="button"
+                class="rounded-lg border px-3 py-1.5 text-left text-sm transition"
+                :class="chosen.includes(l.value)
+                  ? 'border-[var(--color-text)] font-medium'
+                  : 'border-[var(--color-border)] text-muted hover:border-[var(--color-text)]'"
+                @click="toggleLine(l.value)"
+              >
+                {{ l.label }}
+                <span class="ml-1.5 opacity-60" style="font-family: var(--font-jp)">{{ l.glyphs }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="-mx-4 border-t border-[var(--color-border)]">
+            <SwitchRow v-model="shuffle" title="Shuffle" text="Mix the order. Off, the characters come in teaching order." />
+          </div>
+
+          <button type="button" class="btn btn-primary w-full" @click="pickerOpen = false">
+            Done
+          </button>
+        </div>
+      </BottomSheet>
 
       <p v-if="loading" class="py-16 text-center text-muted">
         Loading…
@@ -366,14 +460,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </p>
           </div>
           <div class="shrink-0 text-right text-sm text-muted">
-            <div>{{ current.strokeCount }} strokes</div>
+            <div>{{ current.strokeCount }} {{ current.strokeCount === 1 ? 'stroke' : 'strokes' }}</div>
             <div>{{ index + 1 }} / {{ items.length }}</div>
           </div>
         </div>
 
-        <p v-if="current.readings.length" class="text-sm text-muted">
-          {{ current.readings.join('・') }}
-        </p>
+        <!-- How a kanji is said: on in katakana, kun in hiragana, each with
+             its romaji, so the card teaches いち as well as "one". A kana's
+             romaji already sits beside it. -->
+        <ul v-if="current.kind === 'kanji' && current.readings.length" class="flex flex-wrap gap-x-5 gap-y-2">
+          <li v-for="r in current.readings.map(readingParts)" :key="r.stem + r.okurigana" class="leading-tight">
+            <span class="text-lg text-heading" style="font-family: var(--font-jp)">{{ r.stem }}<span v-if="r.okurigana" class="text-muted">{{ r.okurigana }}</span></span>
+            <span class="block text-xs text-muted">{{ r.romaji }}</span>
+          </li>
+        </ul>
 
         <WritingCanvas
           ref="canvas"
