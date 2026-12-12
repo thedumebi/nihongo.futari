@@ -8,7 +8,7 @@ function answering(payload: unknown, status = 200) {
 
 describe('verifyTurnstile', () => {
   it('accepts a token Cloudflare vouches for', async () => {
-    const fetchImpl = answering({ success: true, hostname: 'nihongo.futari.live' })
+    const fetchImpl = answering({ success: true, hostname: 'go.futari.live' })
     await expect(verifyTurnstile('tok', { secret: 's', fetchImpl })).resolves.toBe(true)
   })
 
@@ -29,12 +29,12 @@ describe('verifyTurnstile', () => {
 
   it('refuses a token issued on a hostname that is not ours', async () => {
     const fetchImpl = answering({ success: true, hostname: 'evil.example' })
-    await expect(verifyTurnstile('tok', { secret: 's', hostnames: ['nihongo.futari.live'], fetchImpl })).resolves.toBe(false)
+    await expect(verifyTurnstile('tok', { secret: 's', hostnames: ['go.futari.live'], fetchImpl })).resolves.toBe(false)
   })
 
   it('accepts a listed hostname', async () => {
-    const fetchImpl = answering({ success: true, hostname: 'nihongo.futari.live' })
-    await expect(verifyTurnstile('tok', { secret: 's', hostnames: ['nihongo.futari.live'], fetchImpl })).resolves.toBe(true)
+    const fetchImpl = answering({ success: true, hostname: 'go.futari.live' })
+    await expect(verifyTurnstile('tok', { secret: 's', hostnames: ['go.futari.live'], fetchImpl })).resolves.toBe(true)
   })
 
   it('refuses an empty token without asking Cloudflare', async () => {

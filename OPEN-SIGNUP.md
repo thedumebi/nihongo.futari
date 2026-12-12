@@ -22,7 +22,7 @@ code and account number.
 ## Part 1: Cloudflare Turnstile
 
 You already have the Cloudflare account: nagaya's Terraform runs the
-`futari.live` zone, and `nihongo.futari.live` is a proxied record in it
+`futari.live` zone, and `go.futari.live` is a proxied record in it
 (`nagaya/terraform/generated.auto.tfvars.json`). You only add one widget.
 
 1. Log in at <https://dash.cloudflare.com> with the account that holds
@@ -33,8 +33,8 @@ You already have the Cloudflare account: nagaya's Terraform runs the
 4. **Widget name:** `go signup`. It is only a label.
 5. **Hostname management:** click **Add hostnames** and choose `futari.live`
    from your existing zones. That alone is enough: a hostname covers all of
-   its subdomains, so `nihongo.futari.live` is included. (Add only
-   `nihongo.futari.live` instead if you want the key to work on nihongo and
+   its subdomains, so `go.futari.live` is included. (Add only
+   `go.futari.live` instead if you want the key to work on go and
    nowhere else.) Do not add `localhost`; development uses Cloudflare's
    [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/),
    which always pass.
@@ -114,7 +114,7 @@ moves the money to Monzo in pounds. Ko-fi needs a full Stripe account;
    mobile number** exactly as they appear on your Residence Card.
 7. Enter the code Stripe texts to your Japanese number.
 8. **Industry:** the closest match, such as *Software*.
-9. **Website:** `https://nihongo.futari.live`
+9. **Website:** `https://go.futari.live`
 10. **Product description:** *Voluntary tips from users of a free
     language-learning web app. Nothing is sold.*
 11. **Statement descriptor** (what supporters see on their bank statement):
@@ -202,7 +202,7 @@ duties.
 
 ## Checklist
 
-- [ ] Turnstile widget `go signup` created for `nihongo.futari.live`
+- [ ] Turnstile widget `go signup` created for `futari.live` (covers `go.futari.live`)
 - [ ] Site key sent to Claude
 - [ ] `TURNSTILE_SECRET_KEY` encrypted into `nihongo/backend/.env.production`
       and committed, not pushed

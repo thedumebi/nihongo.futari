@@ -110,11 +110,12 @@ Attribution is an obligation, not a courtesy — see `/attribution`.
 ## Reminders
 
 Daily nudges go out by email and (where the browser allows it) web push. There
-is no in-app scheduler — the same host-cron pattern as the nightly backup:
+is no in-app scheduler: the nagaya box calls an authenticated endpoint every
+15 minutes (the `reminders` cron in nagaya's `sites.yaml`). By hand it is:
 
-```cron
-*/15 * * * * curl -fsS -X POST https://nihongo.futari.live/api/notifications/run-reminders \
-  -H "x-cron-secret: $CRON_SECRET" >> /home/deploy/reminders.log 2>&1
+```sh
+curl -fsS -X POST https://go.futari.live/api/notifications/run-reminders \
+  -H "x-cron-secret: $CRON_SECRET"
 ```
 
 Every 15 minutes is deliberate: the endpoint only sends to users whose chosen
