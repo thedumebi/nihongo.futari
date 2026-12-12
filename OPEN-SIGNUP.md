@@ -114,7 +114,8 @@ moves the money to Monzo in pounds. Ko-fi needs a full Stripe account;
    mobile number** exactly as they appear on your Residence Card.
 7. Enter the code Stripe texts to your Japanese number.
 8. **Industry:** the closest match, such as *Software*.
-9. **Website:** `https://go.futari.live`
+9. **Website:** `https://ko-fi.com/thedumebi`, the Ko-fi page the payments
+   come through. (Not the app's address, so moving the app never touches Stripe.)
 10. **Product description:** *Voluntary tips from users of a free
     language-learning web app. Nothing is sold.*
 11. **Statement descriptor** (what supporters see on their bank statement):
