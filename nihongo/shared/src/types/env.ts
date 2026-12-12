@@ -108,7 +108,7 @@ export const EnvSchema = z.object({
    * Cloudflare Turnstile, asked of every anonymous request that sends an email.
    *
    * No secret means no check, so local development and tests run without one.
-   * The site key is public and belongs to the widget for go.futari.live (and nihongo.futari.live);
+   * The site key is public and belongs to the widget for futari.live, which covers go.futari.live;
    * it defaults to that one so production needs only the secret. Locally, set
    * both to Cloudflare's test pair to exercise the widget.
    */
