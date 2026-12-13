@@ -385,7 +385,7 @@ Brief: `curriculum/drafter-brief-n2.md`. Reviews and verification:
   ten seed writers now share `pipeline/lib/seed-number.ts`, which counts
   every numbered seed.
 - [ ] Owner approves in the review queue
-- [ ] Deployed, audio recorded, checked on a phone
+- [x] Deployed (61fc914), audio recorded (857 sentence clips, seed 210), checked at 390px
 
 ## Phase 5: N1
 
