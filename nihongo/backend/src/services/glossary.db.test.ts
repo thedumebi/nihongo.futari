@@ -20,6 +20,14 @@ async function words(line: string, reading: string) {
 }
 
 describe('glossLine', () => {
+  it('reads a one-kanji word where it stands alone, and its verb or adjective where it bends', async () => {
+    // 長 "chief", 歩 and 回 are words (seed 228), yet 長く is 長い and
+    // 歩きながら is 歩く.
+    expect(await words('長く住んでいた。', 'ながく すんで いた。')).toEqual([['長く', '長い ながい'], ['住んで', '住む すむ'], ['いた', expect.any(String)]])
+    expect((await words('歩きながら、話します。', 'あるきながら、 はなします。'))[0]).toEqual(['歩きながら', '歩く あるく'])
+    expect((await words('この回は長い。', 'この かい わ ながい。'))[1]).toEqual(['回', '回 かい'])
+  })
+
   it('keeps です for the copula, not a pattern column that mentions it', async () => {
     const tokens = await read('学生です。', 'がくせい です。')
     expect(tokens[1]).toEqual(['です', expect.stringMatching(/polite "is"/)])

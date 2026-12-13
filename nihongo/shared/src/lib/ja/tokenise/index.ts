@@ -16,6 +16,9 @@
  *      matched against the dictionary word sharing the longest prefix. That is
  *      what turns 食べて into 食べる and 行った into 行く — the inflected forms
  *      the dictionary does not list.
+ *   3. Except that a lone kanji which is a word (長 "chief", 歩 "step") gives
+ *      way to step 2 where it starts a conjugated word (長く, 歩きながら), told
+ *      by the stems the caller passes as `fronts`.
  *
  * Like `annotate`, this is a heuristic and will be wrong on a homograph now and
  * then. It is a reading aid: a token with no confident dictionary match is
@@ -103,7 +106,53 @@ function splitsCopulaPast(text: string, end: number, form: string): boolean {
   return form.length > 1 && form.endsWith('だ') && /^(?:った|ろう)/.test(text.slice(end))
 }
 
-export function tokenise(text: string, index: Map<string, string[]>): Token[] {
+/**
+ * The fronts of conjugated words, by first character: each a stem or common
+ * form (歩き, 会わ, 代え, 高く, 高かった). See `tokenise` for when they are asked.
+ */
+export type FrontIndex = Map<string, readonly string[]>
+
+export function buildFrontIndex(fronts: Iterable<string>): FrontIndex {
+  const buckets = new Map<string, string[]>()
+  for (const front of new Set(fronts)) {
+    const head = front[0]
+    if (head !== undefined)
+      buckets.set(head, [...buckets.get(head) ?? [], front])
+  }
+  return buckets
+}
+
+/** One-kana particles, which also spell some stems: 雪が is 雪ぐ's. */
+const PARTICLES = 'がをにでとはもへやかの'
+
+/** First kana of the words that follow a conjugated word: のに, ので, ざるを得ない. */
+const UNIT_HEADS = 'のざにでとをがはもへや'
+
+/** Particles that never end a conjugated word, so never end its run. */
+const RUN_ENDERS = 'をがはもへに'
+
+/**
+ * A front that is a kanji and a particle before anything but kana: 雪が降る
+ * is 雪 | が, not the ない stem of 雪ぐ "to rinse". The three particle sets
+ * overlap on purpose: PARTICLES spell stems, UNIT_HEADS begin the next word,
+ * RUN_ENDERS never end a run.
+ */
+function endsOnParticle(text: string, at: number, front: string): boolean {
+  const after = text[at + front.length]
+  return front.length === 2 && PARTICLES.includes(front[1]!) && (after === undefined || !KANA.test(after))
+}
+
+/** The longest front starting at `at`, bar one that is a kanji and a particle. */
+function longestFront(text: string, at: number, fronts: FrontIndex | undefined): string | undefined {
+  let best: string | undefined
+  for (const form of fronts?.get(text[at]!) ?? []) {
+    if (text.startsWith(form, at) && !endsOnParticle(text, at, form) && form.length > (best?.length ?? 0))
+      best = form
+  }
+  return best
+}
+
+export function tokenise(text: string, index: Map<string, string[]>, fronts?: FrontIndex): Token[] {
   const out: Token[] = []
   if (!text)
     return out
@@ -132,7 +181,16 @@ export function tokenise(text: string, index: Map<string, string[]>): Token[] {
 
     // 1. An exact dictionary form, longest first.
     const exact = candidates.find(form => text.startsWith(form, i) && !splitsCopulaPast(text, i + form.length, form))
-    if (exact) {
+
+    // A lone kanji that is the front of a conjugated word gives way to it: 長
+    // "chief" is a word, but 長く is 長い, 歩きながら is 歩く and 代えさせて
+    // is 代える. The line is then cut by the inflection match below, exactly
+    // as it was before the kanji was a word, so stored cuts still line up. A
+    // lone kanji that fronts nothing (三回, 会に, 長は) stays itself.
+    const front = exact?.length === 1 && KANJI.test(exact) ? longestFront(text, i, fronts) : undefined
+    const yields = front !== undefined
+
+    if (exact && !yields) {
       out.push({ t: exact, key: exact })
       i += exact.length
       continue
@@ -145,12 +203,30 @@ export function tokenise(text: string, index: Map<string, string[]>): Token[] {
       let end = i + 1
       while (end < text.length && isInflectionTail(text[end]!))
         end += 1
+      // After a kanji stepped aside, the run stops short of a word that
+      // starts a unit of its own (高かった | のに, 変え | ざるを得なかった),
+      // and of a particle it ends on (笑われよう | が). Conjugation endings
+      // start otherwise (かった, ない, ながら) and stay in the run.
+      if (front !== undefined) {
+        for (let j = i + front.length; j < end; j += 1) {
+          if (UNIT_HEADS.includes(text[j]!) && (index.get(text[j]!) ?? []).some(form => form.length > 1 && text.startsWith(form, j))) {
+            end = j
+            break
+          }
+        }
+        if (end - i > 2 && RUN_ENDERS.includes(text[end - 1]!))
+          end -= 1
+      }
       const run = text.slice(i, end)
 
       let best = ''
       let bestShared = 0
       let bestLeft = Number.POSITIVE_INFINITY
       for (const form of candidates) {
+        // Not the lone kanji that stepped aside: it shares as much as 高い
+        // does with 高くない, and has less left over.
+        if (yields && form === exact)
+          continue
         const shared = sharedPrefix(run, form)
         // Every kanji in the candidate must be accounted for. Among those that
         // qualify, the longest agreement wins: 食べて admits both 食う and
@@ -177,6 +253,14 @@ export function tokenise(text: string, index: Map<string, string[]>): Token[] {
         // exactly what the reader is looking at.
         out.push({ t: run, key: best })
         i = end
+        continue
+      }
+
+      // Stepped aside, but nothing took its place: the lone kanji is still
+      // the word it was, not a bare character.
+      if (yields && exact) {
+        out.push({ t: exact, key: exact })
+        i += exact.length
         continue
       }
 

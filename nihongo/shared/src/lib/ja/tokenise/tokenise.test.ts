@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildTokenIndex, tokenise } from './index.js'
+import { buildFrontIndex, buildTokenIndex, tokenise } from './index.js'
 
 /**
  * A stand-in dictionary. Small on purpose: every entry here is one the tests
@@ -89,5 +89,33 @@ describe('tokenise', () => {
 
   it('returns nothing for an empty line', () => {
     expect(tokenise('', INDEX)).toEqual([])
+  })
+
+  describe('a lone kanji that is a word of its own', () => {
+    const index = buildTokenIndex(['長', '長い', '歩', '歩く', 'ながら', '雪', '雪ぐ', 'のに', '三回', '回'])
+    const fronts = buildFrontIndex(['長く', '長か', '長け', '歩き', '歩か', '雪ぎ', '雪が'])
+
+    it('gives way to the conjugated word it starts', () => {
+      expect(tokenise('長く', index, fronts)).toEqual([{ t: '長く', key: '長い' }])
+      expect(tokenise('歩きながら', index, fronts)).toEqual([{ t: '歩きながら', key: '歩く' }])
+    })
+
+    it('stays itself where it fronts nothing', () => {
+      expect(tokenise('長は', index, fronts)).toEqual([{ t: '長', key: '長' }, { t: 'は' }])
+      expect(tokenise('回を', index, fronts)).toEqual([{ t: '回', key: '回' }, { t: 'を' }])
+    })
+
+    it('is not bent by a particle that only spells a stem', () => {
+      // 雪が is the ない stem of 雪ぐ "to rinse", and in 雪が降る it is 雪 | が.
+      expect(tokenise('雪が降る', index, fronts).slice(0, 2)).toEqual([{ t: '雪', key: '雪' }, { t: 'が' }])
+    })
+
+    it('stops the run before a word that starts a unit of its own', () => {
+      expect(tokenise('長かったのに', index, fronts)).toEqual([{ t: '長かった', key: '長い' }, { t: 'のに', key: 'のに' }])
+    })
+
+    it('changes nothing without fronts', () => {
+      expect(tokenise('長く', index)).toEqual([{ t: '長', key: '長' }, { t: 'く' }])
+    })
   })
 })

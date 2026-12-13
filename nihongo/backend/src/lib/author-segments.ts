@@ -2,6 +2,9 @@ import type { GlossedToken, WordGloss } from '@nihongo/shared/types'
 
 import { hasKanji } from '@nihongo/shared/lib'
 
+/** Particles a pattern attaches to rather than begins with: を, へ. */
+const FRAME_PARTICLES = ['を', 'へ']
+
 /**
  * Re-cut kana the dictionary split inside a word, along the author's own breaks.
  *
@@ -122,6 +125,15 @@ function regroupRun(run: GlossedToken[], lookup: KanaLookup): GlossedToken[] {
       continue
     }
     const found = cluster.map(word => lookup(word.t))
+    // A particle the author ran onto a known word, with no entry for the
+    // whole: しちょう をはじめ, where the pattern is はじめ and を its frame.
+    // The dictionary's cut is the better chip than one that cannot be tapped.
+    const [head, rest] = tokens
+    const gluedFrame = tokens.length === 2 && FRAME_PARTICLES.includes(head!.t) && Boolean(rest!.w)
+    if (cluster.length === 1 && !found[0] && gluedFrame) {
+      out.push(...tokens)
+      continue
+    }
     if (cluster.length === 1) {
       const [word] = cluster
       out.push(found[0] ? { t: word!.t, r: word!.r, f: [{ t: word!.t }], w: found[0] } : { t: word!.t, r: word!.r, f: [{ t: word!.t }] })

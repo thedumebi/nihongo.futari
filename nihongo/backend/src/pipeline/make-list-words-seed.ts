@@ -149,16 +149,6 @@ const BY_HAND: ReadonlyArray<readonly [LevelCode, number, string]> = [
  */
 const LEFT_OUT = new Set([1005600, 1343110, 2083720, 1328650])
 
-/**
- * Nor a word shown as one kanji, bar 足 "foot". The lists name ~110 of them,
- * nearly all a piece of other words (～化, 再～, ～回) or a stem (勝, 長,
- * 重), and each would claim its kanji in every line: 勝って, 長く and 重ねて
- * fall back to their verb only when nothing shorter matches exactly. Counted
- * forms (三回) are glossed already, and the grammar course teaches counters.
- */
-const ONE_KANJI_KEPT = new Set([1404630])
-const oneKanji = (form: string) => [...form].length === 1 && /\p{Script=Han}/u.test(form)
-
 /** Shown as the list's other spelling: じゃ alone is the じゃ of じゃない. */
 const SHOWN_AS = new Map([[1005900, 'じゃあ']])
 
@@ -374,7 +364,7 @@ async function words(): Promise<void> {
   }
 
   const fresh = picked
-    .filter(w => !known.has(w.entry.entSeq) && !LEFT_OUT.has(w.entry.entSeq) && (!oneKanji(w.form) || ONE_KANJI_KEPT.has(w.entry.entSeq)))
+    .filter(w => !known.has(w.entry.entSeq) && !LEFT_OUT.has(w.entry.entSeq))
     .map(w => SHOWN_AS.has(w.entry.entSeq) ? { ...w, form: SHOWN_AS.get(w.entry.entSeq)!, reading: SHOWN_AS.get(w.entry.entSeq)! } : w)
   const glossOf = (e: JmdictEntry) => e.senses[0]?.glosses[0] ?? ''
   const cards: Card[] = fresh.map(w => ({ entSeq: w.entry.entSeq, level: w.level, form: w.form, reading: w.reading, gloss: glossOf(w.entry), pos: w.entry.senses[0]?.pos ?? [] }))

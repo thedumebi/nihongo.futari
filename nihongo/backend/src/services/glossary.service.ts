@@ -1,9 +1,9 @@
-import type { FuriganaSegment } from '@nihongo/shared/lib'
+import type { FrontIndex, FuriganaSegment } from '@nihongo/shared/lib'
 import type { GlossedToken, WordGloss } from '@nihongo/shared/types'
 
 import db from '@nihongo/shared/db'
 import { grammarPoints, languageLevels, languages, wordForms, words, wordSenses } from '@nihongo/shared/db/schema'
-import { alignFurigana, buildTokenIndex, classifyVerb, conjugateAll, readLine, splitAround, toHiragana, tokenise } from '@nihongo/shared/lib'
+import { alignFurigana, buildFrontIndex, buildTokenIndex, classifyVerb, conjugateAll, readLine, splitAround, toHiragana, tokenise } from '@nihongo/shared/lib'
 import { and, asc, eq } from 'drizzle-orm'
 
 import { glueAuthorWords, regroupKana } from '../lib/author-segments.js'
@@ -29,6 +29,13 @@ import { kanaVerbs, kanaWords, setPhrases, SOU_SENSES } from '../lib/set-phrases
 interface Glossary {
   /** First character to the dictionary forms starting with it, longest first. */
   index: Map<string, string[]>
+  /**
+   * The stems and common forms of verbs and i-adjectives (歩き, 会わ, 高く), for
+   * the tokeniser to prefer over a lone kanji that is a word of its own (歩,
+   * 会, 高). Claimed as words they would take text from other words; asked
+   * only after a one-kanji match, they cannot.
+   */
+  fronts: FrontIndex
   /** Every written form to the word it spells. */
   byForm: Map<string, WordGloss>
   /**
@@ -242,6 +249,23 @@ const STEM_TAILS = ['すぎる', 'すぎます', 'すぎました', 'すぎて',
 
 /** The endings a passive is met in. Not て, which ends short of 言われても. */
 const DERIVED_ENDINGS = new Set(['masu', 'masen', 'mashita', 'masen-deshita', 'ta', 'nai', 'nakatta'])
+
+/**
+ * Where a verb or i-adjective starts once it bends: the ます and ない stems
+ * (歩き, 歩か; 代え) and the adjective stem with く, か, け or み (高く,
+ * 高かった, 高ければ, 重み). For the tokeniser's `fronts`.
+ */
+function frontsOf(form: string, pos: readonly string[]): string[] {
+  if (pos.includes('adj-i') && form.endsWith('い'))
+    return ['く', 'か', 'け', 'み'].map(tail => `${form.slice(0, -1)}${tail}`)
+  const verbClass = classifyVerb(pos)
+  if (!verbClass)
+    return []
+  const forms = conjugateAll({ surface: form, reading: form, verbClass })
+  const nai = forms.find(c => c.form === 'nai')?.surface
+  return [masuStem(forms), nai?.endsWith('ない') ? nai.slice(0, -'ない'.length) : undefined]
+    .filter((front): front is string => front !== undefined && front !== form)
+}
 
 /** The ます stem of a conjugated verb: 食べ from 食べます. */
 function masuStem(forms: ReturnType<typeof conjugateAll>): string | undefined {
@@ -529,6 +553,7 @@ async function build(languageCode: string): Promise<Glossary> {
 
   /** Conjugations, deferred to a second pass — see the loop below. */
   const inflections: Array<{ surface: string, gloss: WordGloss }> = []
+  const fronts: string[] = []
 
   for (const row of ordered) {
     if (row.tags.some(tag => RARE_TAGS.has(tag)) || searchOnlyKanji(row.tags, row.form, row.primaryForm))
@@ -614,6 +639,12 @@ async function build(languageCode: string): Promise<Glossary> {
       }
     }
 
+    // Every kanji spelling's fronts, the alternatives too: 代える is a
+    // spelling of 変える, and 代えさせて needs 代え as much as 変えさせて
+    // needs 変え.
+    if (HAS_KANJI.test(row.form))
+      fronts.push(...frontsOf(row.form, sense?.pos ?? []))
+
     // Every form the word can take, so a conjugated verb is an ordinary exact
     // match rather than a guess. This is what stops the tokeniser having to
     // reason about kana tails: 貸して is a real form of 貸す, indexed as such.
@@ -648,6 +679,7 @@ async function build(languageCode: string): Promise<Glossary> {
     // homograph win — いってきます glossed as 要る "to be needed". The version
     // after it was too tight and lost する on 461 lines and 分かる on 151, so
     // わかりました was read as two particles and a stem.
+
     if (row.form !== row.primaryForm && !(KANA_CONJUGATING.has(row.primaryForm) && !HAS_KANJI.test(row.form)))
       continue
 
@@ -781,7 +813,13 @@ async function build(languageCode: string): Promise<Glossary> {
     }
   }
 
-  return { index: buildTokenIndex(byForm.keys()), byForm, byReading, others }
+  return {
+    index: buildTokenIndex(byForm.keys()),
+    fronts: buildFrontIndex(fronts),
+    byForm,
+    byReading,
+    others
+  }
 }
 
 export async function glossary(languageCode: string): Promise<Glossary> {
@@ -988,7 +1026,7 @@ function glossTokens(
   reading?: string | readonly FuriganaSegment[],
   opts: { regroupKana?: boolean } = {}
 ): GlossedToken[] {
-  const tokens = tokenise(line, g.index)
+  const tokens = tokenise(line, g.index, g.fronts)
   // The dictionary entry behind each word as the tokeniser matched it.
   const keys = new Map(tokens.map(t => [t.t, t.key]))
   const said = typeof reading === 'string' ? toHiragana(reading.replace(/\s/g, '')) : undefined

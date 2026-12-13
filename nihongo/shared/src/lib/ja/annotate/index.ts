@@ -222,6 +222,47 @@ function godanShared(text: string, at: number, word: string): number {
 }
 
 /**
+ * How much less an adjective's or ichidan verb's ending counts than a godan
+ * verb's: a godan ending names its verb, while く or て fit many words.
+ */
+const WEAKER = 0.5
+
+/** What an i-adjective's い becomes: 高く, 高かった, 高ければ, 高さ, 高そう, 高すぎる, 重み. */
+const ADJECTIVE_FORMS = 'くかけさそすみ'
+
+/**
+ * As `godanShared`, for an i-adjective: 高くない shares only 高 with 高い, and
+ * once 高 "high (prefix)" is a word of its own, こう won every 高く in the
+ * prose.
+ */
+function adjectiveShared(text: string, at: number, word: string): number {
+  const stem = word.slice(0, -1)
+  if (!word.endsWith('い') || !KANJI.test(stem) || !text.startsWith(stem, at))
+    return 0
+  const next = text[at + stem.length]
+  // Short of a verb's evidence: 行い "deed" also ends in い, and 行く must
+  // still read 行 as い.
+  return next !== undefined && ADJECTIVE_FORMS.includes(next) ? stem.length + 1 - WEAKER : 0
+}
+
+/** What follows an ichidan stem: 着ます, 着て, 着た, 着ない, 着られる, 着よう, 着れば, 着させる, 着ろ. */
+const ICHIDAN_FORMS = 'まてたなられよさろ'
+
+/**
+ * As `godanShared`, for an ichidan verb whose stem is the kanji alone (着る,
+ * 見る, 寝る): 着ます shares only 着 with 着る, and once 着 "arrival" is a word,
+ * ちゃく won every 着てみます. Half a character short, as for adjectives.
+ */
+function ichidanShared(text: string, at: number, word: string): number {
+  const stem = word.slice(0, -1)
+  // Not 来る, which is irregular and has kuruReading.
+  if (word.length !== 2 || word === '来る' || !word.endsWith('る') || !KANJI.test(stem) || !text.startsWith(stem, at))
+    return 0
+  const next = text[at + stem.length]
+  return next !== undefined && ICHIDAN_FORMS.includes(next) ? stem.length + 1 - WEAKER : 0
+}
+
+/**
  * The kana that can follow each stem of 来る. こ: ない, よう, られる and the
  * ら-less potential 来れる. き: ます, て, た, and ちゃう (来ちゃった).
  */
@@ -272,7 +313,7 @@ function readingFromNeighbours(
     let shared = 0
     while (shared < word.length && text[at + shared] === word[shared])
       shared += 1
-    shared = Math.max(shared, godanShared(text, at, word))
+    shared = Math.max(shared, godanShared(text, at, word), adjectiveShared(text, at, word), ichidanShared(text, at, word))
     if (shared <= bestShared)
       continue
 

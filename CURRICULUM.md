@@ -463,11 +463,19 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 - [x] Seeds 223-227: the list words that were never imported (あそこ, いつ,
   コーヒー) added at their level: 422 words (N5 51, N4 55, N3 73, N2 114,
   N1 129) with meaning, reading and listening cards, and conjugation drills
-  for N5 verbs. Left out on purpose: the one-kanji affixes, counters and
-  stems (～化, 再～, ～回, 長), which would claim their kanji in every
-  line, and しまった, ところで, ことに and ぽい, which would swallow
-  〜てしまった, 〜たところで, ことにほかならない and っぽい. Sentence
-  links, clips and grammar furigana regenerated to match.
+  for N5 verbs. Left out on purpose: しまった, ところで, ことに and ぽい,
+  which would swallow 〜てしまった, 〜たところで, ことにほかならない and
+  っぽい. Sentence links, clips and grammar furigana regenerated to match.
+- [x] Seeds 228-232: the 108 one-kanji list words (回, 化, 再, 長, 歩)
+  added too. A lone kanji that is a word now gives way where it starts a
+  conjugated word (長く is 長い, 歩きながら is 歩く), so it is tappable on its
+  own without taking the front of verbs and adjectives; prose furigana reads
+  adjective and ichidan stems the same way (高く たか, 着て き).
+- [ ] Owner: 想像に難くない reads 難 as にく in the prose furigana (かた is
+  right; it was なん before). Correct it in the furigana queue.
+- [ ] Next: replace the greedy tokeniser and its glossary patches with a
+  real morphological analyser (kuromoji, Sudachi or Lindera), tried first on
+  one level's sentences against the checkers.
 
 ## Log
 
