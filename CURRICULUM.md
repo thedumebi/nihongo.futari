@@ -290,15 +290,58 @@ Brief: `curriculum/drafter-brief-n4.md`. Reviews and verification:
   (飲みたい), れば/ければ (行かなければ), しろ (おもしろい), おります (降ります).
   `check:grammar-lessons -- n4` does NOT re-check N5 lessons against N4
   patterns: run `-- n5` too after touching N4.
-- [ ] Owner approves in the review queue
-- [ ] Deployed and checked on a phone
+- [x] Owner approves in the review queue (132, approved 2026-12-12; commit 92eee4b)
+- [x] Deployed (92eee4b, audio 6ac8a17: 801 sentences recorded)
 - Left for the owner (from the Fable reports): 18 in-N4 before sentences
   are from the callback's world, not verbatim from it; 8.8 has no
   measured-figure example (風の強さ instead of 山の高さ, now tappable);
   22.12 glosses 二階 "second floor"; readings are spaced slightly
   differently between chapters (たべ ない vs こない).
 
-## Phase 3: N3  ·  Phase 4: N2  ·  Phase 5: N1
+## Phase 3: N3
+
+Brief: `curriculum/drafter-brief-n3.md`. Reviews and verification:
+`curriculum/reviews/n3-*.md`.
+
+- [x] Spine checked against N4 and N5 as built (2026-12-13): 1.7 nanka now
+  builds on `n5:ya-particle` (など was merged into や); 5.3 renamed
+  `ta-tokoro-result` (slugs are unique per language and N4 owns
+  `ta-tokoro`); 20.1 tame-cause dropped, N4 teaches it as `tame-ni-cause`,
+  so okage-de builds on that (and the N2 ni-tsuki, N1 yue-ni callbacks moved
+  with it); 14.9 muke builds on `n4:no-tame-ni`. 140 lessons (137 after the
+  review merges).
+- [x] Glossary reads N3 words in kana (`KANA_READ_UP_TO = 2`). Only two
+  sentences at lower levels change, both for the better: きょう in N4 14.1
+  and 14.2 was glossed 橋 "bridge" and is now 今日. Needs an N4 tokens-only
+  seed (like 198) so N4 stays approved.
+- [x] Drafted (Sonnet, six drafters)
+- [x] Reviewed (Opus, four reviewers)
+- [x] Merged at review: beki-dewa-nai into beki (8.1), kanarazushimo into
+  wake-dewa-nai (11.2), bakari-de-naku into dake-de-naku (17.6). 137
+  lessons. `curriculum/n3.md` marked superseded by the data.
+- [x] Fixed (Sonnet), verified (Fable): both halves ready once six words
+  tapped
+- [x] Glossary: まるで, もちろん, つまり, ふり, わりに, にとって, 駅弁, それでも,
+  すべき hand-listed (the import lacks them, or holds them only under kanji
+  above N3). `check:grammar-lessons` passes for n5, n4 and n3, and every N5
+  and N4 sentence cuts as stored except the two きょう ones.
+- [x] Prose furigana fixed for every level: godan verbs are read by stem plus
+  inflected kana, and 来る by the kana after it. Live before this: 来ます
+  らいます (100 texts), 歩きます あゆきます, 降った おった, 話せる はなしせる,
+  来ない らいない, 着いた きいた. Left: 降ります / 降りそう still read お (降る
+  and 降りる fit equally).
+- [x] Seeds: 200-grammar-n3.sql, 201-grammar-n3-quiz.seed.ts,
+  202-grammar-n4-tokens.sql, 203/204/205-grammar-furigana.sql. Applied
+  locally: 137 published drafts, old N3 points retired, において moved here
+  from N1. DB tests pass (learner goldens updated for the N3 chapters).
+- [ ] Owner approves in the review queue
+- [ ] Deployed, audio recorded, checked on a phone
+- Note for N2: the old N3 rows gatai, kanenai, osore-ga-aru, zaru-o-enai,
+  mono-no, nagara-mo, tsutsu, kagiri are unpublished by the N3 seed but keep
+  their slugs; the N2 seed upserts on (language, slug), so it will take those
+  rows over, which is what we want.
+
+## Phase 4: N2  ·  Phase 5: N1
 
 Same content checklist per level.
 

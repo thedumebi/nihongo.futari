@@ -19,6 +19,7 @@ import { useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio } from '@/composables/use-audio'
 import { useFurigana } from '@/composables/use-furigana'
 import { useScriptChange } from '@/composables/use-script-change'
+import { displaySize } from '@/lib/display-size'
 
 /**
  * A run of lesson questions, asked one at a time and graded here.
@@ -287,7 +288,7 @@ async function next() {
     </p>
 
     <div class="flex min-h-[9rem] flex-col items-center justify-center gap-3">
-      <p v-if="promptText.subject" class="text-center text-6xl leading-tight" style="font-family: var(--font-jp)">
+      <p v-if="promptText.subject" class="text-center leading-tight" :class="displaySize(promptText.subject)" style="font-family: var(--font-jp)">
         {{ promptText.subject }}
       </p>
 

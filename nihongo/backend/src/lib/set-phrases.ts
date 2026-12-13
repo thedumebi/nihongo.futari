@@ -160,7 +160,18 @@ const CORE: Array<[form: string, reading: string, meaning: string, pos: string]>
   ['みたいに', 'みたいに', 'like, as if (casual ように)', 'auxiliary'],
   ['かもしれない', 'かもしれない', 'maybe, might', 'expression'],
   ['かもしれません', 'かもしれません', 'maybe, might (polite)', 'expression'],
-  ['かもしれなかった', 'かもしれなかった', 'might have been', 'expression']
+  ['かもしれなかった', 'かもしれなかった', 'might have been', 'expression'],
+  // N3 words the import holds no entry for, or only under kanji above N3
+  // (振り, 割に) whose kana it shares with another word (ふり 不利).
+  ['まるで', 'まるで', 'just like, as if', 'adverb'],
+  ['もちろん', 'もちろん', 'of course', 'adverb'],
+  ['つまり', 'つまり', 'in other words, that is', 'conjunction'],
+  ['ふり', 'ふり', 'pretending, a show of', 'noun'],
+  ['わりに', 'わりに', 'for, considering (out of proportion to)', 'expression'],
+  ['にとって', 'にとって', 'for, from the point of view of', 'expression'],
+  ['駅弁', 'えきべん', 'boxed lunch sold at stations', 'noun'],
+  ['それでも', 'それでも', 'even so, and yet', 'conjunction'],
+  ['すべき', 'すべき', 'ought to do (する + べき)', 'expression']
 ]
 
 /** Every phrase and name, longest first so the fuller form is claimed before its start. */

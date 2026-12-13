@@ -60,6 +60,7 @@ import { useLevel } from '@/composables/use-level'
 import { sheetOpen } from '@/composables/use-open-sheets'
 import { useScriptChange } from '@/composables/use-script-change'
 import { ROUTES } from '@/constants'
+import { displaySize } from '@/lib/display-size'
 import { addMoreNew, readMoreNew } from '@/lib/more-new'
 import { cacheBundle, enqueueAnswer, readBundle, requestPersistence } from '@/offline/db'
 import { flush, settle } from '@/offline/sync'
@@ -957,14 +958,7 @@ const characterSize = computed(() => {
   const shown = showFurigana.value && furiganaMode.value === 'kana' && subLabel.value
     ? subLabel.value
     : character.value
-  const length = [...shown].length
-  if (length <= 2)
-    return 'text-7xl sm:text-8xl'
-  if (length <= 4)
-    return 'text-6xl sm:text-7xl'
-  if (length <= 6)
-    return 'text-5xl sm:text-6xl'
-  return 'text-4xl sm:text-5xl'
+  return displaySize(shown)
 })
 const referenceStrokes = computed<ReferenceStroke[]>(() => {
   const strokes = current.value?.assets?.strokes
@@ -2130,7 +2124,7 @@ watch(() => lang.code, () => {
                 <p class="text-sm text-[var(--color-muted)]">
                   {{ newWay ? 'Here it is again before you are asked.' : 'Something new: here it is first.' }}
                 </p>
-                <p v-if="intro.subject" class="mt-6 text-6xl leading-tight" style="font-family: var(--font-jp)">
+                <p v-if="intro.subject" class="mt-6 leading-tight" :class="displaySize(intro.subject)" style="font-family: var(--font-jp)">
                   {{ intro.subject }}
                 </p>
                 <p v-if="intro.reading" class="mt-3 text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">

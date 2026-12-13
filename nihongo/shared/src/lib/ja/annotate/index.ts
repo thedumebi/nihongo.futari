@@ -138,6 +138,16 @@ export function annotate(text: string, lexicon: Lexicon): FuriganaSegment[] {
 
     const candidates = buckets.get(char) ?? []
     const word = candidates.find(k => text.startsWith(k, i))
+    // After a kanji, 来 may end a compound the dictionary lacks: 本来なら and
+    // 将来さえ are not こ. き and く still hold there (明日来てください).
+    const afterKanji = i > 0 && KANJI.test(text[i - 1]!)
+    const verb = char === '来' && (!word || word.length === 1) ? kuruReading(text, i) : undefined
+    const kuru = afterKanji && verb === 'こ' ? undefined : verb
+    if (kuru) {
+      push(char, kuru)
+      i += 1
+      continue
+    }
     // A lone kanji that is a word in its own right is weak evidence when the
     // text carries on in a longer word: 分け is the 分 of 分ける (わ), not the
     // noun 分 (ふん). A word sharing more of the text wins.
@@ -178,6 +188,70 @@ export function annotate(text: string, lexicon: Lexicon): FuriganaSegment[] {
 }
 
 /**
+ * A godan verb's final kana -> the kana it becomes when inflected: its a, i,
+ * u, e and o forms, then the sound change before て and た (っ, い, ん).
+ */
+const GODAN_FORMS: Record<string, string> = {
+  う: 'わいうえおっ',
+  く: 'かきくけこいっ',
+  ぐ: 'がぎぐげごい',
+  す: 'さしすせそ',
+  つ: 'たちつてとっ',
+  ぬ: 'なにぬねのん',
+  ぶ: 'ばびぶべぼん',
+  む: 'まみむめもん',
+  る: 'らりるれろっ'
+}
+
+/**
+ * How much of `word` the text shares if `word` is a godan verb inflected
+ * there: its stem, plus one kana that its ending can become. 0 if it is not.
+ *
+ * 降る becomes 降った, 降らない, 降ります: only the kanji is shared with the
+ * dictionary form, so a plain prefix match finds no evidence and the kanji's
+ * commonest reading wins, which for 降 is the お of 降りる. Every 降った in
+ * the prose read おった.
+ */
+function godanShared(text: string, at: number, word: string): number {
+  const forms = GODAN_FORMS[word[word.length - 1]!]
+  const stem = word.slice(0, -1)
+  if (!forms || !KANJI.test(stem) || !text.startsWith(stem, at))
+    return 0
+  const next = text[at + stem.length]
+  return next !== undefined && forms.includes(next) ? stem.length + 1 : 0
+}
+
+/**
+ * The kana that can follow each stem of 来る. こ: ない, よう, られる and the
+ * ら-less potential 来れる. き: ます, て, た, and ちゃう (来ちゃった).
+ */
+const KURU_STEMS: Array<[followers: string, reading: string]> = [
+  ['なよられ', 'こ'],
+  ['まてたち', 'き']
+]
+
+/**
+ * The reading of 来 as the verb 来る, from the kana after it.
+ *
+ * 来る is irregular, so no dictionary word explains 来ない or 来られる: the
+ * stem is こ before ない, よう, られる, させる and the ら-less 来れる, き before
+ * ます, て and た, and く in 来る and 来れば. Undefined when no kana follows,
+ * as in 来年, which the dictionary reads as a word.
+ */
+function kuruReading(text: string, at: number): string | undefined {
+  const next = text[at + 1]
+  if (next === undefined)
+    return undefined
+  const after = text[at + 2]
+  if (next === 'る' || (next === 'れ' && after === 'ば'))
+    return 'く'
+  // さ is the causative 来させる (こ), or さえ on the stem: 来さえすれば (き).
+  if (next === 'さ')
+    return after === 'せ' ? 'こ' : after === 'え' ? 'き' : undefined
+  return KURU_STEMS.find(([followers]) => followers.includes(next))?.[1]
+}
+
+/**
  * The leading kanji's reading, taken from the best-matching dictionary word.
  *
  * "Best" is the longest shared prefix. A word that agrees with the text for
@@ -198,6 +272,7 @@ function readingFromNeighbours(
     let shared = 0
     while (shared < word.length && text[at + shared] === word[shared])
       shared += 1
+    shared = Math.max(shared, godanShared(text, at, word))
     if (shared <= bestShared)
       continue
 

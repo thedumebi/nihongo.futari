@@ -201,10 +201,12 @@ const JAPANESE_RUN = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3005]+/g
 const RARE_TAGS = new Set(['oK', 'iK', 'rK', 'ok', 'ik', 'rk'])
 
 /**
- * The highest level whose kanji-spelled words are also found in kana. N4
- * lessons write やる, はく and もらえる in kana, as learners meet them.
+ * The highest level whose kanji-spelled words are also found in kana (0 is
+ * N5). N4 lessons write やる, はく and もらえる in kana, as learners meet them,
+ * and N3 lessons write words whose kanji are above N3 the same way. Reading N3
+ * also gave きょう to 今日: at N4 it went to 橋 "bridge".
  */
-const KANA_READ_UP_TO = 1
+const KANA_READ_UP_TO = 2
 
 /** Particles that can join two words inside a lesson title. */
 const JOINING_PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'も', 'と'])

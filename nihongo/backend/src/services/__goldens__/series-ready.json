@@ -5,7 +5,7 @@
     "newToday": 0,
     "newLimit": 10,
     "extrasLeft": 0,
-    "newAvailable": 734,
+    "newAvailable": 823,
     "stageWait": null,
     "celebrate": null,
     "nextLesson": {
@@ -301,7 +301,7 @@
       "due": 3,
       "dueCards": 3,
       "learning": 0,
-      "newAvailable": 734,
+      "newAvailable": 823,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -822,7 +822,7 @@
       "due": 3,
       "dueCards": 3,
       "learning": 0,
-      "newAvailable": 734,
+      "newAvailable": 823,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -1487,7 +1487,7 @@
       "due": 3,
       "dueCards": 3,
       "learning": 0,
-      "newAvailable": 734,
+      "newAvailable": 823,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -2152,7 +2152,7 @@
       "due": 3,
       "dueCards": 3,
       "learning": 0,
-      "newAvailable": 734,
+      "newAvailable": 823,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -2865,7 +2865,7 @@
       "due": 3,
       "dueCards": 3,
       "learning": 0,
-      "newAvailable": 734,
+      "newAvailable": 823,
       "extrasAvailable": 0,
       "ghost": 0,
       "newToday": 0,
@@ -4213,7 +4213,7 @@
                 "title": "Leaving things out",
                 "meaningShort": "Drop what both people already understand.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
@@ -4364,7 +4364,7 @@
                 "title": "Numbers 1 to 9,999 / 何番",
                 "meaningShort": "Counting from one to nine thousand nine hundred and ninety-nine.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
@@ -4373,7 +4373,7 @@
                 "title": "〜円 / いくら",
                 "meaningShort": "Yen, and how to ask the price.",
                 "exampleCount": 4,
-                "questionCount": 10,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
@@ -7436,378 +7436,438 @@
       },
       {
         "level": "N3",
-        "total": 47,
+        "total": 137,
         "completed": 0,
         "groups": [
           {
-            "code": "expression",
-            "title": "Expressions",
-            "description": null,
+            "code": "n3-ch01",
+            "title": "Speech with the coat off",
+            "description": "You can read careful Japanese, but friends say 食べてる, 置いとく and 何だっけ, and you can't yet follow them or answer in kind.",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "beki",
-                "title": "〜べき",
-                "meaningShort": "Ought to: a moral or logical should.",
+                "slug": "teru",
+                "title": "〜てる",
+                "meaningShort": "Casual 〜ている: the い drops out.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "wake",
-                "title": "〜わけだ",
-                "meaningShort": "That explains it: no wonder.",
+                "slug": "toku",
+                "title": "〜とく",
+                "meaningShort": "Casual 〜ておく: \"do it ahead of time\".",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "wake-dewa-nai",
-                "title": "〜わけではない",
-                "meaningShort": "It's not that: a partial denial.",
+                "slug": "tatte",
+                "title": "〜たって",
+                "meaningShort": "Casual 〜ても: \"even if, no matter how\".",
                 "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mono-da",
-                "title": "〜ものだ",
-                "meaningShort": "That's how it is: a general truth, or nostalgia.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tokoro-da",
-                "title": "〜たところだ",
-                "meaningShort": "Have just this second done it.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "toori",
-                "title": "〜とおり",
-                "meaningShort": "Just as, in the way that.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "zaru-o-enai",
-                "title": "〜ざるを得ない",
-                "meaningShort": "Have no choice but to.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-chigainai",
-                "title": "〜に違いない",
-                "meaningShort": "Must be: near certainty.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "osore-ga-aru",
-                "title": "〜おそれがある",
-                "meaningShort": "There's a risk that.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kanenai",
-                "title": "〜かねない",
-                "meaningShort": "Might well, and that would be bad.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "you-ga-nai",
-                "title": "〜ようがない",
-                "meaningShort": "There's no way to.",
-                "exampleCount": 4,
-                "questionCount": 8,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "you-ni-mieru",
-                "title": "〜ように見える",
-                "meaningShort": "Looks as if.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kara-nikakete",
-                "title": "〜から〜にかけて",
-                "meaningShort": "From one point to another, roughly.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              }
-            ]
-          },
-          {
-            "code": "conjunction",
-            "title": "Joining clauses",
-            "description": null,
-            "imageUrl": null,
-            "lessons": [
-              {
-                "slug": "uchi-ni",
-                "title": "〜うちに",
-                "meaningShort": "While the chance lasts.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tabi-ni",
-                "title": "〜たびに",
-                "meaningShort": "Every time.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "to-tomo-ni",
-                "title": "〜とともに",
-                "meaningShort": "Along with, or as one thing changes so does another.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-tsurete",
-                "title": "〜につれて",
-                "meaningShort": "As one thing progresses, another follows.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-shitagatte",
-                "title": "〜にしたがって",
-                "meaningShort": "In accordance with, or as one thing changes.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kagiri",
-                "title": "〜かぎり",
-                "meaningShort": "As long as, as far as.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "dake-de-naku",
-                "title": "〜だけでなく",
-                "meaningShort": "Not only... but also.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tsutsu",
-                "title": "〜つつ",
-                "meaningShort": "While: the written ながら.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "nagara-mo",
-                "title": "〜ながらも",
-                "meaningShort": "Even while: despite.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "mono-no",
-                "title": "〜ものの",
-                "meaningShort": "Although: the expectation went unmet.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kuseni",
-                "title": "〜くせに",
-                "meaningShort": "Even though: said with contempt.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "sei-de",
-                "title": "〜せいで",
-                "meaningShort": "Because of, and it went badly.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "okage-de",
-                "title": "〜おかげで",
-                "meaningShort": "Thanks to.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "tame-cause",
-                "title": "〜ため (cause)",
-                "meaningShort": "Because, in writing.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kawari-ni",
-                "title": "〜かわりに",
-                "meaningShort": "Instead of, or in exchange for.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              }
-            ]
-          },
-          {
-            "code": "particle",
-            "title": "Particles",
-            "description": null,
-            "imageUrl": null,
-            "lessons": [
-              {
-                "slug": "ni-yotte",
-                "title": "〜によって",
-                "meaningShort": "By means of, depending on, or by (an agent).",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-taishite",
-                "title": "〜に対して",
-                "meaningShort": "Toward, or in contrast to.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-totte",
-                "title": "〜にとって",
-                "meaningShort": "For, from the standpoint of.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "sae",
-                "title": "〜さえ",
-                "meaningShort": "Even, and with ば, \"if only\".",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "koso",
-                "title": "〜こそ",
-                "meaningShort": "Precisely this one.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "hodo",
-                "title": "〜ほど",
-                "meaningShort": "To the extent that, or the more, the more.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "kurai",
-                "title": "〜くらい / 〜ぐらい",
-                "meaningShort": "About, or to the point of.",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "kke",
                 "title": "〜っけ",
-                "meaningShort": "What was it again?",
+                "meaningShort": "Asking for something you knew and have lost.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "tte-quote",
-                "title": "〜って (quotation)",
-                "meaningShort": "The casual と / という.",
+                "slug": "janai-ka",
+                "title": "〜じゃない (isn't it!)",
+                "meaningShort": "A delighted reaction: \"it is, isn't it!\"",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "n-janai",
+                "title": "〜んじゃない (I'd guess)",
+                "meaningShort": "A soft guess: \"isn't it probably...?\"",
+                "exampleCount": 4,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "nanka",
-                "title": "〜なんか / 〜なんて",
-                "meaningShort": "Things like, usually dismissive.",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "title": "〜なんか",
+                "meaningShort": "A noun said with a shrug: \"things like that\".",
+                "exampleCount": 5,
+                "questionCount": 12,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "toshite",
-                "title": "〜として",
-                "meaningShort": "As, in the capacity of.",
+                "slug": "nante",
+                "title": "〜なんて",
+                "meaningShort": "After a whole sentence: surprise or scorn at it.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mon",
+                "title": "〜もん / 〜もの",
+                "meaningShort": "A pouting reason: \"because, you see\".",
                 "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch02",
+            "title": "What people say",
+            "description": "You can quote with と, but you can't yet pass on news casually, report a request, or say what a word means.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "tte-hearsay",
+                "title": "〜って / 〜んだって (I hear)",
+                "meaningShort": "Passing on news: \"I hear that...\".",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "meirei-to-iu",
+                "title": "命令形 + と言う",
+                "meaningShort": "Reporting an order with its force kept.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iu-no-wa",
+                "title": "〜というのは",
+                "meaningShort": "Picking up a word in order to define it.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tte-topic",
+                "title": "〜って (topic)",
+                "meaningShort": "Casual topic: holding a word up to ask or talk about it.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-ieba",
+                "title": "〜といえば / 〜というと",
+                "meaningShort": "\"Speaking of...\": what a word brings to mind.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iu-koto",
+                "title": "〜ということ",
+                "meaningShort": "\"The fact that...\": a whole sentence made into a thing.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iu-koto-da",
+                "title": "〜ということだ / 〜とのことだ",
+                "meaningShort": "Reported news in messages and reports.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iwarete-iru",
+                "title": "〜と言われている",
+                "meaningShort": "\"It is said that...\": what people in general say.",
+                "exampleCount": 5,
+                "questionCount": 13,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-iu-yori",
+                "title": "〜というより",
+                "meaningShort": "\"Rather than A, B\": picking a better word.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch03",
+            "title": "Not doing, half doing, doing again",
+            "description": "You can say what you did, but not yet what you skipped, swapped, left half done or did over.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "zu",
+                "title": "〜ず",
+                "meaningShort": "Written 〜ない joined to the next clause: \"not doing, and...\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kawari-ni",
+                "title": "〜かわりに (instead of)",
+                "meaningShort": "\"Instead of\": doing one thing in place of another.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kawari-ni-exchange",
+                "title": "〜かわりに (in exchange)",
+                "meaningShort": "\"In exchange\": both things happen, one as payment for the other.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kiru",
+                "title": "〜きる",
+                "meaningShort": "\"Do it all the way\": nothing is left over.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kirenai",
+                "title": "〜きれない",
+                "meaningShort": "\"Cannot do it all\": too much to finish.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kake",
+                "title": "〜かけ",
+                "meaningShort": "\"Half done\": started and left.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "naosu",
+                "title": "〜直す",
+                "meaningShort": "\"Do it over\": again, to get it right.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "au",
+                "title": "〜合う",
+                "meaningShort": "\"Do it to each other\": both sides act.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch04",
+            "title": "Just as it was",
+            "description": "You can say something was left as it was (まま). You can't yet complain about it, or say you followed something exactly.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ppanashi",
+                "title": "〜っぱなし",
+                "meaningShort": "\"Left that way\": something stays on or open, and it should not.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "toori",
+                "title": "〜とおり",
+                "meaningShort": "\"Just as\": exactly the way something was said or shown.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch05",
+            "title": "The exact moment",
+            "description": "You have とき, but you can't yet say \"right in the middle of\", \"the instant that\" or \"every single time\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "saichuu",
+                "title": "〜最中に",
+                "meaningShort": "\"Right in the middle of\": something breaks in at the worst moment.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tokoro-ni",
+                "title": "〜ところに / 〜ところへ",
+                "meaningShort": "\"Just as I was about to\": someone or something arrives at that point.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-tokoro-result",
+                "title": "〜たところ (when I did, I found)",
+                "meaningShort": "\"When I did, I found\": the result of trying something, reported.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-totan",
+                "title": "〜たとたん",
+                "meaningShort": "\"The instant that\": one thing happens, and a surprise follows at once.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tabi-ni",
+                "title": "〜たびに",
+                "meaningShort": "\"Every time\": it happens on each occasion, without fail.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch06",
+            "title": "Windows and spans",
+            "description": "You can say \"while\" and \"after\", but not yet \"before the chance goes\", \"ever since\" or \"every other day\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "uchi-ni",
+                "title": "〜うちに",
+                "meaningShort": "\"While you still can\": a window of time that will close.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nai-uchi-ni",
+                "title": "〜ないうちに",
+                "meaningShort": "\"Before it changes\": do it before something happens.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "uchi-ni-change",
+                "title": "〜ているうちに",
+                "meaningShort": "\"As time goes on\": a change creeps up while something continues.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-hajimete",
+                "title": "〜てはじめて",
+                "meaningShort": "\"Only after, and not before\": you understood only once it happened.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-irai",
+                "title": "〜て以来",
+                "meaningShort": "\"Ever since\": from one event right up to now, without a break.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "buri",
+                "title": "〜ぶり (after a gap of)",
+                "meaningShort": "\"For the first time in\": the length of a gap that has just ended.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-kara-de-nai-to",
+                "title": "〜てからでないと",
+                "meaningShort": "\"Not until that is done\": a step that must come first.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-nikakete",
+                "title": "〜から〜にかけて",
+                "meaningShort": "\"Somewhere from ... to ...\": a stretch with blurred edges.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "goto-ni",
+                "title": "〜ごとに",
+                "meaningShort": "\"At each one\": it comes round regularly, like clockwork.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "oki-ni",
+                "title": "〜おきに",
+                "meaningShort": "\"Every other\": counts the ones you skip in between.",
+                "exampleCount": 3,
                 "questionCount": 9,
                 "status": "not-started",
                 "score": null
@@ -7815,80 +7875,974 @@
             ]
           },
           {
-            "code": "auxiliary",
-            "title": "Verb and adjective endings",
-            "description": null,
+            "code": "n3-ch07",
+            "title": "Standing decisions",
+            "description": "You can say you decided, or that it was decided for you. You can't yet say it is your own rule, or the rule of the place.",
             "imageUrl": null,
             "lessons": [
               {
-                "slug": "gachi",
-                "title": "〜がち",
-                "meaningShort": "Tends to, and not in a good way.",
+                "slug": "koto-ni-shite-iru",
+                "title": "〜ことにしている",
+                "meaningShort": "\"I make it a rule to\": your own standing decision.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "koto-ni-natte-iru",
+                "title": "〜ことになっている",
+                "meaningShort": "\"It is the rule that\": an arrangement or rule that stands.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch08",
+            "title": "What one ought to do",
+            "description": "You can say \"must\" and \"may\". You can't yet say what is right, give a word of advice, wave a worry away, or say how the world works.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "beki",
+                "title": "〜べき",
+                "meaningShort": "\"Ought to\": the right thing, in the speaker's judgement.",
+                "exampleCount": 5,
+                "questionCount": 14,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "koto-da",
+                "title": "〜ことだ (advice)",
+                "meaningShort": "\"What you should do is\": a tip from someone who knows.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "koto-wa-nai",
+                "title": "〜ことはない",
+                "meaningShort": "\"There is no need to\": waves a worry or a duty away.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "te-mo-kamawanai",
+                "title": "〜てもかまわない",
+                "meaningShort": "\"I do not mind if\": a warm, slightly formal permission.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mono-da",
+                "title": "〜ものだ (how things are)",
+                "meaningShort": "\"That is how it is\": a general truth that everyone knows.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-mono-da",
+                "title": "〜たものだ (used to)",
+                "meaningShort": "\"Used to do\": a fond memory of something done again and again.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch09",
+            "title": "Hopes and advice",
+            "description": "You can hope with といい. You can't yet say what you would advise, pray for something, or say someone will not even try.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "tara-ii",
+                "title": "〜たらいい / 〜ばいい",
+                "meaningShort": "\"You could…\": advice, or a request for it.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "you-ni-wish",
+                "title": "〜ますように",
+                "meaningShort": "\"May it happen\": a prayer or wish.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "you-to-shinai",
+                "title": "〜ようとしない",
+                "meaningShort": "\"Will not even try to\": someone makes no move.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch10",
+            "title": "Not as planned",
+            "description": "You can't yet talk about what should have happened and did not.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "noni-regret",
+                "title": "〜のに (if only)",
+                "meaningShort": "\"If only…\": a regret, with the rest left unsaid.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "beki-datta",
+                "title": "〜べきだった",
+                "meaningShort": "\"Should have done\": what would have been right.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hazu-datta",
+                "title": "〜はずだった",
+                "meaningShort": "\"Was supposed to\": what you expected and did not get.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tsumori-datta",
+                "title": "〜つもりだった",
+                "meaningShort": "\"I meant to\": a plan that did not come off.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ta-tsumori",
+                "title": "〜たつもり",
+                "meaningShort": "\"I thought I had\": what you believe you did.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tokoro-datta",
+                "title": "〜ところだった",
+                "meaningShort": "\"Nearly did\": a near miss.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch11",
+            "title": "Reasoning it out",
+            "description": "You can't yet say \"so that's why\", \"it's not that\", or \"I can't very well\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "wake",
+                "title": "〜わけだ",
+                "meaningShort": "\"So that is why\": the penny drops.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wake-dewa-nai",
+                "title": "〜わけではない",
+                "meaningShort": "\"It is not that…\": denying the conclusion.",
+                "exampleCount": 5,
+                "questionCount": 14,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nai-koto-wa-nai",
+                "title": "〜ないことはない",
+                "meaningShort": "\"It is not that I can't\": a grudging yes.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wake-ni-wa-ikanai",
+                "title": "〜わけにはいかない",
+                "meaningShort": "\"I can't very well\": able, but it would not be right.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "nai-wake-ni-wa-ikanai",
+                "title": "〜ないわけにはいかない",
+                "meaningShort": "\"I can't very well not\": there is no way out of it.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "shika-nai-verb",
+                "title": "〜しかない (no choice but)",
+                "meaningShort": "\"There is nothing to do but…\": the one way left.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch12",
+            "title": "How sure are you",
+            "description": "You have \"maybe\", \"should be\" and \"no way\". You can't yet say \"it makes no sense that\", \"it must be\" or wonder on paper.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "wake-ga-nai",
+                "title": "〜わけがない",
+                "meaningShort": "\"There is no way that\": it makes no sense.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-chigainai",
+                "title": "〜に違いない",
+                "meaningShort": "\"It must be\": there is no mistaking it.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-kimatte-iru",
+                "title": "〜に決まっている",
+                "meaningShort": "\"Of course it is\": no need to argue.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "darou-ka",
+                "title": "〜だろうか",
+                "meaningShort": "\"I wonder\": a question put on paper.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "no-dewa-nai-ka",
+                "title": "〜のではないか",
+                "meaningShort": "\"Isn't it that…\": a careful guess on paper.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-omowareru",
+                "title": "〜と思われる",
+                "meaningShort": "\"It seems that\": the thought comes of its own accord.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch13",
+            "title": "Seeming and pretending",
+            "description": "You can say \"it seems\". You can't yet say what you sense, how something looks to the eye, or that someone is faking it.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ki-ga-suru",
+                "title": "〜気がする",
+                "meaningShort": "I have a feeling that...",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "you-ni-mieru",
+                "title": "〜ように見える",
+                "meaningShort": "It looks as if... (by appearance only).",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "marude-you",
+                "title": "まるで〜よう",
+                "meaningShort": "Just like... (a comparison, not a guess).",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "furi-wo-suru",
+                "title": "〜ふりをする",
+                "meaningShort": "To pretend to, to act as if.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch14",
+            "title": "Endings that make new words",
+            "description": "You can describe with adjectives. You can't yet build \"pain\", \"childish\", \"tends to\" or \"for children\" out of words you know.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "mi",
+                "title": "〜み",
+                "meaningShort": "The quality of an adjective, felt as a thing.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "teki",
+                "title": "〜的",
+                "meaningShort": "Of that kind, in the manner of.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "rashii-typical",
+                "title": "〜らしい (typical of)",
+                "meaningShort": "Just what a... should be.",
+                "exampleCount": 4,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "ppoi",
                 "title": "〜っぽい",
-                "meaningShort": "-ish, has a whiff of.",
+                "meaningShort": "Having a touch of; inclined to.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "darake",
-                "title": "〜だらけ",
-                "meaningShort": "Covered in, full of.",
+                "slug": "gachi",
+                "title": "〜がち",
+                "meaningShort": "Tends to, is apt to (and it is a pity).",
                 "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "muke-muki",
-                "title": "〜向け / 〜向き",
-                "meaningShort": "Aimed at / suited to.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "chuu",
-                "title": "〜中",
-                "meaningShort": "In the middle of.",
-                "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
                 "slug": "gimi",
                 "title": "〜気味",
-                "meaningShort": "A touch of, slightly.",
+                "meaningShort": "A slight touch of, a hint of.",
                 "exampleCount": 4,
-                "questionCount": 9,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "kake",
-                "title": "〜かけ",
-                "meaningShort": "Half-done, left partway.",
+                "slug": "darake",
+                "title": "〜だらけ",
+                "meaningShort": "Full of, covered in (and it is a mess).",
                 "exampleCount": 4,
-                "questionCount": 8,
+                "questionCount": 11,
                 "status": "not-started",
                 "score": null
               },
               {
-                "slug": "gatai",
-                "title": "〜がたい",
-                "meaningShort": "Hard to bring oneself to.",
+                "slug": "you-ga-nai",
+                "title": "〜ようがない",
+                "meaningShort": "There is no way to; cannot possibly.",
                 "exampleCount": 4,
-                "questionCount": 6,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "muke",
+                "title": "〜向け",
+                "meaningShort": "Made for, aimed at (a group).",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "muki",
+                "title": "〜向き",
+                "meaningShort": "Suited to (as it happens).",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch15",
+            "title": "How much",
+            "description": "You can say \"about an hour\" and \"not as big as\". You can't yet say \"so tired I could cry\", \"nothing is as big as\" or \"the more, the more\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "kurai",
+                "title": "〜くらい (to the point of)",
+                "meaningShort": "So much that, to the point of.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kurai-light",
+                "title": "〜くらい (at least)",
+                "meaningShort": "A small thing like, at least.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hodo",
+                "title": "〜ほど (to the extent)",
+                "meaningShort": "To the extent that, so much that.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "hodo-wa-nai",
+                "title": "〜ほど〜はない",
+                "meaningShort": "There is nothing as ... as.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ba-hodo",
+                "title": "〜ば〜ほど",
+                "meaningShort": "The more... the more...",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dake-max",
+                "title": "〜だけ (as much as)",
+                "meaningShort": "As much as, all that.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wari-ni",
+                "title": "〜わりに",
+                "meaningShort": "Considering, in spite of being.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-shite-wa",
+                "title": "〜にしては",
+                "meaningShort": "For (someone or something that is...).",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch16",
+            "title": "Changing in step",
+            "description": "You can say something changed. You can't yet say two things change together, or that one keeps going the same way.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ni-tsurete",
+                "title": "〜につれて",
+                "meaningShort": "\"As A changes, B changes\": two slow changes moving together.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-shitagatte",
+                "title": "〜にしたがって",
+                "meaningShort": "\"As A changes, B changes\", or \"in line with\" a rule or an order.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-tomo-ni-with",
+                "title": "〜とともに (together with)",
+                "meaningShort": "\"Together with\": と一緒に as it is written.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-tomo-ni",
+                "title": "〜とともに (as one changes)",
+                "meaningShort": "\"As A changes, B changes\": two changes that move as one.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ippou-da",
+                "title": "〜一方だ",
+                "meaningShort": "\"Only getting more and more so\": a change going one way only.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch17",
+            "title": "Spotlights",
+            "description": "も, は and だけ can mark a word. You can't yet say \"even\", \"this of all things\" or \"not only\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "sae",
+                "title": "〜さえ (even)",
+                "meaningShort": "\"Even\": the extreme case, the last one you would expect.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sae-ba",
+                "title": "〜さえ〜ば",
+                "meaningShort": "\"As long as there is just this\": the one thing needed.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "made-even",
+                "title": "〜まで (even)",
+                "meaningShort": "\"Even\": the list runs as far as this unlikely one.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "koso",
+                "title": "〜こそ",
+                "meaningShort": "\"This one, and no other\": it picks the very one.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-koso",
+                "title": "〜からこそ",
+                "meaningShort": "\"Precisely because\": this reason, and no other.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "dake-de-naku",
+                "title": "〜だけでなく",
+                "meaningShort": "\"Not only\": it does not stop at one.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "wa-mochiron",
+                "title": "〜はもちろん",
+                "meaningShort": "\"Needless to say\": the first item goes without saying.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mo-ba-mo",
+                "title": "〜も〜ば〜も",
+                "meaningShort": "\"Both A, and B\": the ば means \"and what is more\".",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch18",
+            "title": "Particles built from verbs",
+            "description": "You can say \"about\" with について. You can't yet say \"for me\", \"towards\" or \"as a student\" with any precision.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ni-totte",
+                "title": "〜にとって",
+                "meaningShort": "\"For\" or \"to\": whose point of view a judgement comes from.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-taishite",
+                "title": "〜に対して (towards)",
+                "meaningShort": "\"Towards\" or \"to\": an action or attitude aimed at someone.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-taishite-contrast",
+                "title": "〜に対して (in contrast)",
+                "meaningShort": "\"Whereas\": two things held up against each other.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "toshite",
+                "title": "〜として",
+                "meaningShort": "\"As\": the role someone acts in.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-kurabete",
+                "title": "〜に比べて",
+                "meaningShort": "\"Compared with\": the full form of a comparison.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-oite",
+                "title": "〜において",
+                "meaningShort": "\"In\" or \"at\": で for a place, a field or an era, in formal writing.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "compound-particle-no",
+                "title": "〜についての / 〜に対する / 〜としての",
+                "meaningShort": "The phrases of this chapter, attached to a noun.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch19",
+            "title": "によって: one phrase, four jobs",
+            "description": "You keep meeting によって in writing and it never seems to mean the same thing twice.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "ni-yotte-means",
+                "title": "〜によって (by means of)",
+                "meaningShort": "\"By means of\": で for a method, in formal writing.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-yotte-cause",
+                "title": "〜によって (owing to)",
+                "meaningShort": "\"Owing to\": で for a cause, in formal writing. Before a noun it becomes による.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-yotte-agent",
+                "title": "〜によって (by, in a passive)",
+                "meaningShort": "\"By\": the doer of a passive, when the thing was made, written, built or discovered.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ni-yotte-depending",
+                "title": "〜によって (depending on)",
+                "meaningShort": "\"Depending on\": the answer varies with the noun.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch20",
+            "title": "Reasons with feeling",
+            "description": "から and ので give a reason. You can't yet thank someone for a result, or blame them for it.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "okage-de",
+                "title": "〜おかげで",
+                "meaningShort": "\"Thanks to\": a cause you are grateful for.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sei-de",
+                "title": "〜せいで",
+                "meaningShort": "\"Because of\": a cause you blame.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sei-ka",
+                "title": "〜せいか",
+                "meaningShort": "\"Perhaps because\": a cause you only suspect.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kara-da",
+                "title": "〜のは〜からだ",
+                "meaningShort": "\"The reason I do it is that...\": the result first, the reason at the end.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch21",
+            "title": "Even so",
+            "description": "You have \"but\" and \"even if\". You can't yet say \"though he of all people\", \"however much\" or \"even supposing\".",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "kuseni",
+                "title": "〜くせに",
+                "meaningShort": "\"Even though\": のに with scorn, aimed at a person.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "ikura-temo",
+                "title": "いくら〜ても / どんなに〜ても",
+                "meaningShort": "\"No matter how much\": ても stretched to any amount.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tatoe-temo",
+                "title": "たとえ〜ても",
+                "meaningShort": "\"Even if\": the case is only imagined, and the speaker's mind is made up.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "to-shitemo",
+                "title": "〜としても",
+                "meaningShort": "\"Even supposing\": a plain form of any kind, past included.",
+                "exampleCount": 5,
+                "questionCount": 13,
+                "status": "not-started",
+                "score": null
+              }
+            ]
+          },
+          {
+            "code": "n3-ch22",
+            "title": "Signposts",
+            "description": "Your sentences are fine one at a time. You can't yet lead a listener from one to the next, or warn them what kind of ending is coming.",
+            "imageUrl": null,
+            "lessons": [
+              {
+                "slug": "sono-ue",
+                "title": "そのうえ",
+                "meaningShort": "\"On top of that\": それに with more weight.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "suruto",
+                "title": "すると",
+                "meaningShort": "\"And then\": the と of \"when I did, I found\", turned into a word that opens the next sentence.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tokoro-ga",
+                "title": "ところが",
+                "meaningShort": "\"But, to my surprise\": が as the start of a new sentence.",
+                "exampleCount": 5,
+                "questionCount": 12,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tokoro-de",
+                "title": "ところで",
+                "meaningShort": "\"By the way\": a turn away from what was just said.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "soredemo",
+                "title": "それでも",
+                "meaningShort": "\"Even so\": ても at the start of the next sentence.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "tsumari",
+                "title": "つまり",
+                "meaningShort": "\"In other words\": announces a summing up.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "shitagatte",
+                "title": "したがって",
+                "meaningShort": "\"Therefore\": a result that follows from what was just said. Formal writing.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "datte",
+                "title": "だって",
+                "meaningShort": "\"But, you see\": the start of an excuse.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "sekkaku",
+                "title": "せっかく",
+                "meaningShort": "\"After all that effort\": warns early that something good is about to be wasted.",
+                "exampleCount": 4,
+                "questionCount": 10,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "kesshite",
+                "title": "決して〜ない",
+                "meaningShort": "\"Never, ever\": a firm promise or belief. Needs a negative.",
+                "exampleCount": 4,
+                "questionCount": 11,
+                "status": "not-started",
+                "score": null
+              },
+              {
+                "slug": "mettani",
+                "title": "めったに〜ない",
+                "meaningShort": "\"Hardly ever\": a negative that stands for \"very rarely\".",
+                "exampleCount": 4,
+                "questionCount": 10,
                 "status": "not-started",
                 "score": null
               }
@@ -8432,7 +9386,7 @@
       },
       {
         "level": "N1",
-        "total": 55,
+        "total": 54,
         "completed": 0,
         "groups": [
           {
@@ -8884,15 +9838,6 @@
                 "slug": "dano",
                 "title": "〜だの〜だの",
                 "meaningShort": "This and that, with irritation.",
-                "exampleCount": 4,
-                "questionCount": 9,
-                "status": "not-started",
-                "score": null
-              },
-              {
-                "slug": "ni-oite",
-                "title": "〜において",
-                "meaningShort": "In, at: formally.",
                 "exampleCount": 4,
                 "questionCount": 9,
                 "status": "not-started",
@@ -14891,10 +15836,10 @@
         "kind": null,
         "unit": null,
         "imageUrl": null,
-        "total": 33346,
+        "total": 33435,
         "due": 3,
         "learning": 0,
-        "unseen": 1213,
+        "unseen": 1302,
         "locked": 32126
       },
       {
@@ -14919,10 +15864,10 @@
         "kind": "grammar",
         "unit": null,
         "imageUrl": null,
-        "total": 489,
+        "total": 578,
         "due": 0,
         "learning": 0,
-        "unseen": 489,
+        "unseen": 578,
         "locked": 0
       },
       {
@@ -15080,6 +16025,20 @@
         "locked": 123
       },
       {
+        "id": "unit:n3-ch01",
+        "group": "scenario",
+        "label": "Speech with the coat off",
+        "description": "You can read careful Japanese, but friends say 食べてる, 置いとく and 何だっけ, and you can't yet follow them or answer in kind.",
+        "kind": null,
+        "unit": "n3-ch01",
+        "imageUrl": null,
+        "total": 9,
+        "due": 0,
+        "learning": 0,
+        "unseen": 9,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch01",
         "group": "scenario",
         "label": "What you can do",
@@ -15105,6 +16064,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 5,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch02",
+        "group": "scenario",
+        "label": "What people say",
+        "description": "You can quote with と, but you can't yet pass on news casually, report a request, or say what a word means.",
+        "kind": null,
+        "unit": "n3-ch02",
+        "imageUrl": null,
+        "total": 9,
+        "due": 0,
+        "learning": 0,
+        "unseen": 9,
         "locked": 0
       },
       {
@@ -15136,6 +16109,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch03",
+        "group": "scenario",
+        "label": "Not doing, half doing, doing again",
+        "description": "You can say what you did, but not yet what you skipped, swapped, left half done or did over.",
+        "kind": null,
+        "unit": "n3-ch03",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch03",
         "group": "scenario",
         "label": "Making it so",
@@ -15161,6 +16148,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 13,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch04",
+        "group": "scenario",
+        "label": "Just as it was",
+        "description": "You can say something was left as it was (まま). You can't yet complain about it, or say you followed something exactly.",
+        "kind": null,
+        "unit": "n3-ch04",
+        "imageUrl": null,
+        "total": 2,
+        "due": 0,
+        "learning": 0,
+        "unseen": 2,
         "locked": 0
       },
       {
@@ -15192,6 +16193,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch05",
+        "group": "scenario",
+        "label": "The exact moment",
+        "description": "You have とき, but you can't yet say \"right in the middle of\", \"the instant that\" or \"every single time\".",
+        "kind": null,
+        "unit": "n3-ch05",
+        "imageUrl": null,
+        "total": 5,
+        "due": 0,
+        "learning": 0,
+        "unseen": 5,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch05",
         "group": "scenario",
         "label": "Plans and attempts",
@@ -15217,6 +16232,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 15,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch06",
+        "group": "scenario",
+        "label": "Windows and spans",
+        "description": "You can say \"while\" and \"after\", but not yet \"before the chance goes\", \"ever since\" or \"every other day\".",
+        "kind": null,
+        "unit": "n3-ch06",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
         "locked": 0
       },
       {
@@ -15248,6 +16277,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch07",
+        "group": "scenario",
+        "label": "Standing decisions",
+        "description": "You can say you decided, or that it was decided for you. You can't yet say it is your own rule, or the rule of the place.",
+        "kind": null,
+        "unit": "n3-ch07",
+        "imageUrl": null,
+        "total": 2,
+        "due": 0,
+        "learning": 0,
+        "unseen": 2,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch07",
         "group": "scenario",
         "label": "Looks, sounds, seems",
@@ -15268,6 +16311,20 @@
         "description": "は sets a topic, but you can't yet pick one thing out, or say what you like, are good at, or want.",
         "kind": null,
         "unit": "n5-ch07",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch08",
+        "group": "scenario",
+        "label": "What one ought to do",
+        "description": "You can say \"must\" and \"may\". You can't yet say what is right, give a word of advice, wave a worry away, or say how the world works.",
+        "kind": null,
+        "unit": "n3-ch08",
         "imageUrl": null,
         "total": 6,
         "due": 0,
@@ -15304,6 +16361,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch09",
+        "group": "scenario",
+        "label": "Hopes and advice",
+        "description": "You can hope with といい. You can't yet say what you would advise, pray for something, or say someone will not even try.",
+        "kind": null,
+        "unit": "n3-ch09",
+        "imageUrl": null,
+        "total": 3,
+        "due": 0,
+        "learning": 0,
+        "unseen": 3,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch09",
         "group": "scenario",
         "label": "Giving and receiving",
@@ -15329,6 +16400,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch10",
+        "group": "scenario",
+        "label": "Not as planned",
+        "description": "You can't yet talk about what should have happened and did not.",
+        "kind": null,
+        "unit": "n3-ch10",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
         "locked": 0
       },
       {
@@ -15360,6 +16445,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch11",
+        "group": "scenario",
+        "label": "Reasoning it out",
+        "description": "You can't yet say \"so that's why\", \"it's not that\", or \"I can't very well\".",
+        "kind": null,
+        "unit": "n3-ch11",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch11",
         "group": "scenario",
         "label": "Happening and doing",
@@ -15385,6 +16484,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 10,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch12",
+        "group": "scenario",
+        "label": "How sure are you",
+        "description": "You have \"maybe\", \"should be\" and \"no way\". You can't yet say \"it makes no sense that\", \"it must be\" or wonder on paper.",
+        "kind": null,
+        "unit": "n3-ch12",
+        "imageUrl": null,
+        "total": 6,
+        "due": 0,
+        "learning": 0,
+        "unseen": 6,
         "locked": 0
       },
       {
@@ -15416,6 +16529,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch13",
+        "group": "scenario",
+        "label": "Seeming and pretending",
+        "description": "You can say \"it seems\". You can't yet say what you sense, how something looks to the eye, or that someone is faking it.",
+        "kind": null,
+        "unit": "n3-ch13",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch13",
         "group": "scenario",
         "label": "Even if, even though",
@@ -15441,6 +16568,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 14,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch14",
+        "group": "scenario",
+        "label": "Endings that make new words",
+        "description": "You can describe with adjectives. You can't yet build \"pain\", \"childish\", \"tends to\" or \"for children\" out of words you know.",
+        "kind": null,
+        "unit": "n3-ch14",
+        "imageUrl": null,
+        "total": 10,
+        "due": 0,
+        "learning": 0,
+        "unseen": 10,
         "locked": 0
       },
       {
@@ -15472,6 +16613,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch15",
+        "group": "scenario",
+        "label": "How much",
+        "description": "You can say \"about an hour\" and \"not as big as\". You can't yet say \"so tired I could cry\", \"nothing is as big as\" or \"the more, the more\".",
+        "kind": null,
+        "unit": "n3-ch15",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch15",
         "group": "scenario",
         "label": "Purpose",
@@ -15497,6 +16652,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 3,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch16",
+        "group": "scenario",
+        "label": "Changing in step",
+        "description": "You can say something changed. You can't yet say two things change together, or that one keeps going the same way.",
+        "kind": null,
+        "unit": "n3-ch16",
+        "imageUrl": null,
+        "total": 5,
+        "due": 0,
+        "learning": 0,
+        "unseen": 5,
         "locked": 0
       },
       {
@@ -15528,6 +16697,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch17",
+        "group": "scenario",
+        "label": "Spotlights",
+        "description": "も, は and だけ can mark a word. You can't yet say \"even\", \"this of all things\" or \"not only\".",
+        "kind": null,
+        "unit": "n3-ch17",
+        "imageUrl": null,
+        "total": 8,
+        "due": 0,
+        "learning": 0,
+        "unseen": 8,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch17",
         "group": "scenario",
         "label": "Where you are in an action",
@@ -15556,6 +16739,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch18",
+        "group": "scenario",
+        "label": "Particles built from verbs",
+        "description": "You can say \"about\" with について. You can't yet say \"for me\", \"towards\" or \"as a student\" with any precision.",
+        "kind": null,
+        "unit": "n3-ch18",
+        "imageUrl": null,
+        "total": 7,
+        "due": 0,
+        "learning": 0,
+        "unseen": 7,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch18",
         "group": "scenario",
         "label": "Duty and orders",
@@ -15576,6 +16773,20 @@
         "description": "ます covers habits and the future. You can't yet say what is happening right now, or what state something is in.",
         "kind": null,
         "unit": "n5-ch18",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch19",
+        "group": "scenario",
+        "label": "によって: one phrase, four jobs",
+        "description": "You keep meeting によって in writing and it never seems to mean the same thing twice.",
+        "kind": null,
+        "unit": "n3-ch19",
         "imageUrl": null,
         "total": 4,
         "due": 0,
@@ -15612,6 +16823,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch20",
+        "group": "scenario",
+        "label": "Reasons with feeling",
+        "description": "から and ので give a reason. You can't yet thank someone for a result, or blame them for it.",
+        "kind": null,
+        "unit": "n3-ch20",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch20",
         "group": "scenario",
         "label": "Passive",
@@ -15640,6 +16865,20 @@
         "locked": 0
       },
       {
+        "id": "unit:n3-ch21",
+        "group": "scenario",
+        "label": "Even so",
+        "description": "You have \"but\" and \"even if\". You can't yet say \"though he of all people\", \"however much\" or \"even supposing\".",
+        "kind": null,
+        "unit": "n3-ch21",
+        "imageUrl": null,
+        "total": 4,
+        "due": 0,
+        "learning": 0,
+        "unseen": 4,
+        "locked": 0
+      },
+      {
         "id": "unit:n4-ch21",
         "group": "scenario",
         "label": "Causative",
@@ -15665,6 +16904,20 @@
         "due": 0,
         "learning": 0,
         "unseen": 7,
+        "locked": 0
+      },
+      {
+        "id": "unit:n3-ch22",
+        "group": "scenario",
+        "label": "Signposts",
+        "description": "Your sentences are fine one at a time. You can't yet lead a listener from one to the next, or warn them what kind of ending is coming.",
+        "kind": null,
+        "unit": "n3-ch22",
+        "imageUrl": null,
+        "total": 11,
+        "due": 0,
+        "learning": 0,
+        "unseen": 11,
         "locked": 0
       },
       {
@@ -16243,7 +17496,7 @@
       "extrasLeft": 20
     },
     "extrasLeft": 0,
-    "newAvailable": 734,
+    "newAvailable": 823,
     "stageWait": null
   },
   "stageProgress": [

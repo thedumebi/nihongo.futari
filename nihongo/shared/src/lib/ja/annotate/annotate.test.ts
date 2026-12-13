@@ -113,3 +113,51 @@ describe('annotate inflection fallback', () => {
     expect(annotate('食', lex)[0]!.r).toBe('く')
   })
 })
+
+describe('annotate godan inflections', () => {
+  // 降 reads お in 降りる, 降ろす and 降り口, ふ only in 降る: the tally picks
+  // お, and 降った read おった.
+  const lex = buildLexicon([
+    ['降りる', 'おりる'],
+    ['降ろす', 'おろす'],
+    ['降り口', 'おりぐち'],
+    ['降る', 'ふる'],
+    ['食う', 'くう'],
+    ['食べる', 'たべる']
+  ])
+
+  it('reads a godan verb by its stem and the kana its ending becomes', () => {
+    expect(annotate('降った', lex)[0]).toEqual({ t: '降', r: 'ふ' })
+    expect(annotate('降らない', lex)[0]).toEqual({ t: '降', r: 'ふ' })
+  })
+
+  it('keeps the other verb where its own stem is written', () => {
+    expect(annotate('降りて', lex)[0]).toEqual({ t: '降', r: 'お' })
+  })
+
+  it('does not take a kana the ending cannot become', () => {
+    // う never becomes べ, so 食べて still goes to 食べる.
+    expect(annotate('食べて', lex)[0]).toEqual({ t: '食', r: 'た' })
+  })
+})
+
+describe('annotate 来る', () => {
+  const lex = buildLexicon([['来る', 'くる'], ['来年', 'らいねん'], ['来', 'らい']])
+
+  it('reads each stem of the irregular verb by the kana after it', () => {
+    const first = (text: string) => annotate(text, lex)[0]!.r
+    expect(['来ない', '来られる', '来れる', '来させる', '来ます', '来て', '来さえ', '来る', '来れば'].map(first))
+      .toEqual(['こ', 'こ', 'こ', 'こ', 'き', 'き', 'き', 'く', 'く'])
+  })
+
+  it('does not read the tail of a compound as the verb', () => {
+    // 本来 is not in this lexicon: 来 stays with the tally, never こ.
+    expect(annotate('本来なら', lex)[1]).toEqual({ t: '来', r: 'らい' })
+    // A word before the verb is fine where the stem is き.
+    expect(annotate('明日来て', lex).find(s => s.t === '来')).toEqual({ t: '来', r: 'き' })
+  })
+
+  it('leaves a compound to the dictionary', () => {
+    expect(annotate('来年', lex)).toEqual([{ t: '来年', r: 'らいねん' }])
+  })
+})
