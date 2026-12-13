@@ -11,6 +11,14 @@ async function read(line: string, reading: string) {
     .map(t => [t.t, t.w?.meanings[0] ?? null])
 }
 
+/** Each token of a line with the word it was given, as spelling and reading. */
+async function words(line: string, reading: string) {
+  const g = await glossary('ja')
+  return glossLine(line, g, reading, { regroupKana: true })
+    .filter(t => !/^[、。]$/.test(t.t))
+    .map(t => [t.t, t.w ? `${t.w.form} ${t.w.reading}` : null])
+}
+
 describe('glossLine', () => {
   it('keeps です for the copula, not a pattern column that mentions it', async () => {
     const tokens = await read('学生です。', 'がくせい です。')
@@ -72,6 +80,28 @@ describe('glossLine', () => {
   it('takes a past form with らしい whole, not as the conditional', async () => {
     const tokens = await read('ケンさんはもう来たらしい。', 'けんさん わ もう きたらしい。')
     expect(tokens.at(-1)?.[0]).toBe('来たらしい')
+  })
+
+  it('gives a spelling the entry its reading in the line says', async () => {
+    expect(await words('この人は先生です。', 'この ひと わ せんせい です。')).toEqual([
+      ['この', 'この この'],
+      ['人', '人 ひと'],
+      ['は', 'は は'],
+      ['先生', '先生 せんせい'],
+      ['です', 'です です']
+    ])
+    expect((await words('来週開かれます。', 'らいしゅう ひらかれます。'))[1]).toEqual(['開かれます', '開く ひらく'])
+    expect((await words('ドアが開きます。', 'どあ が あきます。'))[2]).toEqual(['開きます', '開く あく'])
+  })
+
+  it('keeps a place name whole when its kanji have readings of their own', async () => {
+    expect((await words('京都に行く。', 'きょうと に いく。'))[0]).toEqual(['京都', '京都 きょうと'])
+    expect((await words('東京に住んでいます。', 'とうきょう に すんで います。'))[0]).toEqual(['東京', '東京 とうきょう'])
+  })
+
+  it('finds a passive written in kana', async () => {
+    const tokens = await words('わたしは友だちにたすけられました。', 'わたし わ ともだち に たすけられました。')
+    expect(tokens.at(-1)).toEqual(['たすけられました', '助ける たすける'])
   })
 
   it('keeps an N5 kana reading when an N4 word shares it', async () => {

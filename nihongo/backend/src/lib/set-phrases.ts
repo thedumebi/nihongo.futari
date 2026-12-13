@@ -160,6 +160,13 @@ const CORE: Array<[form: string, reading: string, meaning: string, pos: string]>
   // longer and still wins; the one that is not, 足りなく, is claimed for
   // 足りる in the glossary (ADVERBIAL_NEGATIVES).
   ['足', 'あし', 'foot, leg', 'noun'],
+  // Found through an entry read きがかり until the word lists placed it.
+  ['気がかり', 'きがかり', 'worry, concern (気がかりだ: be anxious about)', 'noun'],
+  // Compounds the import lacks, kept whole only because no reading of their
+  // pieces divided the author's: placed by the word lists, 都 read と and 内
+  // read うち did, and 京都 came apart as 京 | 都, 内側 as 内 | 側.
+  ['京都', 'きょうと', 'Kyoto', 'noun'],
+  ['内側', 'うちがわ', 'inside, the inner side', 'noun'],
   // N4 endings the import holds no entry for.
   ['みたい', 'みたい', 'seems like, like (casual ようだ)', 'auxiliary'],
   ['みたいな', 'みたいな', 'like (before a noun; casual ような)', 'auxiliary'],
@@ -283,7 +290,20 @@ export function kanaWords(): Array<Pick<WordGloss, 'form' | 'reading' | 'meaning
     ['ずじまい', 'ずじまい', 'ended up never (doing)', 'expression'],
     ['せざる', 'せざる', 'not doing (する + ざる, before a noun)', 'expression'],
     ['めいた', 'めいた', '-like, with a touch of (めく)', 'suffix'],
-    ['めいて', 'めいて', 'becoming -like, with a touch of (めく)', 'suffix']
+    ['めいて', 'めいて', 'becoming -like, with a touch of (めく)', 'suffix'],
+    // Grammar pieces the JLPT word lists leave to the grammar course. Each was
+    // found through some other entry that happened to share its kana and sat
+    // at a low enough level: たち through 質 "nature", どおり through a
+    // suffix entry of 通り, なり through 形 "shape". Those entries are on no
+    // list, and placed by the lists they lost the level that made them
+    // readable, so the pieces are named here, with what they mean.
+    ['たち', 'たち', 'plural for people (私たち: we; 学生たち: students)', 'suffix'],
+    ['どおり', 'どおり', 'just as, in line with (予定どおり: as planned)', 'suffix'],
+    ['がち', 'がち', 'tending to, prone to (なりがち: tends to become)', 'suffix'],
+    ['なり', 'なり', 'as soon as; in its own way; either ... or', 'particle'],
+    ['よね', 'よね', 'right?, isn\'t it? (よ + ね)', 'particle'],
+    ['ねえ', 'ねえ', 'hey; isn\'t it (drawn-out ね)', 'particle'],
+    ['つい', 'つい', 'without meaning to; just (つい今: just now)', 'adverb']
   ]
   return words.map(([form, reading, meaning, pos, claimsForm]) => ({ form, reading, meanings: [meaning], pos, claimsForm }))
 }
@@ -297,6 +317,9 @@ export function kanaVerbs(): Array<{ form: string, meaning: string, verbClass: V
     { form: 'やる', meaning: 'to give (to someone lower, a plant, an animal); to do (casual)', verbClass: 'godan' },
     { form: 'もらえる', meaning: 'can receive, could get (もらう, potential)', verbClass: 'ichidan' },
     { form: 'ほしがる', meaning: '(someone else) wants, shows they want', verbClass: 'godan' },
+    // After a stem: 帰りたがっています. Found through the entry たい until the
+    // word lists placed it, and たい is on none of them.
+    { form: 'たがる', meaning: '(someone else) wants to (stem + たがる)', verbClass: 'godan' },
     { form: 'おっしゃる', meaning: 'to say (respectful: someone else says)', verbClass: 'honorific' },
     { form: 'いらっしゃる', meaning: 'to come, go, be (respectful)', verbClass: 'honorific' },
     { form: 'なさる', meaning: 'to do (respectful)', verbClass: 'honorific' },

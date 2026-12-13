@@ -1,6 +1,6 @@
 import db from '@nihongo/shared/db'
 import { words } from '@nihongo/shared/db/schema'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 
 import type { glossary } from '../services/glossary.service.js'
 
@@ -14,7 +14,7 @@ import { readingFor } from './token-reading.js'
  * in (Particles).
  */
 
-interface Row { sentenceId: string, index: number, surface: string, reading: string | null, wordId: string | null, wordForm: string | null, charStart: number, charEnd: number, furigana: Array<{ t: string, r?: string }> }
+interface Row { sentenceId: string, index: number, surface: string, reading: string | null, wordId: string | null, wordForm: string | null, wordReading: string | null, charStart: number, charEnd: number, furigana: Array<{ t: string, r?: string }> }
 
 /**
  * Dictionary form -> word id.
@@ -32,10 +32,11 @@ export async function wordIdsByForm(): Promise<Map<string, string>> {
     .select({ id: words.id, form: words.primaryForm })
     .from(words)
     .where(and(eq(words.languageId, 'lang-ja'), eq(words.published, true)))
+    .orderBy(sql`${words.levelId} is null`, words.id)
 
-  // First wins: `words` is ordered by nothing in particular and two entries can
-  // share a spelling, but the glossary already picked ONE gloss per form, so
-  // picking one id consistently is what keeps the two agreeing.
+  // Only for a gloss that carries no entry of its own. Two entries can share a
+  // spelling, so a word a JLPT list places comes first, then the lowest id, the
+  // same order tokensSql's lookup uses.
   const map = new Map<string, string>()
   for (const r of rows) {
     if (!map.has(r.form))
@@ -66,8 +67,13 @@ export function tokenise(id: string, text: string, reading: string | null, g: Aw
       index,
       surface: token.t,
       reading,
-      wordId: token.w ? ids.get(token.w.form) ?? null : null,
-      wordForm: token.w && ids.has(token.w.form) ? token.w.form : null,
+      // The entry the glossary chose, which knows the reading: 先生 read
+      // せんせい, not the first 先生 by id, which was a Chinese loan read
+      // シーサン and took 189 lines' links. By spelling only for a gloss with no
+      // entry behind it.
+      wordId: token.w?.wordId ?? (token.w ? ids.get(token.w.form) ?? null : null),
+      wordForm: token.w && (token.w.wordId || ids.has(token.w.form)) ? token.w.form : null,
+      wordReading: token.w?.wordId ? token.w.reading : null,
       charStart,
       charEnd: cursor,
       furigana
@@ -78,6 +84,12 @@ export function tokenise(id: string, text: string, reading: string | null, g: Aw
 }
 
 const lit = (v: string) => `'${v.replace(/'/g, "''")}'`
+
+/** SQL finding a word by spelling and, where known, reading; a placed word first. */
+function wordLookup(form: string, reading: string | null): string {
+  const order = [...(reading === null ? [] : [`(primary_reading = ${lit(reading)}) desc`]), '(level_id is null)', 'id'].join(', ')
+  return `(select id from words where primary_form = ${lit(form)} and language_id = 'lang-ja' and published order by ${order} limit 1)`
+}
 
 /**
  * Idempotent SQL for these sentences' tokens, for a seed: production runs
@@ -102,7 +114,10 @@ export function tokensSql(sentenceIds: readonly string[], tokens: readonly Row[]
     // descended from the same run — and `sentence_tokens.word_id` has a real
     // foreign key, so a fresh database aborts on the first token seed rather
     // than merely mislinking. Resolving the spelling makes the seed portable.
-    + `${r.reading === null ? 'NULL' : lit(r.reading)}, ${r.wordForm === null ? 'NULL' : `(select id from words where primary_form = ${lit(r.wordForm)} and language_id = 'lang-ja' and published order by id limit 1)`}, `
+    //
+    // And by reading where the glossary knew it: a spelling alone matched
+    // whichever entry had the lowest id, and 先生 has three.
+    + `${r.reading === null ? 'NULL' : lit(r.reading)}, ${r.wordForm === null ? 'NULL' : wordLookup(r.wordForm, r.wordReading)}, `
     + `${r.charStart}, ${r.charEnd}, ${lit(JSON.stringify(r.furigana))}::jsonb)`
   ).join(',\n')};`)
   return out.join('\n')

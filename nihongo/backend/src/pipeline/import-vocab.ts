@@ -16,6 +16,7 @@ import {
 import { and, eq } from 'drizzle-orm'
 
 import { DATASETS, ensureDataset } from './fetch.js'
+import { jlptKeys, levelOf } from './lib/jlpt-match.js'
 import { loadJlptLevel } from './sources/jlpt-levels.js'
 import { frequencyRank, parseJmdict } from './sources/jmdict.js'
 import { parseKanjidic2 } from './sources/kanjidic2.js'
@@ -59,12 +60,17 @@ async function main() {
 
   const startedAt = new Date()
   console.log(`Fetching datasets for ${levelCode}…`)
-  const [jm, kd, jl] = await Promise.all([
+  const [jm, kd] = await Promise.all([
     ensureDataset(DATASETS.jmdict),
-    ensureDataset(DATASETS.kanjidic2),
-    ensureDataset(LEVEL_DATASETS[levelCode])
+    ensureDataset(DATASETS.kanjidic2)
   ])
-
+  // Every list, easiest first: a word belongs to the easiest level that names
+  // it, so importing one level has to know what the easier ones claim.
+  const ORDER = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
+  const lists = await Promise.all(ORDER.map(async (code) => {
+    const { filePath } = await ensureDataset(LEVEL_DATASETS[code])
+    return [code, jlptKeys(await loadJlptLevel(filePath))] as const
+  }))
   const [language] = await db.select({ id: languages.id }).from(languages).where(eq(languages.code, 'ja')).limit(1)
   if (!language)
     throw new Error('Japanese language row missing — run db:seed first')
@@ -94,34 +100,27 @@ async function main() {
     startedAt
   }).returning({ id: importRuns.id })
 
-  // ---- 1. Which words are at this level? ------------------------------------
-  const n5 = await loadJlptLevel(jl.filePath)
-  const wanted = new Map<string, { expression: string, reading: string }>()
-  for (const e of n5) {
-    wanted.set(`${e.expression}|${e.reading}`, e)
-    // Some list entries are kana-only where JMdict has a kanji spelling, and
-    // vice versa. Index both so the match below is forgiving.
-    wanted.set(`${e.expression}|`, e)
-    wanted.set(`|${e.reading}`, e)
-  }
-  console.log(`${levelCode} list: ${n5.length} entries`)
-
-  // ---- 2. Pull those entries out of JMdict ----------------------------------
+  // ---- 1. Which entries are at this level? ----------------------------------
+  // The easiest level whose list names the entry by spelling AND reading
+  // (lib/jlpt-match). An entry an easier list names is that level's, so a
+  // word on two lists lands on the easier one whichever is imported last.
   type Entry = Parameters<Parameters<typeof parseJmdict>[1]>[0]
   const keep: Entry[] = []
 
   const total = await parseJmdict(jm.filePath, (entry) => {
-    const forms = entry.kanji.map(k => k.form)
-    const reads = entry.readings.map(r => r.form)
-    const hit = forms.some(f => reads.some(r => wanted.has(`${f}|${r}`)))
-      || forms.some(f => wanted.has(`${f}|`))
-      || (forms.length === 0 && reads.some(r => wanted.has(`|${r}`)))
-    if (hit)
+    const level = levelOf(lists, {
+      kanji: entry.kanji.map(k => k.form),
+      readings: entry.readings.map(r => r.form),
+      kanaSpellings: entry.readings.filter(r => r.common).map(r => r.form),
+      usuallyKana: entry.senses.some(s => s.misc.includes('uk')),
+      primary: pickPrimaryForm(entry)
+    })
+    if (level === levelCode)
       keep.push(entry)
   })
   console.log(`JMdict: scanned ${total} entries, matched ${keep.length}`)
 
-  // ---- 3. Write words -------------------------------------------------------
+  // ---- 2. Write words -------------------------------------------------------
   let inserted = 0
   const kanjiChars = new Set<string>()
 

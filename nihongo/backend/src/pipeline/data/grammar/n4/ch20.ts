@@ -31,7 +31,7 @@ You can now tell what happened to you, or to anyone, as the one on the receiving
       ],
       examples: [
         { t: 'わたしは毎朝、母に起こされます。', r: 'わたし わ まいあさ、 はは に おこされます。', e: 'My mother wakes me every morning.' },
-        { t: 'わたしは友だちに助けられました。', r: 'わたし わ ともだち に たすけられました。', e: 'I was helped by a friend.' },
+        { t: 'わたしは友だちにたすけられました。', r: 'わたし わ ともだち に たすけられました。', e: 'I was helped by a friend.' },
         { t: 'マリアは先生に名前を聞かれました。', r: 'まりあ わ せんせい に なまえ お きかれました。', e: 'Maria was asked her name by the teacher.' },
         { t: 'ケンは先生に「静かにしてください」と言われました。', r: 'けん わ せんせい に 「 しずか に して ください 」 と いわれました。', e: 'Ken was told by the teacher to be quiet.' }
       ],

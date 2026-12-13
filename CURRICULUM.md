@@ -431,6 +431,28 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 - [ ] Owner approves in the review queue
 - [x] Deployed (65545f1), audio recorded (816 new sentence clips, seed 214), checked at 390px
 
+## Word levels and links (after N1)
+
+- [x] 足 "foot" (7b79388, seeds 215, 216).
+- [x] The vocabulary import matched a JLPT list line by spelling alone and
+  kept the last list's level. Now lib/jlpt-match: spelling AND reading, the
+  easiest list wins, kana-only list lines reach a usually-kana entry. Seed
+  217 (`seed:word-levels`) re-levels 8,340 words: 1,268 move, unlisted
+  homographs (西 シャー, 下 げ) lose their level and their study item leaves
+  the queue; the dictionary entries stay. No prod card was on any of them.
+- [x] Glossary picks a homograph by the line's reading (人 ひと, not じん;
+  開かれます ひらく), particles and suffixes off every list keep their
+  gloss, kana passives (たすけられました) are found, 京都 and 内側 hand-listed.
+- [x] Seed 218: N4 passive example in kana (助 is N3), quiz rebuilt. Needs
+  one new clip: the old recording is of the kanji text.
+- [x] Seed 219 (`seed:token-links`): 2,529 stored token links moved off
+  junk entries (先生 シーサン, 私 わちき, 店 てん). Tokens now carry the
+  glossary's entry, so new seeds link by reading.
+- [ ] Owner: delete the unpublished study items of unlisted words and the 39
+  superseded grammar lessons? (no cards or logs on either in prod)
+- [ ] Owner: ~500 list words were never imported (あそこ, いつ, コーヒー).
+  Adding them is a curriculum change.
+
 ## Log
 
 - 2026-12-10: Audit done. Five Fable agents drafting the level spines in

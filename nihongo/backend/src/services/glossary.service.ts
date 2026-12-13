@@ -3,7 +3,7 @@ import type { GlossedToken, WordGloss } from '@nihongo/shared/types'
 
 import db from '@nihongo/shared/db'
 import { grammarPoints, languageLevels, languages, wordForms, words, wordSenses } from '@nihongo/shared/db/schema'
-import { buildTokenIndex, classifyVerb, conjugateAll, readLine, splitAround, toHiragana, tokenise } from '@nihongo/shared/lib'
+import { alignFurigana, buildTokenIndex, classifyVerb, conjugateAll, readLine, splitAround, toHiragana, tokenise } from '@nihongo/shared/lib'
 import { and, asc, eq } from 'drizzle-orm'
 
 import { glueAuthorWords, regroupKana } from '../lib/author-segments.js'
@@ -39,6 +39,15 @@ interface Glossary {
    * marked as one word and the dictionary cut inside.
    */
   byReading: Map<string, WordGloss>
+  /**
+   * The other words a spelling with kanji could be, in the order they lost it.
+   *
+   * `byForm` keeps one word per spelling, chosen by level, so 開く is always
+   * あく, the N5 "open (by itself)", and 会議が開かれます (ひらかれます) was
+   * glossed and read as it. Where a line carries its reading, `glossTokens`
+   * takes the first of these whose reading the line actually says.
+   */
+  others: Map<string, WordGloss[]>
 }
 
 /**
@@ -261,8 +270,44 @@ function verbExtras(forms: ReturnType<typeof conjugateAll>): string[] {
  */
 const ADVERBIAL_NEGATIVES = new Set(['足りる'])
 
+/** Parts of speech a JLPT list leaves to the grammar course: particles, auxiliaries, suffixes. */
+const GRAMMAR_POS = new Set(['prt', 'aux', 'aux-v', 'aux-adj', 'suf'])
+
 /** Whether a spelling contains any kanji at all. */
 const HAS_KANJI = /[\u3400-\u4DBF\u4E00-\u9FFF\u3005]/
+
+/** Whether a spelling contains any kana. */
+const HAS_KANA = /[\u3041-\u30FF]/
+
+/**
+ * How `surface` reads if it is `word`: each kanji run as the word's own
+ * furigana gives it, the kana as written. Undefined where the word does not
+ * cover the surface's kanji.
+ */
+const kanjiRuns = new WeakMap<WordGloss, FuriganaSegment[]>()
+
+function readAs(surface: string, word: WordGloss): string | undefined {
+  // Aligned once per word: the glossary is cached, and this runs per token.
+  let runs = kanjiRuns.get(word)
+  if (!runs) {
+    runs = alignFurigana(word.form, word.reading).segments.filter(s => s.r && HAS_KANJI.test(s.t))
+    kanjiRuns.set(word, runs)
+  }
+  let out = ''
+  for (let i = 0; i < surface.length;) {
+    const run = runs.find(s => surface.startsWith(s.t, i))
+    if (run) {
+      out += toHiragana(run.r!)
+      i += run.t.length
+    } else if (HAS_KANJI.test(surface[i]!)) {
+      return undefined
+    } else {
+      out += toHiragana(surface[i]!)
+      i++
+    }
+  }
+  return out
+}
 
 async function build(languageCode: string): Promise<Glossary> {
   const rows = await db
@@ -324,6 +369,7 @@ async function build(languageCode: string): Promise<Glossary> {
 
   const byForm = new Map<string, WordGloss>()
   const byReading = new Map<string, WordGloss>()
+  const others = new Map<string, WordGloss[]>()
 
   /**
    * Words up to KANA_READ_UP_TO that may be found in kana, by their reading.
@@ -399,8 +445,17 @@ async function build(languageCode: string): Promise<Glossary> {
 
   /** Claim a spelling for a word, unless something better already has it. */
   const claim = (form: string, gloss: WordGloss) => {
-    if (!byForm.has(form))
+    const held = byForm.get(form)
+    if (!held) {
       byForm.set(form, gloss)
+      return
+    }
+    // Kept as a second choice, for a line whose reading says it is this word.
+    if (gloss.wordId && held.wordId && gloss.wordId !== held.wordId && HAS_KANJI.test(form)) {
+      const list = others.get(form) ?? others.set(form, []).get(form)!
+      if (!list.some(o => o.wordId === gloss.wordId))
+        list.push(gloss)
+    }
   }
 
   // The few kana words whose dictionary spelling belongs to a later, rarer
@@ -496,7 +551,11 @@ async function build(languageCode: string): Promise<Glossary> {
     // the middle of かもしれません and 乾燥もします, and ところが took 最後の
     // ところが "the last part" for "however". They are found only where an
     // author's reading marks them as one word, through the reading index.
-    if (row.level === null && !HAS_KANJI.test(row.primaryForm)) {
+    //
+    // Except the grammar words. The lists leave particles to the grammar
+    // course, so は, に, で and か are on none of them, and treated as speech
+    // words every chip of theirs came apart from its gloss.
+    if (row.level === null && !HAS_KANJI.test(row.primaryForm) && !(sense?.pos ?? []).some(p => GRAMMAR_POS.has(p))) {
       if (row.form === row.primaryForm)
         claimReading(row.form, gloss)
       continue
@@ -582,9 +641,14 @@ async function build(languageCode: string): Promise<Glossary> {
         inflections.push({ surface: `${nai.slice(0, -'い'.length)}く`, gloss })
 
       // The same forms spelled in kana, ねます and ねそう for 寝る, for the
-      // reading index.
+      // reading index. And the passive's own forms, as for the kana verbs:
+      // a kanji spelling reaches 助けられました through the tokeniser's
+      // inflection fallback, which kana never gets, so たすけられました, in
+      // an N4 passive lesson whose 助 is N3, was nothing a learner could tap.
       if (kanaSpelled) {
-        const kanaForms = conjugateAll({ surface: row.reading, reading: row.reading, verbClass })
+        const plain = conjugateAll({ surface: row.reading, reading: row.reading, verbClass })
+        const passive = plain.find(c => c.form === 'passive')?.surface
+        const kanaForms = passive ? [...plain, ...conjugateAll({ surface: passive, reading: passive, verbClass: 'ichidan' })] : plain
         for (const surface of [...kanaForms.map(c => c.surface), ...verbExtras(kanaForms)])
           claimReading(surface, gloss)
       }
@@ -677,7 +741,7 @@ async function build(languageCode: string): Promise<Glossary> {
     }
   }
 
-  return { index: buildTokenIndex(byForm.keys()), byForm, byReading }
+  return { index: buildTokenIndex(byForm.keys()), byForm, byReading, others }
 }
 
 export async function glossary(languageCode: string): Promise<Glossary> {
@@ -887,12 +951,27 @@ function glossTokens(
   const tokens = tokenise(line, g.index)
   // The dictionary entry behind each word as the tokeniser matched it.
   const keys = new Map(tokens.map(t => [t.t, t.key]))
+  const said = typeof reading === 'string' ? toHiragana(reading.replace(/\s/g, '')) : undefined
+  // The word a spelling is in THIS line, for dividing the line's reading: the
+  // first whose reading of the surface the line contains. 開かれます read
+  // ひらかれます is 開く ひらく, not the あく the spelling is filed under, and
+  // read as あく the reading would not divide and 来週開かれます became one
+  // chip. Only a surface with kana in it: a lone kanji has a reading for any
+  // line (東 as とう), and offered one it divided 東京, which the dictionary
+  // holds no entry for, into 東 | 京.
   const glossOf = (t: string) => {
     const key = keys.get(t)
-    return key ? g.byForm.get(key) : undefined
+    const first = key ? g.byForm.get(key) : undefined
+    const rest = key ? g.others.get(key) : undefined
+    if (!first || !rest || said === undefined || !HAS_KANA.test(t) || !HAS_KANJI.test(t))
+      return first
+    return [first, ...rest].find((w) => {
+      const r = readAs(t, w)
+      return r !== undefined && said.includes(r)
+    }) ?? first
   }
   const plainTokens: GlossedToken[] = tokens.map((token) => {
-    const word = token.key ? g.byForm.get(token.key) : undefined
+    const word = token.key ? glossOf(token.t) : undefined
     return { t: token.t, ...(word ? { w: word } : {}) }
   })
   if (reading === undefined || reading.length === 0)
@@ -912,8 +991,18 @@ function glossTokens(
 
   const glossed: GlossedToken[] = groups.map((group) => {
     const members = plainTokens.slice(group.from, group.to)
-    if (members.length === 1)
-      return { ...members[0]!, r: group.r, f: group.f }
+    if (members.length === 1) {
+      // Read, a word shows the meaning that goes with its reading: 人 read
+      // ひと is "person", not the suffix じん the spelling is filed under.
+      const only = members[0]!
+      const key = keys.get(only.t)
+      const heard = toHiragana(group.r.replace(/\s/g, ''))
+      const alts = key ? g.others.get(key) : undefined
+      const w = only.w && alts && readAs(only.t, only.w) !== heard
+        ? alts.find(o => readAs(only.t, o) === heard) ?? only.w
+        : only.w
+      return { ...only, ...(w ? { w } : {}), r: group.r, f: group.f }
+    }
     // Words whose shared reading cannot be divided — shown as one, the way a
     // compound the dictionary split is: the whole word's gloss if there is one,
     // and its pieces either way.

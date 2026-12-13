@@ -77,7 +77,7 @@ async function main(): Promise<void> {
   }
 
   for (let i = 0; i < tokens.length; i += 500)
-    await db.insert(sentenceTokens).values(tokens.slice(i, i + 500).map(({ wordForm: _drop, ...t }) => t)).onConflictDoNothing()
+    await db.insert(sentenceTokens).values(tokens.slice(i, i + 500).map(({ wordForm: _form, wordReading: _reading, ...t }) => t)).onConflictDoNothing()
 
   console.log(`${pending.length} sentences tokenised, ${tokens.length} tokens written.`)
   const tappable = tokens.filter(r => r.wordId !== null).length

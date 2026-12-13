@@ -69,6 +69,8 @@
     "check:spellings": "tsx src/pipeline/check-answer-spellings.ts",
     "seed:dialogue-levels": "tsx src/pipeline/make-dialogue-levels-seed.ts",
     "seed:kanji-levels": "tsx src/pipeline/make-kanji-levels-seed.ts",
+    "seed:word-levels": "tsx src/pipeline/make-word-levels-seed.ts",
+    "seed:token-links": "tsx src/pipeline/make-token-links-seed.ts",
     "seed:confusables": "tsx src/pipeline/derive-confusables.ts"
   },
   "dependencies": {
