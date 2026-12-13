@@ -429,7 +429,7 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
   に こした こと わ ない), counted against the written particles so the polite
   お stays.
 - [ ] Owner approves in the review queue
-- [ ] Deployed, audio recorded, checked at 390px
+- [x] Deployed (65545f1), audio recorded (816 new sentence clips, seed 214), checked at 390px
 
 ## Log
 
