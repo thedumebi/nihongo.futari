@@ -334,8 +334,8 @@ Brief: `curriculum/drafter-brief-n3.md`. Reviews and verification:
   202-grammar-n4-tokens.sql, 203/204/205-grammar-furigana.sql. Applied
   locally: 137 published drafts, old N3 points retired, において moved here
   from N1. DB tests pass (learner goldens updated for the N3 chapters).
-- [ ] Owner approves in the review queue
-- [ ] Deployed, audio recorded, checked on a phone
+- [x] Owner approves in the review queue (137, approved 2026-12-13)
+- [x] Deployed (0ec45cf), audio recorded (813 sentence clips, seed 206), checked at 390px
 - Note for N2: the old N3 rows gatai, kanenai, osore-ga-aru, zaru-o-enai,
   mono-no, nagara-mo, tsutsu, kagiri are unpublished by the N3 seed but keep
   their slugs; the N2 seed upserts on (language, slug), so it will take those
