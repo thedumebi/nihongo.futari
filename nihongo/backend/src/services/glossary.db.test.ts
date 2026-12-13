@@ -27,7 +27,8 @@ describe('glossLine', () => {
 
   it('reads 足 as "foot", not the stem of 足す, and keeps 足りなく whole', async () => {
     expect((await read('足がいたいです。', 'あし が いたい です。')).map(([t]) => t)).toEqual(['足', 'が', 'いたい', 'です'])
-    expect((await read('足がいたいです。', 'あし が いたい です。'))[0]).toEqual(['足', 'foot, leg'])
+    // The dictionary's own 足 now (seed 223), ahead of the hand-listed one.
+    expect((await read('足がいたいです。', 'あし が いたい です。'))[0]).toEqual(['足', 'foot'])
     const tokens = await read('家が足りなくなった。', 'いえ が たりなく なった。')
     expect(tokens.map(([t]) => t)).toEqual(['家', 'が', '足りなく', 'なった'])
     expect(tokens[2]![1]).toBe('to be sufficient')

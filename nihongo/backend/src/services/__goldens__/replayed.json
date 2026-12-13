@@ -5,13 +5,13 @@
     "newToday": 0,
     "newLimit": 10,
     "extrasLeft": 19,
-    "newAvailable": 972,
+    "newAvailable": 974,
     "stageWait": null,
     "celebrate": {
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "nextLesson": {
       "level": "N5",
@@ -1207,35 +1207,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -1244,13 +1244,13 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 25,
       "dueCards": 26,
       "learning": 12,
-      "newAvailable": 972,
+      "newAvailable": 974,
       "extrasAvailable": 19,
       "ghost": 0,
       "newToday": 0,
@@ -1682,35 +1682,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -1719,13 +1719,13 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 25,
       "dueCards": 26,
       "learning": 12,
-      "newAvailable": 972,
+      "newAvailable": 974,
       "extrasAvailable": 19,
       "ghost": 0,
       "newToday": 0,
@@ -2806,35 +2806,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -2843,13 +2843,13 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 25,
       "dueCards": 26,
       "learning": 12,
-      "newAvailable": 972,
+      "newAvailable": 974,
       "extrasAvailable": 19,
       "ghost": 0,
       "newToday": 0,
@@ -3930,35 +3930,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -3967,13 +3967,13 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 25,
       "dueCards": 26,
       "learning": 12,
-      "newAvailable": 972,
+      "newAvailable": 974,
       "extrasAvailable": 19,
       "ghost": 0,
       "newToday": 0,
@@ -6551,35 +6551,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -6588,13 +6588,13 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 25,
       "dueCards": 26,
       "learning": 12,
-      "newAvailable": 972,
+      "newAvailable": 974,
       "extrasAvailable": 19,
       "ghost": 0,
       "newToday": 0,
@@ -7664,35 +7664,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -7701,7 +7701,7 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 20,
@@ -7727,35 +7727,35 @@
       {
         "level": "N5",
         "stage": 2,
-        "stages": 48,
+        "stages": 49,
         "learned": 0,
         "total": 79
       },
       {
         "level": "N4",
         "stage": 1,
-        "stages": 21,
+        "stages": 22,
         "learned": 3,
-        "total": 120
+        "total": 126
       },
       {
         "level": "N3",
         "stage": 1,
-        "stages": 52,
+        "stages": 53,
         "learned": 0,
         "total": 141
       },
       {
         "level": "N2",
         "stage": 1,
-        "stages": 41,
+        "stages": 43,
         "learned": 0,
         "total": 138
       },
       {
         "level": "N1",
         "stage": 1,
-        "stages": 75,
+        "stages": 77,
         "learned": 0,
         "total": 144
       }
@@ -7764,7 +7764,7 @@
       "level": "N5",
       "from": 1,
       "to": 2,
-      "stages": 48
+      "stages": 49
     },
     "counts": {
       "due": 0,
@@ -15855,7 +15855,7 @@
     "due": 25,
     "dueCards": 26,
     "learning": 12,
-    "newAvailable": 10849,
+    "newAvailable": 11297,
     "newLevel": ""
   },
   "knownKanji": {
@@ -15915,7 +15915,7 @@
       {
         "level": "N5",
         "title": "N5",
-        "total": 4225,
+        "total": 4419,
         "learned": 82,
         "currentStage": 2,
         "stages": [
@@ -15959,17 +15959,17 @@
           },
           {
             "stage": 3,
-            "total": 83,
+            "total": 85,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "kana",
-                "count": 42
+                "count": 41
               },
               {
                 "kind": "word",
-                "count": 6
+                "count": 7
               }
             ],
             "sample": [
@@ -15982,36 +15982,40 @@
           },
           {
             "stage": 4,
-            "total": 151,
+            "total": 152,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
                 "count": 38
+              },
+              {
+                "kind": "kana",
+                "count": 1
               }
             ],
             "sample": [
+              "ポ",
               "二人",
               "五",
-              "今年",
-              "今月"
+              "今年"
             ],
             "open": false
           },
           {
             "stage": 5,
-            "total": 147,
+            "total": 156,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 34
+                "count": 37
               },
               {
                 "kind": "kanji",
-                "count": 4
+                "count": 3
               }
             ],
             "sample": [
@@ -16024,13 +16028,36 @@
           },
           {
             "stage": 6,
-            "total": 147,
+            "total": 154,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 34
+                "count": 35
+              },
+              {
+                "kind": "kanji",
+                "count": 5
+              }
+            ],
+            "sample": [
+              "口",
+              "人",
+              "名前",
+              "呼ぶ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 7,
+            "total": 148,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 35
               },
               {
                 "kind": "kanji",
@@ -16038,186 +16065,91 @@
               }
             ],
             "sample": [
-              "公園",
-              "動物",
-              "半分",
-              "口"
-            ],
-            "open": false
-          },
-          {
-            "stage": 7,
-            "total": 147,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 34
-              },
-              {
-                "kind": "kanji",
-                "count": 5
-              }
-            ],
-            "sample": [
-              "本",
-              "全部",
-              "冬",
-              "出す"
+              "半",
+              "大人",
+              "大使館",
+              "建物"
             ],
             "open": false
           },
           {
             "stage": 8,
-            "total": 151,
+            "total": 153,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 34
+                "count": 36
               },
               {
                 "kind": "kanji",
-                "count": 5
+                "count": 4
               }
             ],
             "sample": [
-              "弟",
-              "昼",
-              "時",
-              "時"
+              "自転車",
+              "薬",
+              "隣",
+              "電車"
             ],
             "open": false
           },
           {
             "stage": 9,
-            "total": 118,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 24
+                "count": 32
               },
               {
                 "kind": "sentence",
-                "count": 15
+                "count": 5
               },
               {
                 "kind": "kanji",
-                "count": 3
+                "count": 4
               }
             ],
             "sample": [
-              "警官",
-              "静か",
-              "飛行機",
-              "駅"
+              "お茶",
+              "月",
+              "便利",
+              "元気"
             ],
             "open": false
           },
           {
             "stage": 10,
-            "total": 81,
+            "total": 86,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 34
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "kanji",
-                "count": 1
+                "count": 2
               }
             ],
             "sample": [
-              "今"
+              "男の子",
+              "五"
             ],
             "open": false
           },
           {
             "stage": 11,
-            "total": 83,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              }
-            ],
-            "sample": [
-              "漢字"
-            ],
-            "open": false
-          },
-          {
-            "stage": 12,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 34
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "嫌い"
-            ],
-            "open": false
-          },
-          {
-            "stage": 13,
-            "total": 83,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              }
-            ],
-            "sample": [
-              "高い",
-              "今"
-            ],
-            "open": false
-          },
-          {
-            "stage": 14,
-            "total": 84,
+            "total": 85,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16235,13 +16167,85 @@
               }
             ],
             "sample": [
-              "浴びる"
+              "新しい"
+            ],
+            "open": false
+          },
+          {
+            "stage": 12,
+            "total": 86,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              }
+            ],
+            "sample": [
+              "帽子"
+            ],
+            "open": false
+          },
+          {
+            "stage": 13,
+            "total": 87,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 13
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "いいえ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 14,
+            "total": 82,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 11
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              }
+            ],
+            "sample": [
+              "交差点"
             ],
             "open": false
           },
           {
             "stage": 15,
-            "total": 83,
+            "total": 88,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16251,49 +16255,21 @@
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 13
               },
               {
                 "kind": "kanji",
-                "count": 2
+                "count": 1
               }
             ],
             "sample": [
-              "入"
+              "出る"
             ],
             "open": false
           },
           {
             "stage": 16,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "洋服"
-            ],
-            "open": false
-          },
-          {
-            "stage": 17,
-            "total": 83,
+            "total": 82,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16311,23 +16287,23 @@
               }
             ],
             "sample": [
-              "円"
+              "紅茶"
             ],
             "open": false
           },
           {
-            "stage": 18,
-            "total": 81,
+            "stage": 17,
+            "total": 86,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 34
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 13
               },
               {
                 "kind": "dialogue",
@@ -16339,7 +16315,36 @@
               }
             ],
             "sample": [
-              "熱い"
+              "寝る",
+              "晴れ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 18,
+            "total": 82,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 11
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "楽しい"
             ],
             "open": false
           },
@@ -16351,398 +16356,52 @@
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 32
+                "count": 33
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "kanji",
-                "count": 2
-              },
-              {
-                "kind": "dialogue",
                 "count": 1
               }
             ],
             "sample": [
-              "八",
-              "長い"
+              "待つ"
             ],
             "open": false
           },
           {
             "stage": 20,
-            "total": 81,
+            "total": 86,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 34
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
                 "count": 1
               }
             ],
             "sample": [
-              "上着"
+              "甘い"
             ],
             "open": false
           },
           {
             "stage": 21,
-            "total": 82,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 32
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "遅い",
-              "来"
-            ],
-            "open": false
-          },
-          {
-            "stage": 22,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 34
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "掛ける"
-            ],
-            "open": false
-          },
-          {
-            "stage": 23,
-            "total": 82,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 32
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              }
-            ],
-            "sample": [
-              "茶碗"
-            ],
-            "open": false
-          },
-          {
-            "stage": 24,
-            "total": 79,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "入る"
-            ],
-            "open": false
-          },
-          {
-            "stage": 25,
-            "total": 84,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 34
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              }
-            ],
-            "sample": [
-              "晴れる"
-            ],
-            "open": false
-          },
-          {
-            "stage": 26,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "曲がる"
-            ],
-            "open": false
-          },
-          {
-            "stage": 27,
-            "total": 80,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 32
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "醤油"
-            ],
-            "open": false
-          },
-          {
-            "stage": 28,
-            "total": 77,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "成る"
-            ],
-            "open": false
-          },
-          {
-            "stage": 29,
-            "total": 84,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [],
-            "open": false
-          },
-          {
-            "stage": 30,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "閉まる"
-            ],
-            "open": false
-          },
-          {
-            "stage": 31,
-            "total": 81,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              }
-            ],
-            "sample": [
-              "狭い"
-            ],
-            "open": false
-          },
-          {
-            "stage": 32,
-            "total": 82,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 34
-              },
-              {
-                "kind": "word",
-                "count": 11
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [],
-            "open": false
-          },
-          {
-            "stage": 33,
-            "total": 78,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 32
-              },
-              {
-                "kind": "word",
-                "count": 10
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "カップ"
-            ],
-            "open": false
-          },
-          {
-            "stage": 34,
             "total": 83,
             "learned": 0,
             "started": 0,
@@ -16761,23 +16420,23 @@
               }
             ],
             "sample": [
-              "ストーブ"
+              "飲み物"
             ],
             "open": false
           },
           {
-            "stage": 35,
-            "total": 80,
+            "stage": 22,
+            "total": 86,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 33
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 10
+                "count": 12
               },
               {
                 "kind": "kanji",
@@ -16788,12 +16447,255 @@
                 "count": 1
               }
             ],
-            "sample": [],
+            "sample": [
+              "洗う"
+            ],
             "open": false
           },
           {
-            "stage": 36,
-            "total": 85,
+            "stage": 23,
+            "total": 83,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "青い"
+            ],
+            "open": false
+          },
+          {
+            "stage": 24,
+            "total": 82,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "あちら"
+            ],
+            "open": false
+          },
+          {
+            "stage": 25,
+            "total": 84,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "話",
+              "涼しい"
+            ],
+            "open": false
+          },
+          {
+            "stage": 26,
+            "total": 80,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "答える"
+            ],
+            "open": false
+          },
+          {
+            "stage": 27,
+            "total": 86,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              }
+            ],
+            "sample": [
+              "午"
+            ],
+            "open": false
+          },
+          {
+            "stage": 28,
+            "total": 81,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 11
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "上げる"
+            ],
+            "open": false
+          },
+          {
+            "stage": 29,
+            "total": 79,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 31
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "どこ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 30,
+            "total": 75,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "そちら"
+            ],
+            "open": false
+          },
+          {
+            "stage": 31,
+            "total": 75,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "ページ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 32,
+            "total": 74,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16815,13 +16717,37 @@
               }
             ],
             "sample": [
-              "フォーク"
+              "どうして"
             ],
             "open": false
           },
           {
-            "stage": 37,
-            "total": 78,
+            "stage": 33,
+            "total": 86,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              }
+            ],
+            "sample": [
+              "お兄さん"
+            ],
+            "open": false
+          },
+          {
+            "stage": 34,
+            "total": 81,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16834,28 +16760,85 @@
                 "count": 11
               },
               {
+                "kind": "dialogue",
+                "count": 1
+              },
+              {
                 "kind": "kanji",
-                "count": 2
+                "count": 1
               }
             ],
             "sample": [
-              "丁度"
+              "もう"
             ],
             "open": false
           },
           {
-            "stage": 38,
-            "total": 74,
+            "stage": 35,
+            "total": 84,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 33
+                "count": 31
               },
               {
                 "kind": "word",
-                "count": 10
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "コート",
+              "シャツ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 36,
+            "total": 85,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 34
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "テープ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 37,
+            "total": 84,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 32
+              },
+              {
+                "kind": "word",
+                "count": 12
               },
               {
                 "kind": "dialogue",
@@ -16866,22 +16849,24 @@
                 "count": 1
               }
             ],
-            "sample": [],
+            "sample": [
+              "パーティー"
+            ],
             "open": false
           },
           {
-            "stage": 39,
+            "stage": 38,
             "total": 82,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 33
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "kanji",
@@ -16893,12 +16878,66 @@
               }
             ],
             "sample": [
-              "咲く"
+              "聞",
+              "レストラン"
+            ],
+            "open": false
+          },
+          {
+            "stage": 39,
+            "total": 81,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 33
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "他"
             ],
             "open": false
           },
           {
             "stage": 40,
+            "total": 84,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 31
+              },
+              {
+                "kind": "word",
+                "count": 12
+              },
+              {
+                "kind": "kanji",
+                "count": 2
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "土曜日",
+              "何"
+            ],
+            "open": false
+          },
+          {
+            "stage": 41,
             "total": 84,
             "learned": 0,
             "started": 0,
@@ -16912,40 +16951,16 @@
                 "count": 12
               },
               {
-                "kind": "kanji",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "弾く"
-            ],
-            "open": false
-          },
-          {
-            "stage": 41,
-            "total": 77,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "sentence",
-                "count": 33
-              },
-              {
-                "kind": "word",
-                "count": 10
-              },
-              {
-                "kind": "kanji",
-                "count": 2
-              },
-              {
                 "kind": "dialogue",
                 "count": 1
+              },
+              {
+                "kind": "kanji",
+                "count": 1
               }
             ],
             "sample": [
-              "水曜日"
+              "所"
             ],
             "open": false
           },
@@ -16964,22 +16979,18 @@
                 "count": 11
               },
               {
-                "kind": "dialogue",
-                "count": 1
-              },
-              {
                 "kind": "kanji",
-                "count": 1
+                "count": 2
               }
             ],
             "sample": [
-              "美味しい"
+              "無くす"
             ],
             "open": false
           },
           {
             "stage": 43,
-            "total": 73,
+            "total": 82,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -16989,7 +17000,35 @@
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              },
+              {
+                "kind": "kanji",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "行く"
+            ],
+            "open": false
+          },
+          {
+            "stage": 44,
+            "total": 73,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "sentence",
+                "count": 31
+              },
+              {
+                "kind": "word",
+                "count": 12
               },
               {
                 "kind": "kanji",
@@ -16997,13 +17036,14 @@
               }
             ],
             "sample": [
-              "鳴く"
+              "２０日",
+              "３日"
             ],
             "open": false
           },
           {
-            "stage": 44,
-            "total": 74,
+            "stage": 45,
+            "total": 77,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17013,7 +17053,7 @@
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "dialogue",
@@ -17025,13 +17065,13 @@
               }
             ],
             "sample": [
-              "９日"
+              "その"
             ],
             "open": false
           },
           {
-            "stage": 45,
-            "total": 79,
+            "stage": 46,
+            "total": 83,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17041,7 +17081,7 @@
               },
               {
                 "kind": "word",
-                "count": 11
+                "count": 12
               },
               {
                 "kind": "kanji",
@@ -17053,19 +17093,19 @@
               }
             ],
             "sample": [
-              "はい"
+              "でも"
             ],
             "open": false
           },
           {
-            "stage": 46,
-            "total": 78,
+            "stage": 47,
+            "total": 77,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 34
+                "count": 33
               },
               {
                 "kind": "word",
@@ -17077,23 +17117,23 @@
               }
             ],
             "sample": [
-              "分"
+              "０"
             ],
             "open": false
           },
           {
-            "stage": 47,
-            "total": 73,
+            "stage": 48,
+            "total": 78,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "sentence",
-                "count": 33
+                "count": 32
               },
               {
                 "kind": "word",
-                "count": 10
+                "count": 12
               },
               {
                 "kind": "kanji",
@@ -17105,12 +17145,12 @@
               }
             ],
             "sample": [
-              "どう"
+              "これ"
             ],
             "open": false
           },
           {
-            "stage": 48,
+            "stage": 49,
             "total": 50,
             "learned": 0,
             "started": 0,
@@ -17142,19 +17182,19 @@
       {
         "level": "N4",
         "title": "N4",
-        "total": 2369,
+        "total": 2558,
         "learned": 3,
         "currentStage": 1,
         "stages": [
           {
             "stage": 1,
-            "total": 120,
+            "total": 126,
             "learned": 3,
             "started": 8,
             "kinds": [
               {
                 "kind": "word",
-                "count": 40
+                "count": 42
               }
             ],
             "sample": [
@@ -17167,53 +17207,76 @@
           },
           {
             "stage": 2,
-            "total": 126,
+            "total": 129,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 35
               },
               {
                 "kind": "kanji",
-                "count": 9
+                "count": 8
               }
             ],
             "sample": [
-              "産業",
-              "男性",
               "番組",
-              "研究"
+              "研究",
+              "社会",
+              "社長"
             ],
             "open": false
           },
           {
             "stage": 3,
-            "total": 126,
+            "total": 129,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 32
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "夢",
-              "娘",
-              "寺",
-              "方"
+              "島",
+              "工業",
+              "彼ら",
+              "業"
             ],
             "open": false
           },
           {
             "stage": 4,
-            "total": 126,
+            "total": 129,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "割合",
+              "卒業",
+              "問",
+              "味"
+            ],
+            "open": false
+          },
+          {
+            "stage": 5,
+            "total": 129,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17223,95 +17286,72 @@
               },
               {
                 "kind": "kanji",
-                "count": 9
-              }
-            ],
-            "sample": [
-              "運転",
-              "音",
-              "一度",
-              "明"
-            ],
-            "open": false
-          },
-          {
-            "stage": 5,
-            "total": 126,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 32
-              },
-              {
-                "kind": "kanji",
                 "count": 10
               }
             ],
             "sample": [
-              "主",
-              "入院",
-              "台風",
-              "失敗"
+              "体",
+              "楽しみ",
+              "注意",
+              "港"
             ],
             "open": false
           },
           {
             "stage": 6,
-            "total": 126,
+            "total": 129,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 32
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "星",
-              "野",
-              "是非",
-              "枝"
+              "無理",
+              "熱",
+              "熱心",
+              "用意"
             ],
             "open": false
           },
           {
             "stage": 7,
-            "total": 126,
+            "total": 129,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 32
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "翻訳",
-              "界",
-              "草",
-              "虫"
+              "適当",
+              "鏡",
+              "安",
+              "雲"
             ],
             "open": false
           },
           {
             "stage": 8,
-            "total": 121,
+            "total": 132,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 29
+                "count": 34
               },
               {
                 "kind": "kanji",
@@ -17319,26 +17359,26 @@
               },
               {
                 "kind": "dialogue",
-                "count": 5
+                "count": 1
               }
             ],
             "sample": [
-              "会議室",
-              "合う",
-              "知",
-              "大事"
+              "踊り",
+              "考",
+              "返事",
+              "内"
             ],
             "open": false
           },
           {
             "stage": 9,
-            "total": 113,
+            "total": 116,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 27
+                "count": 28
               },
               {
                 "kind": "dialogue",
@@ -17350,76 +17390,21 @@
               }
             ],
             "sample": [
-              "倒れる",
-              "地理",
-              "特",
-              "屋上"
+              "使",
+              "留守",
+              "苦い"
             ],
             "open": false
           },
           {
             "stage": 10,
-            "total": 113,
+            "total": 115,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 27
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "飾る",
-              "ご存知",
-              "住",
-              "大体"
-            ],
-            "open": false
-          },
-          {
-            "stage": 11,
-            "total": 110,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "喜ぶ",
-              "建",
-              "高等学校",
-              "全然"
-            ],
-            "open": false
-          },
-          {
-            "stage": 12,
-            "total": 113,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 27
+                "count": 28
               },
               {
                 "kind": "kanji",
@@ -17431,16 +17416,93 @@
               }
             ],
             "sample": [
-              "遠慮",
-              "足",
-              "居る",
-              "家内"
+              "電報",
+              "運",
+              "飛行場"
+            ],
+            "open": false
+          },
+          {
+            "stage": 11,
+            "total": 117,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 28
+              },
+              {
+                "kind": "dialogue",
+                "count": 8
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "くださる",
+              "できるだけ",
+              "少"
+            ],
+            "open": false
+          },
+          {
+            "stage": 12,
+            "total": 116,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 28
+              },
+              {
+                "kind": "dialogue",
+                "count": 8
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "嘘",
+              "急ぐ",
+              "文法"
             ],
             "open": false
           },
           {
             "stage": 13,
-            "total": 114,
+            "total": 116,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 29
+              },
+              {
+                "kind": "dialogue",
+                "count": 7
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "聞こえる",
+              "以外",
+              "治る"
+            ],
+            "open": false
+          },
+          {
+            "stage": 14,
+            "total": 113,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17458,87 +17520,62 @@
               }
             ],
             "sample": [
-              "待",
-              "沸かす",
-              "深い"
-            ],
-            "open": false
-          },
-          {
-            "stage": 14,
-            "total": 110,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "英",
-              "泊まる",
-              "滑る"
+              "銀",
+              "珍しい",
+              "変える"
             ],
             "open": false
           },
           {
             "stage": 15,
-            "total": 113,
+            "total": 116,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "kanji",
-                "count": 9
+                "count": 28
               },
               {
                 "kind": "dialogue",
                 "count": 8
+              },
+              {
+                "kind": "kanji",
+                "count": 8
               }
             ],
             "sample": [
-              "夜",
-              "触る",
-              "お礼"
+              "はず",
+              "もらう",
+              "去"
             ],
             "open": false
           },
           {
             "stage": 16,
-            "total": 110,
+            "total": 115,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
+                "count": 28
               },
               {
                 "kind": "kanji",
                 "count": 8
+              },
+              {
+                "kind": "dialogue",
+                "count": 7
               }
             ],
             "sample": [
-              "浅い",
-              "手伝う",
-              "捨てる"
+              "やっと",
+              "やっぱり",
+              "ガス",
+              "帰"
             ],
             "open": false
           },
@@ -17550,7 +17587,7 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 27
+                "count": 28
               },
               {
                 "kind": "dialogue",
@@ -17558,39 +17595,40 @@
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "オートバイ",
-              "カーテン",
-              "ガソリン"
+              "たまに",
+              "けれど",
+              "あんな"
             ],
             "open": false
           },
           {
             "stage": 18,
-            "total": 110,
+            "total": 118,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
+                "count": 29
               },
               {
                 "kind": "kanji",
                 "count": 8
+              },
+              {
+                "kind": "dialogue",
+                "count": 7
               }
             ],
             "sample": [
-              "再来週",
-              "凄い",
-              "別"
+              "サラダ",
+              "青",
+              "サンドイッチ",
+              "ジャム"
             ],
             "open": false
           },
@@ -17602,32 +17640,6 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 26
-              },
-              {
-                "kind": "dialogue",
-                "count": 8
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "無くなる",
-              "焼ける",
-              "用"
-            ],
-            "open": false
-          },
-          {
-            "stage": 20,
-            "total": 114,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
                 "count": 27
               },
               {
@@ -17640,21 +17652,74 @@
               }
             ],
             "sample": [
-              "君",
-              "様",
-              "止める"
+              "大学生",
+              "駅",
+              "天気予報"
             ],
             "open": false
           },
           {
-            "stage": 21,
-            "total": 26,
+            "stage": 20,
+            "total": 116,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 6
+                "count": 28
+              },
+              {
+                "kind": "dialogue",
+                "count": 8
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "米",
+              "続く",
+              "続ける"
+            ],
+            "open": false
+          },
+          {
+            "stage": 21,
+            "total": 119,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 29
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              },
+              {
+                "kind": "dialogue",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "アフリカ",
+              "昼",
+              "あっ",
+              "お金持ち"
+            ],
+            "open": false
+          },
+          {
+            "stage": 22,
+            "total": 23,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 5
               },
               {
                 "kind": "dialogue",
@@ -17666,9 +17731,9 @@
               }
             ],
             "sample": [
-              "家",
               "町",
-              "姉"
+              "姉",
+              "ン"
             ],
             "open": false
           }
@@ -17677,7 +17742,7 @@
       {
         "level": "N3",
         "title": "N3",
-        "total": 7146,
+        "total": 7380,
         "learned": 0,
         "currentStage": 1,
         "stages": [
@@ -17721,13 +17786,13 @@
           },
           {
             "stage": 3,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 46
+                "count": 47
               }
             ],
             "sample": [
@@ -17740,7 +17805,7 @@
           },
           {
             "stage": 4,
-            "total": 144,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17750,26 +17815,26 @@
               },
               {
                 "kind": "kanji",
-                "count": 6
+                "count": 5
               }
             ],
             "sample": [
-              "訪問",
               "課題",
               "調査",
-              "議会"
+              "議会",
+              "議員"
             ],
             "open": false
           },
           {
             "stage": 5,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
@@ -17777,10 +17842,10 @@
               }
             ],
             "sample": [
-              "修正",
-              "合",
               "健康",
-              "傾向"
+              "傾向",
+              "部",
+              "党"
             ],
             "open": false
           },
@@ -17792,24 +17857,24 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "広告",
-              "思わず",
               "意思",
-              "実"
+              "意識",
+              "愛",
+              "感じ"
             ],
             "open": false
           },
           {
             "stage": 7,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17819,14 +17884,14 @@
               },
               {
                 "kind": "kanji",
-                "count": 7
+                "count": 8
               }
             ],
             "sample": [
-              "現代",
-              "現状",
-              "理解",
-              "疑問"
+              "疑問",
+              "経",
+              "発展",
+              "発行"
             ],
             "open": false
           },
@@ -17838,46 +17903,23 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "性",
-              "賛成",
-              "身",
-              "軍"
+              "通貨",
+              "逮捕",
+              "道路",
+              "法"
             ],
             "open": false
           },
           {
             "stage": 9,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 40
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "劇",
-              "勢い",
-              "都",
-              "協調"
-            ],
-            "open": false
-          },
-          {
-            "stage": 10,
             "total": 141,
             "learned": 0,
             "started": 0,
@@ -17892,10 +17934,33 @@
               }
             ],
             "sample": [
-              "指揮",
-              "挑戦",
-              "数",
-              "提出"
+              "期",
+              "単位",
+              "印象",
+              "参考"
+            ],
+            "open": false
+          },
+          {
+            "stage": 10,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 40
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "提出",
+              "損害",
+              "支払い",
+              "続"
             ],
             "open": false
           },
@@ -17907,24 +17972,24 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "職業",
-              "肩",
-              "脳",
-              "著者"
+              "著者",
+              "補償",
+              "訓練",
+              "設計"
             ],
             "open": false
           },
           {
             "stage": 12,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -17934,14 +17999,14 @@
               },
               {
                 "kind": "kanji",
-                "count": 7
+                "count": 8
               }
             ],
             "sample": [
-              "不正",
-              "世紀",
-              "丘",
-              "乗客"
+              "予測",
+              "予防",
+              "互い",
+              "得"
             ],
             "open": false
           },
@@ -17953,46 +18018,23 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "年寄り",
-              "反",
-              "底",
-              "強力"
+              "役",
+              "心理",
+              "心臓",
+              "怒り"
             ],
             "open": false
           },
           {
             "stage": 14,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 40
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "生物",
-              "畑",
-              "症状",
-              "件"
-            ],
-            "open": false
-          },
-          {
-            "stage": 15,
             "total": 141,
             "learned": 0,
             "started": 0,
@@ -18007,10 +18049,33 @@
               }
             ],
             "sample": [
-              "野",
-              "金属",
-              "鉄",
-              "論"
+              "瞬間",
+              "知識",
+              "組",
+              "秘密"
+            ],
+            "open": false
+          },
+          {
+            "stage": 15,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 41
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "電子",
+              "順調",
+              "風景",
+              "飛行"
             ],
             "open": false
           },
@@ -18022,18 +18087,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 40
+                "count": 39
               },
               {
                 "kind": "kanji",
-                "count": 7
+                "count": 8
               }
             ],
             "sample": [
-              "否定",
-              "呼吸",
-              "哲学",
-              "善"
+              "大気",
+              "感",
+              "大陸",
+              "奪う"
             ],
             "open": false
           },
@@ -18045,46 +18110,23 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "容",
-              "火災",
-              "犯人",
-              "独特"
+              "生涯",
+              "申告",
+              "画家",
+              "留学"
             ],
             "open": false
           },
           {
             "stage": 18,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 39
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "騒ぎ",
-              "全身",
-              "置",
-              "当たり前"
-            ],
-            "open": false
-          },
-          {
-            "stage": 19,
             "total": 144,
             "learned": 0,
             "started": 0,
@@ -18099,15 +18141,15 @@
               }
             ],
             "sample": [
-              "恋",
-              "恐怖",
-              "悲劇",
-              "状"
+              "一瞬",
+              "争",
+              "上司",
+              "世"
             ],
             "open": false
           },
           {
-            "stage": 20,
+            "stage": 19,
             "total": 141,
             "learned": 0,
             "started": 0,
@@ -18122,10 +18164,33 @@
               }
             ],
             "sample": [
-              "証明",
-              "詩人",
-              "警告",
-              "賞"
+              "操縦",
+              "暮れ",
+              "本物",
+              "過"
+            ],
+            "open": false
+          },
+          {
+            "stage": 20,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 40
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "与",
+              "迷惑",
+              "通過",
+              "進学"
             ],
             "open": false
           },
@@ -18145,10 +18210,10 @@
               }
             ],
             "sample": [
-              "収",
-              "半ば",
-              "印",
-              "収穫"
+              "囲む",
+              "堀",
+              "説",
+              "塔"
             ],
             "open": false
           },
@@ -18160,30 +18225,30 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "突然",
-              "術",
-              "経由",
-              "胃"
+              "誇り",
+              "誤り",
+              "誤解",
+              "速度"
             ],
             "open": false
           },
           {
             "stage": 23,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
@@ -18191,10 +18256,10 @@
               }
             ],
             "sample": [
-              "尊重",
-              "岩",
-              "座席",
-              "訪"
+              "拘束",
+              "支払う",
+              "害",
+              "文句"
             ],
             "open": false
           },
@@ -18214,16 +18279,39 @@
               }
             ],
             "sample": [
-              "読み",
-              "課",
-              "豪華",
-              "通行"
+              "鬼",
+              "地味",
+              "寄せる",
+              "攻める"
             ],
             "open": false
           },
           {
             "stage": 25,
-            "total": 141,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 40
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "納得",
+              "限",
+              "続き",
+              "繰り返す"
+            ],
+            "open": false
+          },
+          {
+            "stage": 26,
+            "total": 138,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -18233,19 +18321,19 @@
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "働",
-              "無事",
-              "物理",
-              "盛り"
+              "断る",
+              "新興",
+              "望み",
+              "落"
             ],
             "open": false
           },
           {
-            "stage": 26,
+            "stage": 27,
             "total": 138,
             "learned": 0,
             "started": 0,
@@ -18260,22 +18348,22 @@
               }
             ],
             "sample": [
-              "帰宅",
-              "当てる",
-              "渡",
-              "後者"
+              "幸福",
+              "差",
+              "徹夜",
+              "意地"
             ],
             "open": false
           },
           {
-            "stage": 27,
-            "total": 136,
+            "stage": 28,
+            "total": 139,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 38
+                "count": 39
               },
               {
                 "kind": "kanji",
@@ -18287,33 +18375,10 @@
               }
             ],
             "sample": [
-              "中古",
-              "乗せる",
-              "交際",
-              "仕様"
-            ],
-            "open": false
-          },
-          {
-            "stage": 28,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 39
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "鋭い",
-              "鍋",
-              "横",
-              "難"
+              "乾燥",
+              "停電",
+              "引っ越し",
+              "重体"
             ],
             "open": false
           },
@@ -18333,22 +18398,22 @@
               }
             ],
             "sample": [
-              "清潔",
-              "生地",
-              "磁気",
-              "達"
+              "飛び出す",
+              "駐車",
+              "骨折",
+              "申"
             ],
             "open": false
           },
           {
             "stage": 30,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 38
+                "count": 39
               },
               {
                 "kind": "kanji",
@@ -18356,89 +18421,16 @@
               }
             ],
             "sample": [
-              "突",
-              "綿",
-              "老い",
-              "衣服"
+              "体温",
+              "良",
+              "偶然",
+              "勤め"
             ],
             "open": false
           },
           {
             "stage": 31,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 38
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "脂",
-              "享受",
-              "客",
-              "何で"
-            ],
-            "open": false
-          },
-          {
-            "stage": 32,
-            "total": 142,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 40
-              },
-              {
-                "kind": "kanji",
-                "count": 7
-              }
-            ],
-            "sample": [
-              "組む",
-              "追いつく",
-              "退学",
-              "非行"
-            ],
-            "open": false
-          },
-          {
-            "stage": 33,
-            "total": 137,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 37
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "羽",
-              "降",
-              "膳",
-              "苦しい"
-            ],
-            "open": false
-          },
-          {
-            "stage": 34,
-            "total": 138,
+            "total": 139,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -18452,10 +18444,83 @@
               }
             ],
             "sample": [
-              "減らす",
-              "減る",
-              "炒める",
-              "確かめる"
+              "恐れる",
+              "救う",
+              "明かり",
+              "正体"
+            ],
+            "open": false
+          },
+          {
+            "stage": 32,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 39
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "券",
+              "好む",
+              "否",
+              "害"
+            ],
+            "open": false
+          },
+          {
+            "stage": 33,
+            "total": 139,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 39
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "作法",
+              "供",
+              "出会う",
+              "引っ張る"
+            ],
+            "open": false
+          },
+          {
+            "stage": 34,
+            "total": 139,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 39
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
+              }
+            ],
+            "sample": [
+              "季刊",
+              "正確",
+              "申し訳",
+              "眺める"
             ],
             "open": false
           },
@@ -18475,10 +18540,10 @@
               }
             ],
             "sample": [
-              "籠",
-              "未",
-              "計る",
-              "計器"
+              "採集",
+              "具",
+              "替える",
+              "決まり"
             ],
             "open": false
           },
@@ -18490,18 +18555,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 40
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "年鑑",
-              "股",
-              "伸びる",
-              "顔"
+              "強調",
+              "満ちる",
+              "織る",
+              "行儀"
             ],
             "open": false
           },
@@ -18521,10 +18586,10 @@
               }
             ],
             "sample": [
-              "不平",
-              "仮定",
-              "冷める",
-              "前もって"
+              "親戚",
+              "賢い",
+              "迷子",
+              "顔"
             ],
             "open": false
           },
@@ -18544,16 +18609,39 @@
               }
             ],
             "sample": [
-              "目上",
-              "許",
-              "秒",
-              "食う"
+              "熱",
+              "約",
+              "片付け",
+              "当たる"
             ],
             "open": false
           },
           {
             "stage": 39,
-            "total": 136,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 40
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "澄む",
+              "熱中",
+              "申し込む",
+              "訴える"
+            ],
+            "open": false
+          },
+          {
+            "stage": 40,
+            "total": 138,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -18563,41 +18651,14 @@
               },
               {
                 "kind": "kanji",
-                "count": 7
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "鼠",
-              "名詞",
-              "信じる",
-              "停留所"
-            ],
-            "open": false
-          },
-          {
-            "stage": 40,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 39
-              },
-              {
-                "kind": "kanji",
                 "count": 8
               }
             ],
             "sample": [
-              "立ち上がる",
-              "諮る",
-              "倒",
-              "最中"
+              "器用",
+              "幼い",
+              "散",
+              "強まる"
             ],
             "open": false
           },
@@ -18614,48 +18675,51 @@
               {
                 "kind": "kanji",
                 "count": 7
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
               }
             ],
             "sample": [
-              "上",
-              "後",
-              "ずっと",
-              "遅"
+              "とんでもない",
+              "なぜなら",
+              "ぼんやり"
             ],
             "open": false
           },
           {
             "stage": 42,
-            "total": 138,
+            "total": 139,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 38
+                "count": 39
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
               }
             ],
             "sample": [
-              "刻",
-              "イメージ",
-              "インク",
-              "インタビュー"
+              "いつでも",
+              "うがい",
+              "さて",
+              "あらゆる"
             ],
             "open": false
           },
           {
             "stage": 43,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 38
+                "count": 39
               },
               {
                 "kind": "kanji",
@@ -18663,15 +18727,38 @@
               }
             ],
             "sample": [
-              "タイプライター",
-              "タオル",
-              "願",
-              "ダイヤ"
+              "たった",
+              "たっぷり",
+              "更",
+              "だって"
             ],
             "open": false
           },
           {
             "stage": 44,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 39
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "ジェット機",
+              "ジュース",
+              "スイッチ",
+              "スキー"
+            ],
+            "open": false
+          },
+          {
+            "stage": 45,
             "total": 141,
             "learned": 0,
             "started": 0,
@@ -18686,37 +18773,10 @@
               }
             ],
             "sample": [
-              "プラス",
-              "プラスチック",
-              "プラン",
-              "プロ"
-            ],
-            "open": false
-          },
-          {
-            "stage": 45,
-            "total": 136,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 37
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              },
-              {
-                "kind": "dialogue",
-                "count": 1
-              }
-            ],
-            "sample": [
-              "君",
-              "僅か",
-              "優れる",
-              "兎に角"
+              "ハイキング",
+              "ハンサム",
+              "バイオリン",
+              "互"
             ],
             "open": false
           },
@@ -18728,115 +18788,50 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 7
+                "count": 8
               }
             ],
             "sample": [
-              "尤も",
-              "就く",
-              "届く",
-              "屡々"
+              "迷",
+              "レベル",
+              "ロケット",
+              "ワイン"
             ],
             "open": false
           },
           {
             "stage": 47,
-            "total": 141,
+            "total": 136,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 39
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 8
+                "count": 7
+              },
+              {
+                "kind": "dialogue",
+                "count": 1
               }
             ],
             "sample": [
-              "欠ける",
-              "陽",
-              "止す",
-              "求める"
+              "品",
+              "品",
+              "嗅ぐ",
+              "埃"
             ],
             "open": false
           },
           {
             "stage": 48,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 38
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "精々",
-              "綴じる",
-              "洗",
-              "綿"
-            ],
-            "open": false
-          },
-          {
-            "stage": 49,
-            "total": 140,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 39
-              },
-              {
-                "kind": "kanji",
-                "count": 7
-              }
-            ],
-            "sample": [
-              "銅貨",
-              "間",
-              "除く",
-              "陰"
-            ],
-            "open": false
-          },
-          {
-            "stage": 50,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 38
-              },
-              {
-                "kind": "kanji",
-                "count": 8
-              }
-            ],
-            "sample": [
-              "男の人",
-              "眠",
-              "オフィス",
-              "カー"
-            ],
-            "open": false
-          },
-          {
-            "stage": 51,
             "total": 141,
             "learned": 0,
             "started": 0,
@@ -18851,30 +18846,129 @@
               }
             ],
             "sample": [
-              "パス",
-              "パス",
-              "プロ",
-              "ボール"
+              "揃う",
+              "描く",
+              "摘む",
+              "盗"
+            ],
+            "open": false
+          },
+          {
+            "stage": 49,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "吹",
+              "生",
+              "生える",
+              "生まれ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 50,
+            "total": 143,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 40
+              },
+              {
+                "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "蹴る",
+              "身体",
+              "載る",
+              "輝く"
+            ],
+            "open": false
+          },
+          {
+            "stage": 51,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "だが",
+              "鳴",
+              "だけど",
+              "にっこり"
             ],
             "open": false
           },
           {
             "stage": 52,
-            "total": 4,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
-                "kind": "dialogue",
-                "count": 1
+                "kind": "word",
+                "count": 40
               },
               {
                 "kind": "kanji",
+                "count": 7
+              }
+            ],
+            "sample": [
+              "あんなに",
+              "お互い",
+              "お目にかかる",
+              "しばしば"
+            ],
+            "open": false
+          },
+          {
+            "stage": 53,
+            "total": 67,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 18
+              },
+              {
+                "kind": "kanji",
+                "count": 4
+              },
+              {
+                "kind": "dialogue",
                 "count": 1
               }
             ],
             "sample": [
-              "幾"
+              "昨",
+              "棟",
+              "偶",
+              "無"
             ],
             "open": false
           }
@@ -18883,7 +18977,7 @@
       {
         "level": "N2",
         "title": "N2",
-        "total": 5652,
+        "total": 5994,
         "learned": 0,
         "currentStage": 1,
         "stages": [
@@ -18899,10 +18993,10 @@
               }
             ],
             "sample": [
+              "民主",
               "交流",
               "体制",
-              "周辺",
-              "問い合わせ"
+              "周辺"
             ],
             "open": true
           },
@@ -18918,33 +19012,33 @@
               }
             ],
             "sample": [
+              "整備",
+              "日程",
               "焦点",
-              "狙い",
-              "直前",
-              "直後"
+              "狙い"
             ],
             "open": false
           },
           {
             "stage": 3,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 41
+                "count": 44
               },
               {
                 "kind": "kanji",
-                "count": 5
+                "count": 3
               }
             ],
             "sample": [
+              "相撲",
+              "研修",
               "私立",
-              "継続",
-              "職場",
-              "複数"
+              "継続"
             ],
             "open": false
           },
@@ -18964,31 +19058,31 @@
               }
             ],
             "sample": [
+              "区",
               "知人",
               "短期",
-              "県",
               "移転"
             ],
             "open": false
           },
           {
             "stage": 5,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "島",
               "当日",
+              "団",
               "形式",
               "懸命"
             ],
@@ -19002,18 +19096,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 37
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "地盤",
-              "売れ行き",
-              "補",
-              "外部"
+              "外部",
+              "営",
+              "夜間",
+              "学科"
             ],
             "open": false
           },
@@ -19033,10 +19127,10 @@
               }
             ],
             "sample": [
-              "先端",
-              "全般",
+              "述",
               "再三",
-              "出張"
+              "出張",
+              "南米"
             ],
             "open": false
           },
@@ -19048,30 +19142,7 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 37
-              },
-              {
-                "kind": "kanji",
-                "count": 10
-              }
-            ],
-            "sample": [
-              "元日",
-              "別荘",
-              "造",
-              "利害"
-            ],
-            "open": false
-          },
-          {
-            "stage": 9,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 37
+                "count": 38
               },
               {
                 "kind": "kanji",
@@ -19079,38 +19150,38 @@
               }
             ],
             "sample": [
-              "足元",
-              "造船",
-              "過剰",
-              "過失"
+              "利害",
+              "担",
+              "創作",
+              "司会"
             ],
             "open": false
           },
           {
-            "stage": 10,
+            "stage": 9,
             "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 37
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "総理大臣",
-              "職人",
-              "史",
-              "角度"
+              "移",
+              "過失",
+              "長短",
+              "頂点"
             ],
             "open": false
           },
           {
-            "stage": 11,
+            "stage": 10,
             "total": 138,
             "learned": 0,
             "started": 0,
@@ -19125,10 +19196,33 @@
               }
             ],
             "sample": [
-              "相違",
-              "県庁",
-              "確率",
-              "省"
+              "型",
+              "録音",
+              "集合",
+              "いちいち"
+            ],
+            "open": false
+          },
+          {
+            "stage": 11,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "接",
+              "祝日",
+              "神様",
+              "童話"
             ],
             "open": false
           },
@@ -19148,10 +19242,10 @@
               }
             ],
             "sample": [
-              "弱点",
-              "編",
-              "循環",
-              "拡張"
+              "岸",
+              "文献",
+              "杉",
+              "水分"
             ],
             "open": false
           },
@@ -19163,30 +19257,30 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 37
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 9
+                "count": 8
               }
             ],
             "sample": [
-              "名物",
-              "大小",
-              "宴会",
-              "根"
+              "山林",
+              "引き分け",
+              "感激",
+              "民謡"
             ],
             "open": false
           },
           {
             "stage": 14,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 37
               },
               {
                 "kind": "kanji",
@@ -19194,10 +19288,10 @@
               }
             ],
             "sample": [
-              "小遣い",
-              "装",
-              "峠",
-              "手入れ"
+              "歴",
+              "月給",
+              "望遠鏡",
+              "枚数"
             ],
             "open": false
           },
@@ -19217,10 +19311,10 @@
               }
             ],
             "sample": [
-              "大木",
-              "実例",
-              "応対",
-              "応接"
+              "書留",
+              "武士",
+              "毛皮",
+              "水着"
             ],
             "open": false
           },
@@ -19232,18 +19326,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 37
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "調節",
-              "倍",
-              "転々",
-              "送料"
+              "長所",
+              "電流",
+              "余る",
+              "免税"
             ],
             "open": false
           },
@@ -19263,33 +19357,33 @@
               }
             ],
             "sample": [
-              "丼",
-              "乾電池",
-              "交通機関",
-              "玉"
+              "加熱",
+              "吐き気",
+              "図鑑",
+              "地質"
             ],
             "open": false
           },
           {
             "stage": 18,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "測",
-              "日の出",
-              "日帰り",
-              "歯車"
+              "筆記",
+              "能率",
+              "膨らます",
+              "膨らむ"
             ],
             "open": false
           },
@@ -19309,10 +19403,10 @@
               }
             ],
             "sample": [
-              "金魚",
-              "鉱物",
-              "領事",
-              "練"
+              "叔母",
+              "問答",
+              "図形",
+              "豊"
             ],
             "open": false
           },
@@ -19324,23 +19418,46 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 37
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "芯",
-              "角",
-              "荒れる",
-              "酒場"
+              "初歩",
+              "寸法",
+              "小指",
+              "快晴"
             ],
             "open": false
           },
           {
             "stage": 21,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "挟む",
+              "明け方",
+              "歯磨き",
+              "角"
+            ],
+            "open": false
+          },
+          {
+            "stage": 22,
             "total": 138,
             "learned": 0,
             "started": 0,
@@ -19355,33 +19472,10 @@
               }
             ],
             "sample": [
-              "貸家",
-              "仲良し",
-              "何しろ",
-              "昇"
-            ],
-            "open": false
-          },
-          {
-            "stage": 22,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 36
-              },
-              {
-                "kind": "kanji",
-                "count": 10
-              }
-            ],
-            "sample": [
-              "生け花",
-              "庫",
-              "着替え",
-              "蛍光灯"
+              "五十音",
+              "写生",
+              "包帯",
+              "混"
             ],
             "open": false
           },
@@ -19401,33 +19495,33 @@
               }
             ],
             "sample": [
-              "味わう",
-              "噴水",
-              "座布団",
-              "震"
+              "炊事",
+              "特売",
+              "短所",
+              "誌"
             ],
             "open": false
           },
           {
             "stage": 24,
-            "total": 138,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "麓",
-              "仲",
-              "坊や",
-              "基板"
+              "怠る",
+              "打ち消す",
+              "熟語",
+              "物騒"
             ],
             "open": false
           },
@@ -19447,10 +19541,10 @@
               }
             ],
             "sample": [
-              "照る",
-              "牧畜",
-              "突っ込む",
-              "縮む"
+              "縞",
+              "通用",
+              "長引く",
+              "複"
             ],
             "open": false
           },
@@ -19470,10 +19564,10 @@
               }
             ],
             "sample": [
-              "着せる",
-              "純情",
-              "章",
-              "脱線"
+              "伝染",
+              "回り道",
+              "失恋",
+              "差し支え"
             ],
             "open": false
           },
@@ -19485,7 +19579,30 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "背負う",
+              "腰掛け",
+              "自習",
+              "襖"
+            ],
+            "open": false
+          },
+          {
+            "stage": 28,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 37
               },
               {
                 "kind": "kanji",
@@ -19493,15 +19610,38 @@
               }
             ],
             "sample": [
-              "詰",
-              "挟まる",
-              "養分",
-              "下書き"
+              "薄",
+              "夕立",
+              "妥当",
+              "張り切る"
             ],
             "open": false
           },
           {
-            "stage": 28,
+            "stage": 29,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 8
+              }
+            ],
+            "sample": [
+              "組み立てる",
+              "補う",
+              "道順",
+              "隙"
+            ],
+            "open": false
+          },
+          {
+            "stage": 30,
             "total": 138,
             "learned": 0,
             "started": 0,
@@ -19516,38 +19656,38 @@
               }
             ],
             "sample": [
-              "突き当たる",
-              "落第",
-              "漁",
-              "飛び込む"
+              "埋",
+              "しわ",
+              "塩辛い",
+              "思い込む"
             ],
             "open": false
           },
           {
-            "stage": 29,
-            "total": 138,
+            "stage": 31,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "訓",
-              "匙",
-              "始終",
-              "小便"
+              "封",
+              "ごめんください",
+              "向け",
+              "たちまち"
             ],
             "open": false
           },
           {
-            "stage": 30,
+            "stage": 32,
             "total": 140,
             "learned": 0,
             "started": 0,
@@ -19562,56 +19702,10 @@
               }
             ],
             "sample": [
-              "粗筋",
-              "経度",
-              "錆",
-              "兆"
-            ],
-            "open": false
-          },
-          {
-            "stage": 31,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 36
-              },
-              {
-                "kind": "kanji",
-                "count": 10
-              }
-            ],
-            "sample": [
-              "そそっかしい",
-              "液",
-              "その他",
-              "ため息"
-            ],
-            "open": false
-          },
-          {
-            "stage": 32,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 37
-              },
-              {
-                "kind": "kanji",
-                "count": 9
-              }
-            ],
-            "sample": [
-              "シーズン",
-              "シーツ",
-              "ジャーナリスト",
-              "スクール"
+              "緑",
+              "めでたい",
+              "すまない",
+              "ぜひとも"
             ],
             "open": false
           },
@@ -19631,38 +19725,15 @@
               }
             ],
             "sample": [
-              "ピンク",
-              "ファスナー",
-              "恋",
-              "フライパン"
+              "零",
+              "アクセント",
+              "アンテナ",
+              "インキ"
             ],
             "open": false
           },
           {
             "stage": 34,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 36
-              },
-              {
-                "kind": "kanji",
-                "count": 10
-              }
-            ],
-            "sample": [
-              "珍",
-              "一旦",
-              "乗り越し",
-              "人差し指"
-            ],
-            "open": false
-          },
-          {
-            "stage": 35,
             "total": 138,
             "learned": 0,
             "started": 0,
@@ -19677,10 +19748,33 @@
               }
             ],
             "sample": [
-              "呑気",
-              "喧しい",
-              "涙",
-              "囁く"
+              "セメント",
+              "雲",
+              "センチ",
+              "タイヤ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 35,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "ポスター",
+              "郊",
+              "マスク",
+              "マフラー"
             ],
             "open": false
           },
@@ -19692,18 +19786,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 37
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "拝",
-              "揉む",
-              "撫でる",
-              "散らかす"
+              "円周",
+              "湖",
+              "凍える",
+              "凭れる"
             ],
             "open": false
           },
@@ -19723,38 +19817,61 @@
               }
             ],
             "sample": [
-              "祭日",
-              "秤",
-              "突き当たり",
-              "銅"
+              "小数",
+              "匹",
+              "尖る",
+              "屑"
             ],
             "open": false
           },
           {
             "stage": 38,
-            "total": 140,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 36
+                "count": 38
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "風呂敷",
-              "耕",
-              "振り",
-              "副"
+              "浮く",
+              "消防署",
+              "氷",
+              "涼む"
             ],
             "open": false
           },
           {
             "stage": 39,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 37
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "詫びる",
+              "銅",
+              "謎々",
+              "謙遜"
+            ],
+            "open": false
+          },
+          {
+            "stage": 40,
             "total": 140,
             "learned": 0,
             "started": 0,
@@ -19769,16 +19886,62 @@
               }
             ],
             "sample": [
-              "ガム",
-              "ギャング",
-              "コレクション",
-              "コーラス"
+              "一",
+              "外",
+              "耕",
+              "えっと"
             ],
             "open": false
           },
           {
-            "stage": 40,
+            "stage": 41,
             "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 37
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "スカーフ",
+              "ストッキング",
+              "筒",
+              "ゼミ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 42,
+            "total": 143,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 38
+              },
+              {
+                "kind": "kanji",
+                "count": 9
+              }
+            ],
+            "sample": [
+              "さす",
+              "さす",
+              "しめる",
+              "塔"
+            ],
+            "open": false
+          },
+          {
+            "stage": 43,
+            "total": 135,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -19788,37 +19951,14 @@
               },
               {
                 "kind": "kanji",
-                "count": 10
+                "count": 9
               }
             ],
             "sample": [
-              "ひっくり返す",
-              "沸",
-              "ぼろ",
-              "もち"
-            ],
-            "open": false
-          },
-          {
-            "stage": 41,
-            "total": 105,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 28
-              },
-              {
-                "kind": "kanji",
-                "count": 7
-              }
-            ],
-            "sample": [
-              "無沙汰",
-              "琴",
-              "破く",
-              "統一"
+              "店屋",
+              "形容動詞",
+              "憎",
+              "憾む"
             ],
             "open": false
           }
@@ -19827,7 +19967,7 @@
       {
         "level": "N1",
         "title": "N1",
-        "total": 10557,
+        "total": 10947,
         "learned": 0,
         "currentStage": 1,
         "stages": [
@@ -19852,13 +19992,13 @@
           },
           {
             "stage": 2,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 47
+                "count": 48
               }
             ],
             "sample": [
@@ -19871,13 +20011,13 @@
           },
           {
             "stage": 3,
-            "total": 144,
+            "total": 141,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 48
+                "count": 47
               }
             ],
             "sample": [
@@ -19890,29 +20030,48 @@
           },
           {
             "stage": 4,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 46
-              },
-              {
-                "kind": "kanji",
-                "count": 1
+                "count": 48
               }
             ],
             "sample": [
+              "進出",
               "運営",
               "開催",
-              "関税",
-              "革命"
+              "関税"
             ],
             "open": false
           },
           {
             "stage": 5,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 36
+              },
+              {
+                "kind": "kanji",
+                "count": 12
+              }
+            ],
+            "sample": [
+              "打撃",
+              "拒否",
+              "提供",
+              "損失"
+            ],
+            "open": false
+          },
+          {
+            "stage": 6,
             "total": 144,
             "learned": 0,
             "started": 0,
@@ -19927,33 +20086,10 @@
               }
             ],
             "sample": [
-              "態勢",
-              "打撃",
-              "拒否",
-              "氏"
-            ],
-            "open": false
-          },
-          {
-            "stage": 6,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "見込み",
-              "無",
-              "規定",
-              "解除"
+              "設立",
+              "提",
+              "証言",
+              "警戒"
             ],
             "open": false
           },
@@ -19973,15 +20109,38 @@
               }
             ],
             "sample": [
-              "占領",
-              "収益",
-              "視",
-              "司法"
+              "名簿",
+              "護",
+              "回収",
+              "変動"
             ],
             "open": false
           },
           {
             "stage": 8,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "法廷",
+              "審",
+              "源",
+              "物資"
+            ],
+            "open": false
+          },
+          {
+            "stage": 9,
             "total": 147,
             "learned": 0,
             "started": 0,
@@ -19996,33 +20155,10 @@
               }
             ],
             "sample": [
-              "姿",
-              "横綱",
-              "樹立",
-              "治安"
-            ],
-            "open": false
-          },
-          {
-            "stage": 9,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "中継",
-              "請",
-              "主人公",
-              "主任"
+              "製",
+              "主任",
+              "事項",
+              "介護"
             ],
             "open": false
           },
@@ -20042,10 +20178,10 @@
               }
             ],
             "sample": [
-              "意図",
-              "所有",
-              "批",
-              "抗争"
+              "捜索",
+              "接触",
+              "憲",
+              "攻め"
             ],
             "open": false
           },
@@ -20057,18 +20193,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "厳",
-              "論理",
-              "譲歩",
-              "質疑"
+              "踏まえる",
+              "軌道",
+              "振",
+              "追い込む"
             ],
             "open": false
           },
@@ -20088,61 +20224,15 @@
               }
             ],
             "sample": [
-              "名称",
-              "土俵",
-              "僚",
-              "外貨"
+              "外貨",
+              "大胆",
+              "雄",
+              "孤児"
             ],
             "open": false
           },
           {
             "stage": 13,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "筋",
-              "独占",
-              "独裁",
-              "狙"
-            ],
-            "open": false
-          },
-          {
-            "stage": 14,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "公団",
-              "級",
-              "内訳",
-              "再発"
-            ],
-            "open": false
-          },
-          {
-            "stage": 15,
             "total": 147,
             "learned": 0,
             "started": 0,
@@ -20157,10 +20247,56 @@
               }
             ],
             "sample": [
-              "教訓",
-              "昇進",
-              "暗殺",
-              "幕"
+              "登校",
+              "矢",
+              "興",
+              "知的"
+            ],
+            "open": false
+          },
+          {
+            "stage": 14,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "逮",
+              "分担",
+              "制約",
+              "創刊"
+            ],
+            "open": false
+          },
+          {
+            "stage": 15,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "密",
+              "本国",
+              "植民地",
+              "概念"
             ],
             "open": false
           },
@@ -20172,30 +20308,30 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "繰",
-              "近郊",
-              "連休",
-              "尾"
+              "弾",
+              "運命",
+              "阻止",
+              "償"
             ],
             "open": false
           },
           {
             "stage": 17,
-            "total": 144,
+            "total": 147,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
@@ -20203,10 +20339,10 @@
               }
             ],
             "sample": [
-              "情熱",
-              "縮",
-              "持続",
-              "採算"
+              "伴",
+              "改良",
+              "敏感",
+              "養"
             ],
             "open": false
           },
@@ -20226,10 +20362,10 @@
               }
             ],
             "sample": [
-              "領域",
-              "風土",
-              "貢",
-              "飼育"
+              "麻",
+              "一変",
+              "露",
+              "不調"
             ],
             "open": false
           },
@@ -20241,18 +20377,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "析",
-              "恋愛",
-              "扉",
-              "手軽"
+              "技能",
+              "獲",
+              "折",
+              "排水"
             ],
             "open": false
           },
@@ -20272,15 +20408,38 @@
               }
             ],
             "sample": [
-              "華やか",
-              "補給",
-              "銭",
-              "規約"
+              "誠に",
+              "挑",
+              "調和",
+              "講習"
             ],
             "open": false
           },
           {
             "stage": 21,
+            "total": 147,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 35
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "匹敵",
+              "携",
+              "単一",
+              "合唱"
+            ],
+            "open": false
+          },
+          {
+            "stage": 22,
             "total": 144,
             "learned": 0,
             "started": 0,
@@ -20295,33 +20454,10 @@
               }
             ],
             "sample": [
-              "透",
-              "分配",
-              "利息",
-              "津"
-            ],
-            "open": false
-          },
-          {
-            "stage": 22,
-            "total": 147,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 34
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "早める",
-              "扱",
-              "昆虫",
-              "明白"
+              "仮",
+              "気軽",
+              "沼",
+              "裂"
             ],
             "open": false
           },
@@ -20341,56 +20477,56 @@
               }
             ],
             "sample": [
-              "風俗",
-              "中断",
-              "免",
-              "中毒"
+              "優勢",
+              "出品",
+              "出現",
+              "戒"
             ],
             "open": false
           },
           {
             "stage": 24,
-            "total": 143,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "威",
-              "最善",
-              "根回し",
-              "豪"
-            ],
-            "open": false
-          },
-          {
-            "stage": 25,
             "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "一筋",
-              "俳",
-              "仕上げ",
-              "休戦"
+              "消息",
+              "満たす",
+              "無断",
+              "隣"
+            ],
+            "open": false
+          },
+          {
+            "stage": 25,
+            "total": 146,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 35
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "入浴",
+              "内陸",
+              "微",
+              "再現"
             ],
             "open": false
           },
@@ -20410,10 +20546,10 @@
               }
             ],
             "sample": [
-              "所定",
-              "手がかり",
-              "承諾",
-              "旨"
+              "本場",
+              "驚",
+              "林業",
+              "模索"
             ],
             "open": false
           },
@@ -20425,18 +20561,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "迅速",
-              "詩",
-              "追跡",
-              "連中"
+              "値引き",
+              "即",
+              "免除",
+              "全盛"
             ],
             "open": false
           },
@@ -20456,10 +20592,10 @@
               }
             ],
             "sample": [
-              "把握",
-              "振り返る",
-              "梅",
-              "控え室"
+              "無用",
+              "繁",
+              "燃焼",
+              "牧師"
             ],
             "open": false
           },
@@ -20479,10 +20615,10 @@
               }
             ],
             "sample": [
-              "摩",
-              "交互",
-              "仕上がり",
-              "保養"
+              "梅",
+              "受身",
+              "同調",
+              "問屋"
             ],
             "open": false
           },
@@ -20494,18 +20630,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "欲望",
-              "賄",
-              "残酷",
-              "水源"
+              "義理",
+              "聖書",
+              "励",
+              "良心"
             ],
             "open": false
           },
@@ -20525,38 +20661,15 @@
               }
             ],
             "sample": [
-              "下痢",
-              "並びに",
-              "丁",
-              "予感"
+              "同級",
+              "周期",
+              "賄",
+              "圧迫"
             ],
             "open": false
           },
           {
             "stage": 32,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "雰",
-              "物体",
-              "畜産",
-              "遇"
-            ],
-            "open": false
-          },
-          {
-            "stage": 33,
             "total": 144,
             "learned": 0,
             "started": 0,
@@ -20571,61 +20684,15 @@
               }
             ],
             "sample": [
-              "売り出す",
-              "変遷",
-              "暖",
-              "好況"
+              "言い訳",
+              "趣",
+              "棋",
+              "逃亡"
             ],
             "open": false
           },
           {
-            "stage": 34,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "陰",
-              "鉱業",
-              "陶器",
-              "銘"
-            ],
-            "open": false
-          },
-          {
-            "stage": 35,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "理性",
-              "熟",
-              "生死",
-              "生育"
-            ],
-            "open": false
-          },
-          {
-            "stage": 36,
+            "stage": 33,
             "total": 147,
             "learned": 0,
             "started": 0,
@@ -20640,22 +20707,91 @@
               }
             ],
             "sample": [
-              "断面",
-              "未熟",
-              "暑",
-              "模範"
+              "損なう",
+              "放射",
+              "偏",
+              "教習"
             ],
             "open": false
           },
           {
-            "stage": 37,
+            "stage": 34,
             "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "奇",
+              "反射",
+              "反感",
+              "叫び"
+            ],
+            "open": false
+          },
+          {
+            "stage": 35,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "鑑",
+              "購読",
+              "購買",
+              "軽快"
+            ],
+            "open": false
+          },
+          {
+            "stage": 36,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "悟",
+              "窒息",
+              "筒",
+              "舗"
+            ],
+            "open": false
+          },
+          {
+            "stage": 37,
+            "total": 147,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
               },
               {
                 "kind": "kanji",
@@ -20663,10 +20799,10 @@
               }
             ],
             "sample": [
-              "据",
-              "大家",
-              "大空",
-              "徐"
+              "径",
+              "憎しみ",
+              "手際",
+              "淡"
             ],
             "open": false
           },
@@ -20678,18 +20814,18 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "配列",
-              "懐",
-              "願書",
-              "代用"
+              "告げる",
+              "営む",
+              "翻",
+              "壺"
             ],
             "open": false
           },
@@ -20709,10 +20845,10 @@
               }
             ],
             "sample": [
-              "脈",
-              "誘惑",
-              "紋",
-              "議事堂"
+              "仲人",
+              "荘",
+              "体裁",
+              "修士"
             ],
             "open": false
           },
@@ -20724,30 +20860,30 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "巧",
-              "漁村",
-              "独創",
-              "真っ二つ"
+              "誤差",
+              "詐",
+              "軍服",
+              "農耕"
             ],
             "open": false
           },
           {
             "stage": 41,
-            "total": 141,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
@@ -20755,16 +20891,16 @@
               }
             ],
             "sample": [
-              "土手",
-              "執着",
-              "践",
-              "報じる"
+              "暴露",
+              "尚",
+              "桟橋",
+              "殿様"
             ],
             "open": false
           },
           {
             "stage": 42,
-            "total": 145,
+            "total": 144,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -20774,134 +20910,19 @@
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "進み",
-              "班",
-              "雨天",
-              "嬢"
+              "投げ出す",
+              "鬼",
+              "折衷",
+              "揺さぶる"
             ],
             "open": false
           },
           {
             "stage": 43,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "達者",
-              "履",
-              "適性",
-              "邸宅"
-            ],
-            "open": false
-          },
-          {
-            "stage": 44,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 34
-              },
-              {
-                "kind": "kanji",
-                "count": 14
-              }
-            ],
-            "sample": [
-              "身近",
-              "一息",
-              "付録",
-              "赴"
-            ],
-            "open": false
-          },
-          {
-            "stage": 45,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "代弁",
-              "宴",
-              "値打ち",
-              "冷酷"
-            ],
-            "open": false
-          },
-          {
-            "stage": 46,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 14
-              }
-            ],
-            "sample": [
-              "痛切",
-              "記名",
-              "怠",
-              "並列"
-            ],
-            "open": false
-          },
-          {
-            "stage": 47,
-            "total": 144,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "安静",
-              "僧",
-              "尽くす",
-              "年長"
-            ],
-            "open": false
-          },
-          {
-            "stage": 48,
             "total": 143,
             "learned": 0,
             "started": 0,
@@ -20916,15 +20937,38 @@
               }
             ],
             "sample": [
-              "玄人",
-              "盛り上がる",
-              "着飾る",
-              "掌"
+              "謙",
+              "共鳴",
+              "写し",
+              "利潤"
             ],
             "open": false
           },
           {
-            "stage": 49,
+            "stage": 44,
+            "total": 143,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "柏",
+              "無邪気",
+              "特技",
+              "直感"
+            ],
+            "open": false
+          },
+          {
+            "stage": 45,
             "total": 147,
             "learned": 0,
             "started": 0,
@@ -20939,10 +20983,102 @@
               }
             ],
             "sample": [
-              "不吉",
-              "炊",
-              "交わる",
-              "冷やかす"
+              "朴",
+              "滅亡",
+              "無口",
+              "怪"
+            ],
+            "open": false
+          },
+          {
+            "stage": 46,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "賄う",
+              "遠方",
+              "傍",
+              "鍛える"
+            ],
+            "open": false
+          },
+          {
+            "stage": 47,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "免れる",
+              "兼用",
+              "昆",
+              "来場"
+            ],
+            "open": false
+          },
+          {
+            "stage": 48,
+            "total": 141,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 33
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "手数",
+              "折り返す",
+              "苗",
+              "携わる"
+            ],
+            "open": false
+          },
+          {
+            "stage": 49,
+            "total": 146,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 35
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "軒並み",
+              "辛抱",
+              "睡",
+              "遠ざかる"
             ],
             "open": false
           },
@@ -20954,23 +21090,69 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "情け",
-              "弓",
-              "拒絶",
-              "月謝"
+              "自転",
+              "刃",
+              "見計らう",
+              "傷つける"
             ],
             "open": false
           },
           {
             "stage": 51,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "目盛り",
+              "渦",
+              "荒っぽい",
+              "裾"
+            ],
+            "open": false
+          },
+          {
+            "stage": 52,
+            "total": 144,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "脇",
+              "染まる",
+              "生ぬるい",
+              "蕾"
+            ],
+            "open": false
+          },
+          {
+            "stage": 53,
             "total": 142,
             "learned": 0,
             "started": 0,
@@ -20985,107 +21167,15 @@
               }
             ],
             "sample": [
-              "残金",
-              "浮力",
-              "滞る",
-              "乙"
-            ],
-            "open": false
-          },
-          {
-            "stage": 52,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 14
-              }
-            ],
-            "sample": [
-              "滑稽",
-              "泡",
-              "無礼",
-              "見せびらかす"
-            ],
-            "open": false
-          },
-          {
-            "stage": 53,
-            "total": 143,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "鶏",
-              "類推",
-              "食い違う",
-              "禅"
+              "衡",
+              "栄える",
+              "氾濫",
+              "白状"
             ],
             "open": false
           },
           {
             "stage": 54,
-            "total": 143,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "先天的",
-              "誰",
-              "受け持ち",
-              "差し掛かる"
-            ],
-            "open": false
-          },
-          {
-            "stage": 55,
-            "total": 141,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 34
-              },
-              {
-                "kind": "kanji",
-                "count": 14
-              }
-            ],
-            "sample": [
-              "首輪",
-              "丸める",
-              "伴う",
-              "蘇"
-            ],
-            "open": false
-          },
-          {
-            "stage": 56,
             "total": 144,
             "learned": 0,
             "started": 0,
@@ -21096,14 +21186,60 @@
               },
               {
                 "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "恨",
+              "潜る",
+              "分母",
+              "肪"
+            ],
+            "open": false
+          },
+          {
+            "stage": 55,
+            "total": 142,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 33
+              },
+              {
+                "kind": "kanji",
                 "count": 15
               }
             ],
             "sample": [
-              "研ぐ",
-              "炒",
-              "荷造り",
-              "訪れる"
+              "胴",
+              "口ずさむ",
+              "口述",
+              "挿"
+            ],
+            "open": false
+          },
+          {
+            "stage": 56,
+            "total": 143,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "夜更かし",
+              "弁償",
+              "弱る",
+              "遷"
             ],
             "open": false
           },
@@ -21115,24 +21251,70 @@
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 35
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "乗り込む",
-              "孔",
-              "心細い",
-              "情けない"
+              "仕立てる",
+              "厳か",
+              "歩む",
+              "崇"
             ],
             "open": false
           },
           {
             "stage": 58,
-            "total": 138,
+            "total": 142,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "ことごとく",
+              "侮",
+              "さっと",
+              "だるい"
+            ],
+            "open": false
+          },
+          {
+            "stage": 59,
+            "total": 145,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "うつむく",
+              "呂",
+              "とがめる",
+              "とっさに"
+            ],
+            "open": false
+          },
+          {
+            "stage": 60,
+            "total": 137,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -21146,15 +21328,15 @@
               }
             ],
             "sample": [
-              "省みる",
-              "短気",
+              "あやふや",
               "於",
-              "立ち去る"
+              "いい加減",
+              "いっそ"
             ],
             "open": false
           },
           {
-            "stage": 59,
+            "stage": 61,
             "total": 143,
             "learned": 0,
             "started": 0,
@@ -21169,15 +21351,61 @@
               }
             ],
             "sample": [
-              "ぞんざい",
-              "だぶだぶ",
+              "アマチュア",
+              "アルミ",
               "斑",
-              "ちょくちょく"
+              "インテリ"
             ],
             "open": false
           },
           {
-            "stage": 60,
+            "stage": 62,
+            "total": 138,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 35
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "チャネル",
+              "蜂",
+              "トラブル",
+              "ドライ"
+            ],
+            "open": false
+          },
+          {
+            "stage": 63,
+            "total": 135,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "酌",
+              "ロマンチック",
+              "ロープ",
+              "壕"
+            ],
+            "open": false
+          },
+          {
+            "stage": 64,
             "total": 135,
             "learned": 0,
             "started": 0,
@@ -21192,38 +21420,38 @@
               }
             ],
             "sample": [
-              "蜂",
-              "サイズ",
-              "サボる",
-              "渚"
+              "裾",
+              "叶う",
+              "叶える",
+              "冴"
             ],
             "open": false
           },
           {
-            "stage": 61,
-            "total": 134,
+            "stage": 65,
+            "total": 135,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "パンク",
-              "壕",
-              "ヒント",
-              "ビジネス"
+              "悪しからず",
+              "情け深い",
+              "惚ける",
+              "喉"
             ],
             "open": false
           },
           {
-            "stage": 62,
+            "stage": 66,
             "total": 136,
             "learned": 0,
             "started": 0,
@@ -21238,38 +21466,61 @@
               }
             ],
             "sample": [
-              "代わる代わる",
-              "休める",
-              "歪",
-              "体つき"
+              "生きがい",
+              "畜生",
+              "目下",
+              "儲"
             ],
             "open": false
           },
           {
-            "stage": 63,
-            "total": 133,
+            "stage": 67,
+            "total": 134,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "噛",
-              "塵",
-              "夜具",
-              "夜更け"
+              "詫び",
+              "誠",
+              "詫",
+              "負かす"
             ],
             "open": false
           },
           {
-            "stage": 64,
+            "stage": 68,
+            "total": 135,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "カテゴリ",
+              "ホール",
+              "巾",
+              "ボルト"
+            ],
+            "open": false
+          },
+          {
+            "stage": 69,
             "total": 137,
             "learned": 0,
             "started": 0,
@@ -21284,68 +21535,22 @@
               }
             ],
             "sample": [
-              "月賦",
-              "未だ",
-              "溜",
-              "極めて"
+              "キャッチ",
+              "キャリア",
+              "屑",
+              "キャリア"
             ],
             "open": false
           },
           {
-            "stage": 65,
-            "total": 135,
+            "stage": 70,
+            "total": 136,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "醤",
-              "繕う",
-              "纏め",
-              "惚"
-            ],
-            "open": false
-          },
-          {
-            "stage": 66,
-            "total": 132,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "遅らす",
-              "肘",
-              "重んずる",
-              "金槌"
-            ],
-            "open": false
-          },
-          {
-            "stage": 67,
-            "total": 138,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 34
+                "count": 35
               },
               {
                 "kind": "kanji",
@@ -21353,38 +21558,15 @@
               }
             ],
             "sample": [
-              "駆けっこ",
-              "アクセル",
-              "アプローチ",
-              "萎"
+              "タイル",
+              "ダンプ",
+              "箇",
+              "チームワーク"
             ],
             "open": false
           },
           {
-            "stage": 68,
-            "total": 132,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "ジャンボ",
-              "潰",
-              "ジャンル",
-              "スチーム"
-            ],
-            "open": false
-          },
-          {
-            "stage": 69,
+            "stage": 71,
             "total": 133,
             "learned": 0,
             "started": 0,
@@ -21399,15 +21581,15 @@
               }
             ],
             "sample": [
-              "ネガ",
-              "ハンガー",
-              "庇",
-              "バッテリー"
+              "勿",
+              "モニター",
+              "ヤング",
+              "ユニフォーム"
             ],
             "open": false
           },
           {
-            "stage": 70,
+            "stage": 72,
             "total": 130,
             "learned": 0,
             "started": 0,
@@ -21418,20 +21600,20 @@
               },
               {
                 "kind": "kanji",
-                "count": 15
+                "count": 14
               }
             ],
             "sample": [
-              "夙",
-              "レース",
-              "かき回す",
-              "ど忘れ"
+              "崖",
+              "なんなり",
+              "干し",
+              "掠"
             ],
             "open": false
           },
           {
-            "stage": 71,
-            "total": 134,
+            "stage": 73,
+            "total": 133,
             "learned": 0,
             "started": 0,
             "kinds": [
@@ -21445,45 +21627,22 @@
               }
             ],
             "sample": [
-              "やけに",
-              "アクセル",
-              "柵",
-              "イエス"
+              "いざ",
+              "咳",
+              "うたた寝",
+              "おっかない"
             ],
             "open": false
           },
           {
-            "stage": 72,
-            "total": 132,
-            "learned": 0,
-            "started": 0,
-            "kinds": [
-              {
-                "kind": "word",
-                "count": 33
-              },
-              {
-                "kind": "kanji",
-                "count": 15
-              }
-            ],
-            "sample": [
-              "躯",
-              "レース",
-              "レース",
-              "綻"
-            ],
-            "open": false
-          },
-          {
-            "stage": 73,
+            "stage": 74,
             "total": 134,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 33
+                "count": 34
               },
               {
                 "kind": "kanji",
@@ -21491,15 +21650,38 @@
               }
             ],
             "sample": [
-              "弛み",
-              "溺",
-              "強",
-              "当て字"
+              "バット",
+              "閊",
+              "バッド",
+              "パンク"
             ],
             "open": false
           },
           {
-            "stage": 74,
+            "stage": 75,
+            "total": 135,
+            "learned": 0,
+            "started": 0,
+            "kinds": [
+              {
+                "kind": "word",
+                "count": 34
+              },
+              {
+                "kind": "kanji",
+                "count": 14
+              }
+            ],
+            "sample": [
+              "務まる",
+              "参上",
+              "取り付ける",
+              "僅"
+            ],
+            "open": false
+          },
+          {
+            "stage": 76,
             "total": 136,
             "learned": 0,
             "started": 0,
@@ -21514,33 +21696,33 @@
               }
             ],
             "sample": [
-              "点線",
-              "焚き火",
-              "照り返す",
-              "騙"
+              "放り込む",
+              "故",
+              "諺",
+              "数詞"
             ],
             "open": false
           },
           {
-            "stage": 75,
-            "total": 62,
+            "stage": 77,
+            "total": 135,
             "learned": 0,
             "started": 0,
             "kinds": [
               {
                 "kind": "word",
-                "count": 15
+                "count": 34
               },
               {
                 "kind": "kanji",
-                "count": 7
+                "count": 14
               }
             ],
             "sample": [
-              "謝絶",
-              "顎",
-              "貫禄",
-              "賜る"
+              "笑",
+              "箇条書き",
+              "鞠",
+              "粋"
             ],
             "open": false
           }
@@ -21558,11 +21740,11 @@
         "kind": null,
         "unit": null,
         "imageUrl": null,
-        "total": 30746,
+        "total": 32095,
         "due": 25,
         "learning": 12,
-        "unseen": 1420,
-        "locked": 29231
+        "unseen": 1426,
+        "locked": 30574
       },
       {
         "id": "kind:dialogue",
@@ -21656,11 +21838,11 @@
         "kind": "word",
         "unit": null,
         "imageUrl": null,
-        "total": 22452,
+        "total": 23801,
         "due": 5,
         "learning": 5,
-        "unseen": 535,
-        "locked": 21909
+        "unseen": 541,
+        "locked": 23252
       },
       {
         "id": "unit:hiragana",
@@ -23382,11 +23564,11 @@
         "kind": null,
         "unit": null,
         "imageUrl": null,
-        "total": 4429,
+        "total": 4623,
         "due": 20,
         "learning": 7,
         "unseen": 292,
-        "locked": 4050
+        "locked": 4244
       },
       {
         "id": "kind:dialogue",
@@ -23480,11 +23662,11 @@
         "kind": "word",
         "unit": null,
         "imageUrl": null,
-        "total": 2438,
+        "total": 2632,
         "due": 0,
         "learning": 0,
         "unseen": 0,
-        "locked": 2438
+        "locked": 2632
       },
       {
         "id": "unit:hiragana",
@@ -23904,42 +24086,42 @@
       "extrasLeft": 20
     },
     "extrasLeft": 19,
-    "newAvailable": 972,
+    "newAvailable": 974,
     "stageWait": null
   },
   "stageProgress": [
     {
       "level": "N5",
       "stage": 2,
-      "stages": 48,
+      "stages": 49,
       "learned": 0,
       "total": 79
     },
     {
       "level": "N4",
       "stage": 1,
-      "stages": 21,
+      "stages": 22,
       "learned": 3,
-      "total": 120
+      "total": 126
     },
     {
       "level": "N3",
       "stage": 1,
-      "stages": 52,
+      "stages": 53,
       "learned": 0,
       "total": 141
     },
     {
       "level": "N2",
       "stage": 1,
-      "stages": 41,
+      "stages": 43,
       "learned": 0,
       "total": 138
     },
     {
       "level": "N1",
       "stage": 1,
-      "stages": 75,
+      "stages": 77,
       "learned": 0,
       "total": 144
     }
@@ -24132,7 +24314,7 @@
         "turnCount": 14,
         "keywords": "雨が降りそうだね。 あめ が ふりそう だ ね。 Looks like rain. 洗濯物を取り込みましょうか。 せんたくもの お とりこみましょう か。 Shall I bring the washing in? お願いします。助かります。 おねがいします。たすかります。 Please do. That helps. 取り込みました。たたんでおきましょうか。 とりこみました。たたんで おきましょう か。 I've brought it in. Shall I fold it too? ありがとう。じゃあ、私はアイロンをかけるね。 ありがとう。じゃあ、わたし わ アイロン お かける ね。 Thanks. I'll do the ironing then. 分かりました。靴下はどこに置きますか。 わかりました。くつした わ どこ に おきます か。 Got it. Where should I put the socks? 引き出しに入れておいて。あ、明日も洗濯物、干す予定？ ひきだし に いれて おいて。あ、あした も せんたくもの、ほす よてい？ Put them in the drawer. Oh, are you planning to hang out more laundry tomorrow? はい、明日晴れたら干します。 はい、あした はれたら ほします。 Yes, if it's sunny tomorrow I'll hang it out. 分かった。じゃあ、洗剤がもうすぐ切れそうだから、買っておいてくれる？ わかった。じゃあ、せんざい が もうすぐ きれそう だ から、かって おいて くれる？ Got it. Oh, the detergent is about to run out, can you pick some up? はい、今日買ってきます。 はい、きょう かって きます。 Sure, I'll buy some today. それと、洗濯機の調子も悪いみたい。排水がうまくいかないの。 それと、せんたくき の ちょうし も わるい みたい。はいすい が うまく いかない の。 Also, the washing machine seems off too. The drainage isn't working right. それは困りますね。管理会社に修理をお願いしましょうか。 それ わ こまります ね。かんりがいしゃ に しゅうり お おねがいしましょう か。 That's a problem. Shall we ask the management company to repair it? そうしましょう。電話して、来週の火曜日に来てもらうことになったの。 そう しましょう。でんわ して、らいしゅう の かようび に きて もらう こと に なった の。 Let's do that. I called, and it's been arranged for them to come next Tuesday. 分かりました。火曜日は家にいるようにします。 わかりました。かようび わ いえ に いる よう に します。 Got it. I'll make sure to be home on Tuesday. ",
         "learned": false,
-        "coverage": 0.03,
+        "coverage": 0.02,
         "practised": false
       },
       {
@@ -24454,7 +24636,7 @@
         "turnCount": 12,
         "keywords": "どちらまで。 どちら まで。 Where to? 東京駅までお願いします。 とうきょうえき まで おねがいします。 Tokyo Station, please. 東京駅まで、大体三十分くらいですね。 とうきょうえき まで、だいたい さんじゅっぷん くらい です ね。 To Tokyo Station, about thirty minutes. そうですか。渋滞はありますか。 そう です か。じゅうたい わ あります か。 I see. Is there traffic? 高速を使いますか。 こうそく お つかいます か。 Shall I take the expressway? はい、お願いします。急いでいますので。 はい、おねがいします。いそいで います ので。 Yes please, I am in a hurry. すみません、事故で高速が渋滞しているみたいです。一般道の方が早いかもしれません。 すみません、じこ で こうそく が じゅうたい して いる みたい です。いっぱんどう の ほう が はやい かも しれません。 Sorry, there's an accident and the expressway looks jammed. The regular road might be faster. それなら一般道でお願いします。 それなら いっぱんどう で おねがいします。 In that case, the regular road, please. 分かりました。あと二十分くらいで着きます。 わかりました。あと にじゅっぷん くらい で つきます。 Got it. We'll get there in about twenty more minutes. あそこの信号を過ぎたら、駅の入り口が右手に見えますよね。 あそこ の しんごう お すぎたら、えき の いりぐち が みぎて に みえます よ ね。 After that light up ahead, the station entrance is on the right, isn't it? そうですね、その通りです。着きました。二千円になります。 そう です ね、その とおり です。つきました。にせんえん に なります。 That's right, exactly. Here we are. That'll be two thousand yen. カードで払えますか。 カード で はらえます か。 Can I pay by card? ",
         "learned": false,
-        "coverage": 0.05,
+        "coverage": 0.04,
         "practised": false
       },
       {
@@ -25762,230 +25944,209 @@
     ]
   },
   "crossword": {
-    "puzzleKey": "35b65fd8f76b5750eb070cdb",
+    "puzzleKey": "7b5b679475b5ba489195a384",
     "level": "N5",
     "source": "daily",
     "script": "hiragana",
     "size": 5,
     "cells": [
       [
-        "ま",
-        "い",
-        "に",
-        "ち",
-        null
-      ],
-      [
-        "い",
         null,
-        null,
-        "ち",
-        "ず"
-      ],
-      [
         "あ",
-        "た",
-        "ま",
-        null,
-        null
-      ],
-      [
-        "さ",
-        null,
-        "が",
-        null,
+        "ち",
+        "ら",
         null
       ],
       [
         null,
-        "ぬ",
-        "る",
+        "ぶ",
+        null,
         "い",
+        "み"
+      ],
+      [
+        null,
+        "な",
+        null,
+        "し",
+        null
+      ],
+      [
+        "ま",
+        "い",
+        "し",
+        "ゆ",
+        "う"
+      ],
+      [
+        "え",
+        null,
+        null,
+        "う",
         null
       ]
     ],
     "entries": [
       {
-        "form": "毎日",
-        "reading": "まいにち",
+        "form": "あちら",
+        "reading": "あちら",
         "meanings": [
-          "every day",
-          "daily"
+          "that way",
+          "that direction",
+          "over there"
         ],
-        "pos": "noun",
-        "wordId": "7475b67c-3081-49d9-81ce-4065be5e79f2",
+        "pos": "pronoun",
+        "wordId": "w-jmdict-1483185",
         "answer": [
-          "ま",
-          "い",
-          "に",
-          "ち"
+          "あ",
+          "ち",
+          "ら"
         ],
-        "clue": "every day; daily (noun)",
-        "audio": "/audio/words/Ruvx_KoQ8MHUJBCX.m4a",
+        "clue": "that way; that direction (pronoun)",
+        "audio": "/audio/words/CEglv9DokfIwywiU.m4a",
         "number": 1,
         "direction": "across",
         "row": 0,
-        "col": 0
+        "col": 1
       },
       {
-        "form": "毎朝",
-        "reading": "まいあさ",
+        "form": "危ない",
+        "reading": "あぶない",
         "meanings": [
-          "every morning"
+          "dangerous",
+          "risky",
+          "hazardous"
         ],
-        "pos": "noun",
-        "wordId": "8c5d3deb-3d5e-4808-9058-cb502a0aa843",
+        "pos": "i-adjective",
+        "wordId": "d05142f5-a19c-4979-8444-0c2780748a66",
         "answer": [
-          "ま",
-          "い",
           "あ",
-          "さ"
+          "ぶ",
+          "な",
+          "い"
         ],
-        "clue": "every morning (noun)",
-        "audio": "/audio/words/I7DSIsHZ45PHWQpJ.m4a",
+        "clue": "dangerous; risky (adjective)",
+        "audio": "/audio/words/xrq57ExbXlYwBunI.m4a",
         "number": 1,
         "direction": "down",
         "row": 0,
-        "col": 0
+        "col": 1
       },
       {
-        "form": "父",
-        "reading": "ちち",
+        "form": "来週",
+        "reading": "らいしゅう",
         "meanings": [
-          "father"
+          "next week"
         ],
         "pos": "noun",
-        "wordId": "ee283026-0bb8-448f-83e8-204fe427c7b9",
+        "wordId": "69bd1b49-0ef7-4e14-8ec2-7cdbb23cf8d1",
         "answer": [
-          "ち",
-          "ち"
+          "ら",
+          "い",
+          "し",
+          "ゆ",
+          "う"
         ],
-        "clue": "father (noun)",
-        "audio": "/audio/words/smhnh6-jjirq7LMj.m4a",
+        "clue": "next week (noun)",
+        "audio": "/audio/words/AK0DJOZpaZ-M0G4J.m4a",
         "number": 2,
         "direction": "down",
         "row": 0,
         "col": 3
       },
       {
-        "form": "地図",
-        "reading": "ちず",
+        "form": "意味",
+        "reading": "いみ",
         "meanings": [
-          "map",
-          "atlas",
-          "chart"
+          "meaning",
+          "significance",
+          "sense"
         ],
         "pos": "noun",
-        "wordId": "adec75d6-6db2-4e3a-a1f6-d55b5854f50f",
+        "wordId": "6dc14eb2-cc88-4692-9248-870b48fd597e",
         "answer": [
-          "ち",
-          "ず"
+          "い",
+          "み"
         ],
-        "clue": "map; atlas (noun)",
-        "audio": "/audio/words/1OCcR68Yh1pZT7ln.m4a",
+        "clue": "meaning; significance (noun)",
+        "audio": "/audio/words/9FbECX-6oPkgw_D8.m4a",
         "number": 3,
         "direction": "across",
         "row": 1,
         "col": 3
       },
       {
-        "form": "頭",
-        "reading": "あたま",
+        "form": "毎週",
+        "reading": "まいしゅう",
         "meanings": [
-          "head"
+          "every week"
         ],
         "pos": "noun",
-        "wordId": "c2034829-3866-4253-9f8d-34ad39fa9bae",
+        "wordId": "1b08731d-8e91-4500-9966-d90c60980557",
         "answer": [
-          "あ",
-          "た",
-          "ま"
+          "ま",
+          "い",
+          "し",
+          "ゆ",
+          "う"
         ],
-        "clue": "head (noun)",
-        "audio": "/audio/words/wnjtOZe-1GhyE44d.m4a",
+        "clue": "every week (noun)",
+        "audio": "/audio/words/SH65BOmZNBYJ7Iav.m4a",
         "number": 4,
         "direction": "across",
-        "row": 2,
+        "row": 3,
         "col": 0
       },
       {
-        "form": "曲がる",
-        "reading": "まがる",
+        "form": "前",
+        "reading": "まえ",
         "meanings": [
-          "to bend",
-          "to curve",
-          "to warp"
+          "in front (of)",
+          "before (e.g. a building)"
         ],
-        "pos": "godan verb",
-        "wordId": "76a0c350-7535-49a5-be13-21a8eab3a918",
+        "pos": "noun",
+        "wordId": "90a2b1cd-a6ca-4cb4-af57-cf3ec388776f",
         "answer": [
           "ま",
-          "が",
-          "る"
+          "え"
         ],
-        "clue": "to bend; to curve (verb)",
-        "audio": "/audio/words/6wFK7GV-0VvB290A.m4a",
-        "number": 5,
+        "clue": "in front (of); before (e.g. a building) (noun)",
+        "audio": "/audio/words/BMRhIoTL6fZNDFVM.m4a",
+        "number": 4,
         "direction": "down",
-        "row": 2,
-        "col": 2
-      },
-      {
-        "form": "温い",
-        "reading": "ぬるい",
-        "meanings": [
-          "lukewarm",
-          "tepid"
-        ],
-        "pos": "i-adjective",
-        "wordId": "f92b68a9-9274-420e-9a93-e39ee7323e53",
-        "answer": [
-          "ぬ",
-          "る",
-          "い"
-        ],
-        "clue": "lukewarm; tepid (adjective)",
-        "audio": "/audio/words/f-VZICvvBoUWf4Gh.m4a",
-        "number": 6,
-        "direction": "across",
-        "row": 4,
-        "col": 1
+        "row": 3,
+        "col": 0
       }
     ],
     "bonus": {
-      "form": "小さい",
-      "reading": "ちいさい",
+      "form": "中",
+      "reading": "ちゅう",
       "meanings": [
-        "small",
-        "little",
-        "tiny"
+        "medium (size)",
+        "average (grade, level, etc.)",
+        "middle"
       ],
-      "pos": "i-adjective",
-      "wordId": "f9f80b7b-3c6b-4e48-8bc3-d39f36196925",
+      "pos": "noun",
+      "wordId": "074c97b1-895d-40ab-88e2-48490a941cab",
       "answer": [
         "ち",
-        "い",
-        "さ",
-        "い"
+        "ゆ",
+        "う"
       ],
-      "clue": "small; little (adjective)",
-      "audio": "/audio/words/eGm_0s12OJJb9tFP.m4a",
+      "clue": "medium (size); average (grade, level, etc.) (noun)",
+      "audio": "/audio/words/VOOyCFsQqim0fUFO.m4a",
       "cells": [
         [
           0,
-          3
-        ],
-        [
-          0,
-          1
+          2
         ],
         [
           3,
-          0
+          3
         ],
         [
-          1,
-          0
+          3,
+          4
         ]
       ]
     },

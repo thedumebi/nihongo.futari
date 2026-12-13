@@ -199,6 +199,12 @@ function PATTERN_VERB_CLASS(form: string): 'ichidan' | 'suru' | 'godan' | null {
 const PATTERN_STOPLIST = new Set(['とて', 'がち', 'の中', 'なり', 'たま', 'あり'])
 
 /**
+ * Patterns whose last particle is part of them, kept whole by the trim below:
+ * once ばかり was a word, 〜ばかりか became ばかり | か, the topic losing its か.
+ */
+const PATTERN_WHOLE = new Set(['ばかりか'])
+
+/**
  * A run of a pattern column that is only the copula and a particle: the
  * "+ ですか" of "どこ + ですか" frames the topic, and claimed as a word it
  * glossed every ですか in the app as "Where?".
@@ -231,6 +237,12 @@ function gluesTwoWords(form: string, byForm: Map<string, WordGloss>): boolean {
   return false
 }
 
+/** What follows a verb's ます stem as one word: too much, easy to, hard to, let's. Not かける: 出かける is a verb of its own. */
+const STEM_TAILS = ['すぎる', 'すぎます', 'すぎました', 'すぎて', 'すぎた', 'やすい', 'にくい', 'ましょう', 'ましょうか']
+
+/** The endings a passive is met in. Not て, which ends short of 言われても. */
+const DERIVED_ENDINGS = new Set(['masu', 'masen', 'mashita', 'masen-deshita', 'ta', 'nai', 'nakatta'])
+
 /** The ます stem of a conjugated verb: 食べ from 食べます. */
 function masuStem(forms: ReturnType<typeof conjugateAll>): string | undefined {
   const masu = forms.find(c => c.form === 'masu')?.surface
@@ -248,17 +260,32 @@ function masuStem(forms: ReturnType<typeof conjugateAll>): string | undefined {
  * - past + らしい, "apparently did": 来たらしい, not the conditional 来たら | しい.
  * - ない + で, the negative て and the "must" stems: やらないで, しなくては
  *   (otherwise し | なくて | は), しなければ, しなきゃ, しなくちゃ.
+ * - stem + すぎる, やすい, にくい: 見すぎました, 着やすい. Left to the
+ *   tokeniser's fallback, 見すぎました went to 見すぼらしい "shabby", which
+ *   shares the most characters. Not the negative ず: ずに, ずじまい and
+ *   ずにはいられない are lessons, and their examples need the ず.
+ * - The passive in its everyday endings: 行われた, 通られます, 始められません
+ *   (an ichidan potential is spelled the same). A noun spelled with the verb's
+ *   first kanji (行 "line", 通 "expert") is an exact match the fallback never
+ *   gets past. Not a godan potential: 開ける and 続ける are verbs of their own,
+ *   and claimed for 開く and 続く they took 開けます and 続けた.
+ * - stem + ましょう, which 始め "beginning" otherwise takes the front of.
  */
 function verbExtras(forms: ReturnType<typeof conjugateAll>): string[] {
   const stem = masuStem(forms)
   const ta = forms.find(c => c.form === 'ta')?.surface
   const nai = forms.find(c => c.form === 'nai')?.surface
   return [
-    ...(stem ? [`${stem}たい`, `${stem}そう`] : []),
+    ...(stem ? [`${stem}たい`, `${stem}そう`, ...STEM_TAILS.map(tail => `${stem}${tail}`)] : []),
     ...(ta ? [`${ta}らしい`] : []),
     ...(nai?.endsWith('ない')
       ? [`${nai}で`, ...['くて', 'ければ', 'きゃ', 'くちゃ'].map(tail => `${nai.slice(0, -'い'.length)}${tail}`)]
-      : [])
+      : []),
+    ...forms
+      .filter(c => c.form === 'passive')
+      .flatMap(c => conjugateAll({ surface: c.surface, reading: c.reading, verbClass: 'ichidan' }))
+      .filter(c => DERIVED_ENDINGS.has(c.form))
+      .map(c => c.surface)
   ]
 }
 
@@ -275,6 +302,19 @@ const GRAMMAR_POS = new Set(['prt', 'aux', 'aux-v', 'aux-adj', 'suf'])
 
 /** Whether a spelling contains any kanji at all. */
 const HAS_KANJI = /[\u3400-\u4DBF\u4E00-\u9FFF\u3005]/
+
+/** How many kanji a spelling has. */
+const kanjiCount = (form: string) => [...form].filter(c => HAS_KANJI.test(c)).length
+
+/**
+ * A search-only spelling (`sK`) that puts a kanji on a word shown without it:
+ * もたらす's 持たらす, which took 持たず from 持つ, and もしくは's 若くは,
+ * which took 若く from 若い. The other search-only spellings write the kanji
+ * out in kana (日ざし for 日差し, 売れゆき), and those are met in print.
+ */
+function searchOnlyKanji(tags: readonly string[], form: string, primary: string) {
+  return tags.includes('sK') && kanjiCount(form) > kanjiCount(primary)
+}
 
 /** Whether a spelling contains any kana. */
 const HAS_KANA = /[\u3041-\u30FF]/
@@ -491,7 +531,7 @@ async function build(languageCode: string): Promise<Glossary> {
   const inflections: Array<{ surface: string, gloss: WordGloss }> = []
 
   for (const row of ordered) {
-    if (row.tags.some(tag => RARE_TAGS.has(tag)))
+    if (row.tags.some(tag => RARE_TAGS.has(tag)) || searchOnlyKanji(row.tags, row.form, row.primaryForm))
       continue
 
     // A single character is claimed only by the word actually WRITTEN that
@@ -822,7 +862,7 @@ async function patterns(languageCode: string, claimed: Map<string, WordGloss>): 
           return cut !== raw && [...cut].length >= 2 && (claimed.has(cut) || ownRuns.has(cut)) ? cut : raw
         }
         const copula = trim(/(?:です|ます|でした)$/)
-        const form = copula !== raw ? copula : trim(/[はをにがでもとやへか]$/)
+        const form = copula !== raw || PATTERN_WHOLE.has(raw) ? copula : trim(/[はをにがでもとやへか]$/)
         // Single characters are left alone. They are particles the dictionary
         // already holds, and claiming the rest — い from an adjective pattern, た
         // from the past tense — told `check:examples` that a shredded run was

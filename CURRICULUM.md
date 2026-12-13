@@ -460,8 +460,14 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 - [ ] Owner: approve the 35 etymology entries seed 222 moved to the new
   lessons (review queue, "Moved from the retired lesson ..."). Four that
   repeated the new lesson's own entry went with the old lessons.
-- [ ] Owner: ~500 list words were never imported (あそこ, いつ, コーヒー).
-  Adding them is a curriculum change.
+- [x] Seeds 223-227: the list words that were never imported (あそこ, いつ,
+  コーヒー) added at their level: 422 words (N5 51, N4 55, N3 73, N2 114,
+  N1 129) with meaning, reading and listening cards, and conjugation drills
+  for N5 verbs. Left out on purpose: the one-kanji affixes, counters and
+  stems (～化, 再～, ～回, 長), which would claim their kanji in every
+  line, and しまった, ところで, ことに and ぽい, which would swallow
+  〜てしまった, 〜たところで, ことにほかならない and っぽい. Sentence
+  links, clips and grammar furigana regenerated to match.
 
 ## Log
 

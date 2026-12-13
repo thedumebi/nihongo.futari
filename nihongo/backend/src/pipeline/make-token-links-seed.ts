@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import db, { connection } from '@nihongo/shared/db'
+import { toHiragana } from '@nihongo/shared/lib'
 import { sql } from 'drizzle-orm'
 import { readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -58,13 +59,18 @@ async function main(): Promise<void> {
       const now = live.get(`${old.char_start}|${old.surface}`)
       if (!now || now.wordId === old.word_id)
         continue
+      const from = old.word_id ? words.get(old.word_id) : undefined
+      // Kept, not unlinked, where the stored word reads exactly as the token
+      // does: the glossary may lose a word the author wrote whole (一生けんめい,
+      // once 一生 is a word of its own) without the link having been wrong.
+      if (!now.wordId && from && now.reading !== null && toHiragana(now.reading.replace(/\s/g, '')) === toHiragana(from.reading))
+        continue
       const to = now.wordId ? words.get(now.wordId) : undefined
       // A seed finds words by ent_seq. A word without one (seed:words adds a
       // few) is left to the next tokenise run rather than linked by id.
       if (now.wordId && to?.ent_seq == null)
         continue
       changes.push({ sentenceId: s.id, index: old.index, surface: old.surface, entSeq: to?.ent_seq ?? null })
-      const from = old.word_id ? words.get(old.word_id) : undefined
       const key = `${from ? `${from.form} ${from.reading}` : '-'} -> ${to ? `${to.form} ${to.reading}` : '-'}`
       const seen = tally.get(key)
       tally.set(key, { n: (seen?.n ?? 0) + 1, example: seen?.example ?? s.text })
