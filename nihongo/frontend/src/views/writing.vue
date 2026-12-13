@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HandwritingGrade, Stroke, WritingCharacter } from '@nihongo/shared/types'
 
-import { gradeHandwriting, kanaToRomaji, samplePath } from '@nihongo/shared/lib'
+import { gradeHandwriting, samplePath } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
 import { ChevronRight, Eraser, Eye, Lightbulb, RotateCcw, SlidersHorizontal } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -15,6 +15,7 @@ import Segmented from '@/components/ui/segmented.vue'
 import SwitchRow from '@/components/ui/switch-row.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
 import WritingCanvas from '@/components/writing/writing-canvas.vue'
+import WritingReadings from '@/components/writing/writing-readings.vue'
 import { celebrationOpen, useAnswerStreak } from '@/composables/use-answer-streak'
 import { ROUTES } from '@/constants'
 
@@ -271,16 +272,6 @@ const pickerSummary = computed(() => {
   return [label, picked, ...(shuffle.value ? ['shuffled'] : [])].join(' · ')
 })
 
-/**
- * A kanji reading as the card shows it: the kana, with the okurigana after
- * KANJIDIC's dot set apart (た + べる), and the romaji under it, so 一 says
- * いち, ichi, and not only "one".
- */
-function readingParts(reading: string): { stem: string, okurigana: string, romaji: string } {
-  const [stem = '', okurigana = ''] = reading.split('.')
-  return { stem, okurigana, romaji: kanaToRomaji(stem + okurigana) }
-}
-
 const ISSUE_TEXT: Record<string, string> = {
   'too-few-strokes': 'Missing a stroke',
   'too-many-strokes': 'One stroke too many',
@@ -465,15 +456,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           </div>
         </div>
 
-        <!-- How a kanji is said: on in katakana, kun in hiragana, each with
-             its romaji, so the card teaches いち as well as "one". A kana's
-             romaji already sits beside it. -->
-        <ul v-if="current.kind === 'kanji' && current.readings.length" class="flex flex-wrap gap-x-5 gap-y-2">
-          <li v-for="r in current.readings.map(readingParts)" :key="r.stem + r.okurigana" class="leading-tight">
-            <span class="text-lg text-heading" style="font-family: var(--font-jp)">{{ r.stem }}<span v-if="r.okurigana" class="text-muted">{{ r.okurigana }}</span></span>
-            <span class="block text-xs text-muted">{{ r.romaji }}</span>
-          </li>
-        </ul>
+        <!-- A kanji's readings; a kana's romaji already sits beside it. -->
+        <WritingReadings v-if="current.kind === 'kanji'" :readings="current.readings" />
 
         <WritingCanvas
           ref="canvas"

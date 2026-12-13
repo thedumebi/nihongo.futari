@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getCharacter, getQueue } from './writing.service.js'
+import { getCharacter, getQueue, kanjiReadingsByCharacter } from './writing.service.js'
 
 describe('writing readings', () => {
   it('gives each queued kanji its readings, on first, not just its meaning', async () => {
@@ -16,5 +16,12 @@ describe('writing readings', () => {
     expect((await getCharacter('ja', '食'))?.readings).toEqual(['ショク', 'ジキ', 'た.べる', 'く.う'])
     // 行う is the more frequent word, but 行く is N5 and 行う N4.
     expect((await getCharacter('ja', '行'))?.readings.slice(2)).toEqual(['い.く', 'ゆ.く'])
+  })
+
+  it('gives a review card the same readings as the Writing page, by character', async () => {
+    const byCharacter = await kanjiReadingsByCharacter('lang-ja', ['食', '行', '🙂'])
+    expect(byCharacter.get('食')).toEqual((await getCharacter('ja', '食'))?.readings)
+    expect(byCharacter.get('行')).toEqual((await getCharacter('ja', '行'))?.readings)
+    expect(byCharacter.has('🙂')).toBe(false)
   })
 })

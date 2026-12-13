@@ -51,6 +51,7 @@ import Button from '@/components/ui/button.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
 import WritingCanvas from '@/components/writing/writing-canvas.vue'
+import WritingReadings from '@/components/writing/writing-readings.vue'
 import { answerModeFor, instructionFor, scriptFor } from '@/composables/use-answer-mode'
 import { celebrationOpen, useAnswerStreak } from '@/composables/use-answer-streak'
 import { playAudio } from '@/composables/use-audio'
@@ -614,6 +615,12 @@ const newWay = computed(() => {
  * same path an offline review takes.
  */
 const isCanvas = computed(() => current.value?.inputMode === 'canvas')
+/** A writing card's romaji (kana) or meaning (kanji), and a kanji's readings. */
+const writingLabel = computed(() => isCanvas.value ? String(current.value?.prompt?.label ?? '') : '')
+const writingReadings = computed(() => {
+  const readings = current.value?.prompt?.readings
+  return isCanvas.value && current.value?.kind === 'kanji' && Array.isArray(readings) ? readings.map(String) : []
+})
 
 /**
  * Cloze cards: a sentence with one word removed.
@@ -965,6 +972,17 @@ const referenceStrokes = computed<ReferenceStroke[]>(() => {
   return Array.isArray(strokes) ? strokes as ReferenceStroke[] : []
 })
 const canvas = ref<InstanceType<typeof WritingCanvas> | null>(null)
+const canvasTools = ref<HTMLElement | null>(null)
+// A writing card opens with its tools and Check on screen: the page scrolls
+// only as far as it must, so the character and its romaji stay in view.
+// Watches the row itself as well as the card: on the first card the row
+// renders after the card arrives.
+watch([current, canvasTools], async () => {
+  if (!isCanvas.value)
+    return
+  await nextTick()
+  requestAnimationFrame(() => canvasTools.value?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+})
 const drawnStrokes = ref<Stroke[]>([])
 const handwriting = ref<HandwritingGrade | null>(null)
 
@@ -2287,8 +2305,8 @@ watch(() => lang.code, () => {
 
             <p
               v-else-if="!isOrdering && character && !seriesView"
-              class="mt-8 text-center leading-none [word-break:keep-all]"
-              :class="characterSize"
+              class="text-center leading-none [word-break:keep-all]"
+              :class="isCanvas ? 'mt-3 text-5xl' : ['mt-8', characterSize]"
               style="font-family: var(--font-jp)"
             >
               <FuriganaText
@@ -2313,7 +2331,16 @@ watch(() => lang.code, () => {
             <p v-if="subLabel && revealed" class="mt-3 text-center text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">
               {{ subLabel }}
             </p>
-            <div class="mb-8" />
+            <!-- What you are writing, said aloud: a kana's romaji, a kanji's
+                 meaning and readings, as the Writing page shows them. Without
+                 it you could copy に perfectly and never learn it is "ni". -->
+            <div v-if="isCanvas && writingLabel" class="mt-2 flex flex-col items-center gap-2">
+              <p class="text-center text-base" :class="writingReadings.length ? 'text-[var(--color-text)]' : 'text-lg text-[var(--color-muted)]'">
+                {{ writingLabel }}
+              </p>
+              <WritingReadings :readings="writingReadings" centered />
+            </div>
+            <div :class="isCanvas ? 'mb-4' : 'mb-8'" />
 
             <!--
             The word on its own, beside the sentence. Held to the same reveal
@@ -2404,7 +2431,7 @@ watch(() => lang.code, () => {
 
             <form v-if="!isDialogue && !isSpeak" id="study-answer" class="flex flex-col gap-4" @submit.prevent="onEnter">
               <AnswerCue
-                v-if="answerScript && !revealed"
+                v-if="answerScript && !revealed && !isCanvas"
                 :key="current.promptId + index"
                 :script="answerScript"
                 :instruction="instruction"
@@ -2432,7 +2459,14 @@ watch(() => lang.code, () => {
                 @remove="removeTile"
               />
 
-              <div v-else-if="isCanvas" class="flex flex-col gap-3">
+              <!-- Held to the screen's height so the tools and Check sit under
+                   it without scrolling: on a phone the full-width square pushed
+                   Check below the fold, and every card meant a scroll. 26rem is
+                   what shares the screen with it (session bar and banner about
+                   12rem, card label, character and romaji 8rem, tool row and
+                   Skip 6rem); 15rem keeps it drawable on the smallest phones,
+                   where the open card scrolls the tools into view instead. -->
+              <div v-else-if="isCanvas" class="mx-auto flex w-full max-w-[max(15rem,min(100%,calc(100dvh-26rem)))] flex-col gap-3">
                 <WritingCanvas
                   ref="canvas"
                   :reference="referenceStrokes"
@@ -2440,14 +2474,15 @@ watch(() => lang.code, () => {
                   :disabled="revealed"
                   @update:strokes="drawnStrokes = $event"
                 />
-                <div v-if="!revealed" class="flex gap-2">
+                <div v-if="!revealed" ref="canvasTools" class="flex gap-2">
                   <button
                     type="button"
                     class="flex-1 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm transition hover:border-[var(--color-text)]"
-                    :class="showGuide ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'"
+                    :class="showGuide ? 'bg-washi text-[var(--color-text)]' : 'text-[var(--color-muted)]'"
+                    :aria-pressed="showGuide"
                     @click="showGuide = !showGuide"
                   >
-                    {{ showGuide ? 'Hide guide' : 'Show guide' }}
+                    Guide
                   </button>
                   <button
                     type="button"
@@ -2462,6 +2497,13 @@ watch(() => lang.code, () => {
                     @click="canvas?.clear()"
                   >
                     Clear
+                  </button>
+                  <button
+                    type="submit"
+                    class="flex-1 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-bg transition disabled:opacity-40"
+                    :disabled="drawnStrokes.length === 0"
+                  >
+                    Check
                   </button>
                 </div>
               </div>
@@ -2484,7 +2526,7 @@ watch(() => lang.code, () => {
                 → {{ romajiPreview }}
               </p>
               <Button
-                v-if="!revealed && !picksAnswer"
+                v-if="!revealed && !picksAnswer && !isCanvas"
                 type="submit"
                 variant="primary"
                 block

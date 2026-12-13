@@ -142,6 +142,21 @@ async function readingsFor(kanjiRows: Array<{ id: string, character: string }>):
   return byKanji
 }
 
+/**
+ * The same readings, looked up by character, for a review card that asks you
+ * to write a kanji: the queue holds the character, not the kanji row.
+ */
+export async function kanjiReadingsByCharacter(languageId: string, characters: readonly string[]): Promise<Map<string, string[]>> {
+  if (characters.length === 0)
+    return new Map()
+  const rows = await db
+    .select({ id: kanji.id, character: kanji.character })
+    .from(kanji)
+    .where(and(eq(kanji.languageId, languageId), inArray(kanji.character, [...characters])))
+  const byId = await readingsFor(rows)
+  return new Map(rows.map(r => [r.character, byId.get(r.id) ?? []]))
+}
+
 /** One character's reference strokes, looked up by the character itself. */
 export async function getCharacter(languageCode: string, character: string): Promise<WritingCharacter | null> {
   const langId = await languageId(languageCode)

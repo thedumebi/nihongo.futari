@@ -109,6 +109,7 @@ import { loadSeries } from './phonetics.service.js'
 import { learnerProfile, loadUserContext, recomputeProgress, studyLevelOf } from './progress.service.js'
 import { deferAnswer, deferProgress } from './recompute.service.js'
 import { choicePools } from './typed-choices.service.js'
+import { kanjiReadingsByCharacter } from './writing.service.js'
 
 /**
  * SRS persistence.
@@ -1172,6 +1173,33 @@ async function withKanjiReadings(items: StudyQueueItem[]): Promise<StudyQueueIte
   })
 }
 
+/**
+ * A card that asks you to write a kanji says how it is read, as the Writing
+ * page does: up to two on and two kun, in the order a learner meets them. The
+ * prompt holds the single reading the import stored, so 漢 asked for カン
+ * and nothing else, and a kana card showed the glyph with no romaji at all
+ * (the romaji is its `label`, which the card now shows).
+ */
+async function withWritingReadings(items: StudyQueueItem[], languageId: string): Promise<StudyQueueItem[]> {
+  const kanjiToWrite = (i: StudyQueueItem): string | null => {
+    const character = i.prompt?.character
+    return i.kind === 'kanji' && i.prompt?.kind === 'handwriting' && typeof character === 'string' ? character : null
+  }
+  const characters = [...new Set(items.map(kanjiToWrite).filter((c): c is string => c !== null))]
+  if (characters.length === 0)
+    return items
+  // Best effort: the readings help, but a review must not fail for want of them.
+  const byCharacter = await kanjiReadingsByCharacter(languageId, characters).catch((err: unknown) => {
+    pino.warn({ err, languageId, count: characters.length }, 'Writing readings lookup failed; serving the cards without them')
+    return new Map<string, string[]>()
+  })
+  return items.map((item) => {
+    const character = kanjiToWrite(item)
+    const readings = character === null ? undefined : byCharacter.get(character)
+    return readings?.length ? { ...item, prompt: { ...item.prompt, readings } } : item
+  })
+}
+
 /** Kanji this learner has graduated a card for. */
 async function knownKanjiCharacters(userId: string, languageId: string): Promise<Set<string>> {
   const rows = await db.execute<{ character: string }>(sql`
@@ -1770,6 +1798,7 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
   items = await withSenses(items)
   items = await withClozeTwins(items, language.id)
   items = await withKanjiReadings(items)
+  items = await withWritingReadings(items, language.id)
 
   shuffle(items)
 
