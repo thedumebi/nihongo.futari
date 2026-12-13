@@ -170,14 +170,36 @@ export function wellFormed(all: AuthoredReading[]): string[] {
   return problems
 }
 
-/** は, へ and を at the end of a token, spoken わ, え and お in its reading. */
-const SPOKEN_PARTICLE: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
+/** Spoken わ, え and お, and the particle each is written as: は, へ and を. */
+const WRITTEN_PARTICLE: Record<string, string> = { わ: 'は', え: 'へ', お: 'を' }
 
-function spellClosingParticle(surface: string, reading: string): string {
-  const particle = surface.at(-1)!
-  return SPOKEN_PARTICLE[particle] !== undefined && reading.endsWith(SPOKEN_PARTICLE[particle])
-    ? reading.slice(0, -1) + particle
-    : reading
+/**
+ * A token's reading with its particles spelled as written.
+ *
+ * A lesson title claimed whole carries its particles inside one chip, and the
+ * reading speaks them: 抜きにしては is read ぬき に して わ, に越したことはない
+ * に こした こと わ ない. The author's spaces mark each particle as a word of
+ * its own, so a lone わ, え or お is spelled back as は, へ or を, but only as
+ * many times as the written token has that particle, counting from the end:
+ * in お教えを (お おしえ お) the first お is the polite prefix and stays.
+ * An unspaced reading (ぬきにしてわ) has its closing particle spelled back.
+ */
+function spellParticles(surface: string, reading: string): string {
+  const pieces = reading.trim().split(/\s+/u)
+  const left = new Map(Object.values(WRITTEN_PARTICLE).map(p => [p, [...surface].filter(c => c === p).length]))
+  if (pieces.length === 1) {
+    const last = pieces[0]!.slice(-1)
+    const written = WRITTEN_PARTICLE[last]
+    return written !== undefined && surface.endsWith(written) ? pieces[0]!.slice(0, -1) + written : pieces[0]!
+  }
+  for (let k = pieces.length - 1; k >= 0; k--) {
+    const written = WRITTEN_PARTICLE[pieces[k]!]
+    if (written !== undefined && left.get(written)! > 0) {
+      pieces[k] = written
+      left.set(written, left.get(written)! - 1)
+    }
+  }
+  return pieces.join('')
 }
 
 /**
@@ -186,8 +208,8 @@ function spellClosingParticle(surface: string, reading: string): string {
  * The whole-line reading cannot be aligned in one go: it is spaced and has its
  * particles spoken (は→わ), so it does not match the surface. The tokens
  * already carry their slice of it, so aligning token by token is exact, once
- * a lesson title claimed whole (抜きにしては, の上では) has its closing
- * particle spelled back: ぬきにしてわ is read off 抜きにしては.
+ * a lesson title claimed whole (抜きにしては, に越したことはない) has its
+ * particles spelled back (`spellParticles`).
  *
  * `problems` lists every kanji token that could not be given a reading — the
  * sign that `t` and `r` disagree.
@@ -206,7 +228,7 @@ export function lineFurigana(tokens: GlossedToken[]): { segments: FuriganaSegmen
       segments.push({ t: token.t })
       continue
     }
-    const reading = spellClosingParticle(token.t, toHiragana(token.r.replace(/\s/gu, '')))
+    const reading = spellParticles(token.t, toHiragana(token.r))
     // Empty is legitimate: a kanji run split across tokens carries its whole
     // reading on the first one, and the rest read as nothing.
     if (!reading) {

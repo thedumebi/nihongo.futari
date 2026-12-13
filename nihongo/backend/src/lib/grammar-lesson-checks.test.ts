@@ -188,6 +188,26 @@ describe('grammarPatternsBeforeTaught', () => {
     expect(grammarPatternsBeforeTaught([chapter([late, node])], bySpace)).toHaveLength(1)
   })
 
+  it('does not count a later pattern inside a longer one the learner already knows', () => {
+    // いながらにして is taught before にして; the にして inside it is not a use.
+    const whole = lesson({
+      slug: 'inagara-ni-shite',
+      patterns: ['いながらにして'],
+      examples: [
+        { t: '家 に いながらにして わかる。', r: 'いえ に いながらにして わかる。', e: 'You can tell without leaving home.' },
+        { t: '先生です。', r: 'せんせい です。', e: 'I am a teacher.' },
+        { t: '本です。', r: 'ほん です。', e: 'It is a book.' }
+      ]
+    })
+    const niShite = lesson({ slug: 'ni-shite', patterns: ['にして'] })
+    expect(grammarPatternsBeforeTaught([chapter([whole, niShite])], bySpace)).toEqual([])
+    // On its own, at the same place, it is still caught.
+    const bare = lesson({ ...whole, examples: [{ t: '王 にして 詩人', r: 'おう にして しじん', e: 'A king and a poet.' }, ...whole.examples.slice(1)] })
+    expect(grammarPatternsBeforeTaught([chapter([bare, niShite])], bySpace)).toEqual([
+      'n5 1.1 inagara-ni-shite: 「王 にして 詩人」 uses 「にして」, which is not taught until n5 1.2 ni-shite'
+    ])
+  })
+
   it('ignores grammar frozen inside a set phrase, which is taught whole', () => {
     // ごちそうさまでした ends in だ's polite past, but it is said in chapter 1.
     const early = lesson({

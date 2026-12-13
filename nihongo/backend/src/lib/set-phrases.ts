@@ -239,7 +239,45 @@ export function kanaWords(): Array<Pick<WordGloss, 'form' | 'reading' | 'meaning
     ['それに', 'それに', 'besides, on top of that', 'conjunction', true],
     ['いけない', 'いけない', 'must not, no good (plain いけません)', 'expression'],
     ['せずに', 'せずに', 'without doing (する + ずに)', 'expression'],
-    ['せず', 'せず', 'without doing (written; する + ず)', 'expression']
+    ['せず', 'せず', 'without doing (written; する + ず)', 'expression'],
+    // N1's old forms, which the import holds no entry for. Found only where
+    // the author spaces them off: written whole they would take ものを from
+    // 食べるものを, したところで from 宿題をしたところです and であれ from
+    // であれば.
+    ['であれ', 'であれ', 'whether, be it (written command of である)', 'expression'],
+    ['ごとく', 'ごとく', 'like, as (written; old ように)', 'expression'],
+    ['ごとし', 'ごとし', 'is like (old ようだ)', 'expression'],
+    ['いかん', 'いかん', 'depending on, what (it) is (いかんで, いかんによらず)', 'expression'],
+    ['よらず', 'よらず', 'regardless of (written; によらず)', 'expression'],
+    ['とて', 'とて', 'even, as for (written; でも)', 'particle'],
+    ['すら', 'すら', 'even (written さえ)', 'particle'],
+    ['だに', 'だに', 'even (set phrases: 想像だにしない)', 'particle'],
+    ['いわず', 'いわず', 'not only (〜といわず〜といわず: X and Y alike)', 'expression'],
+    ['べからざる', 'べからざる', 'must not, unforgivable (before a noun)', 'expression'],
+    ['べくも', 'べくも', 'could not possibly (べくもない)', 'expression'],
+    ['べくして', 'べくして', 'as was bound to (起こるべくして起こった)', 'expression'],
+    ['あるまじき', 'あるまじき', 'unbecoming of, should never be', 'expression'],
+    ['しかるべき', 'しかるべき', 'proper, ought to (てしかるべきだ)', 'expression'],
+    ['はおろか', 'はおろか', 'let alone, not to mention', 'expression'],
+    ['はさておき', 'はさておき', 'setting aside', 'expression'],
+    ['とはいえ', 'とはいえ', 'even so, although (written)', 'conjunction'],
+    ['ならまだしも', 'ならまだしも', 'if it were X it would be one thing, but', 'expression'],
+    ['にもまして', 'にもまして', 'even more than', 'expression'],
+    ['にひきかえ', 'にひきかえ', 'in contrast to', 'expression'],
+    ['かこつけて', 'かこつけて', 'using (it) as an excuse (にかこつけて)', 'expression'],
+    ['ものともせず', 'ものともせず', 'in defiance of, undaunted by (をものともせず)', 'expression'],
+    ['ともなく', 'ともなく', 'without really meaning to', 'expression'],
+    ['したところで', 'したところで', 'even if (someone) does; for (someone) too (にしたところで)', 'expression'],
+    ['までも', 'までも', 'even if not (ないまでも); even to', 'expression'],
+    ['ものを', 'ものを', 'if only, and yet (regret: 言えばよかったものを)', 'expression'],
+    ['がてら', 'がてら', 'while also, on the way (散歩がてら)', 'expression'],
+    ['かたわら', 'かたわら', 'while also (doing), alongside', 'expression'],
+    ['まみれ', 'まみれ', 'covered in, smeared with', 'suffix'],
+    ['ずくめ', 'ずくめ', 'nothing but, entirely', 'suffix'],
+    ['ずじまい', 'ずじまい', 'ended up never (doing)', 'expression'],
+    ['せざる', 'せざる', 'not doing (する + ざる, before a noun)', 'expression'],
+    ['めいた', 'めいた', '-like, with a touch of (めく)', 'suffix'],
+    ['めいて', 'めいて', 'becoming -like, with a touch of (めく)', 'suffix']
   ]
   return words.map(([form, reading, meaning, pos, claimsForm]) => ({ form, reading, meanings: [meaning], pos, claimsForm }))
 }

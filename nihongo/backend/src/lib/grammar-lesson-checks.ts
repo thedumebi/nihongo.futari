@@ -190,16 +190,39 @@ export function grammarPatternsBeforeTaught(
       // なので is not found in な|の|です, nor どこか in どこ|から. And it must
       // either start on one too, or sit inside a single word: ませんか inside
       // 食べませんか counts, but のに across かいもの|に is two words touching.
-      const endsOnBoundary = (pattern: string) => {
-        const chars = [...outside]
+      const chars = [...outside]
+      const startsOf = (pattern: string) => {
         const want = [...pattern]
-        for (let i = 0; i + want.length <= chars.length; i++) {
-          if (!want.every((c, k) => chars[i + k] === c) || !ends.has(i + want.length))
-            continue
-          if (ends.has(i) || !spansWordBreak(i, want.length))
-            return true
+        const starts: number[] = []
+        for (let k = 0; k + want.length <= chars.length; k++) {
+          if (want.every((c, j) => chars[k + j] === c))
+            starts.push(k)
         }
-        return false
+        return starts
+      }
+      // Where a pattern really occurs: ending on a word boundary, and starting
+      // on one too or sitting inside a single word.
+      const occurrences = (pattern: string) => {
+        const length = [...pattern].length
+        return startsOf(pattern).filter(k => ends.has(k + length) && (ends.has(k) || !spansWordBreak(k, length)))
+      }
+      // A later pattern inside a longer one the learner already knows is not a
+      // use of it: the にして in いながらにして (taught before にして) and the
+      // とは in とはいえ belong to the pattern that holds them. One kana is
+      // never a span: those patterns are matched as whole tokens.
+      const known: Array<[start: number, end: number]> = []
+      for (const [pattern, from] of firstTaught) {
+        const length = [...pattern].length
+        if (from <= i && length > 1)
+          known.push(...occurrences(pattern).map(k => [k, k + length] as [number, number]))
+      }
+      const insideKnown = (start: number, length: number) => known.some(([a, b]) => {
+        const longer = b - a > length
+        return longer && a <= start && start + length <= b
+      })
+      const endsOnBoundary = (pattern: string) => {
+        const length = [...pattern].length
+        return occurrences(pattern).some(k => !insideKnown(k, length))
       }
       for (const [pattern, from] of firstTaught) {
         if (from <= i)

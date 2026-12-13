@@ -141,6 +141,16 @@ describe('lineFurigana', () => {
     })
   })
 
+  it('spells back a particle inside a title claimed whole, but not the polite お', () => {
+    expect(lineFurigana([{ t: '越したことはない', r: 'こした こと わ ない' }])).toEqual({
+      segments: [{ t: '越', r: 'こ' }, { t: 'したことはない' }],
+      problems: []
+    })
+    expect(lineFurigana([{ t: 'お教え', r: 'お おしえ' }]).problems).toEqual([])
+    expect(lineFurigana([{ t: 'お教えを', r: 'お おしえ お' }]).problems).toEqual([])
+    expect(lineFurigana([{ t: '抜きにしては', r: 'ぬきにしてわ' }]).problems).toEqual([])
+  })
+
   it('reports a reading that does not fit the surface', () => {
     expect(lineFurigana([{ t: '話します', r: 'たべます' }]).problems)
       .toEqual(['"話します" does not fit the reading "たべます"'])

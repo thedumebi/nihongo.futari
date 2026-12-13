@@ -389,7 +389,47 @@ Brief: `curriculum/drafter-brief-n2.md`. Reviews and verification:
 
 ## Phase 5: N1
 
-Same content checklist per level.
+Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
+`curriculum/reviews/n1-*.md`.
+
+- [x] Spine checked against N5 to N2 as built (2026-12-13): 140 lessons
+  (138 after the review merges),
+  no slug collides with a lower level, every callback names a built lesson
+  and no lesson builds on a later one. The five slugs moved up from N2
+  (towa-ie, wo-kawakiri-ni, wo-mono-tomo-sezu, mamire, zukume) are not in
+  the N2 data, so N1 owns them.
+- [x] Drafted (Sonnet, six drafters): 140 lessons in 20 chapters
+- [x] Glossary: N1's old forms (であれ, ごとく, いかん, とて, すら, べからざる,
+  はおろか, とはいえ, がてら and 25 more) listed as kana words, found only
+  where the author's reading spaces them off, so ものを in 食べるものを and
+  であれ in であれば stay as they were. No N5 to N2 sentence cuts
+  differently (all 3,725 compared).
+- [x] Checker: a later pattern inside a longer one already taught is not a
+  use of it (the にして in いながらにして, the とは in とはいえ).
+- Noticed, left for the owner: the word import has no 足 "foot", so the
+  tokeniser reads it as 足す and swallows what follows (live: N4
+  足がいたいです is one chip glossed "to add", N3 足の | 痛み). 頭 あたま is
+  filed under N1. The conjugator has no adverbial negative (足りなく,
+  わからなく), so 足りなくなった only cuts by the same fallback. Fixing these
+  re-cuts approved levels.
+- [x] Reviewed (Opus, four reviewers)
+- [x] Merged at review: koto-nashi-ni into nashi-ni-wa (2.1), hyoushi-ni
+  into hazumi-ni (6.6). 138 lessons.
+- [x] Fixed (Sonnet), verified (Fable): both halves "ready for owner
+  approval"; every level's checker passes. Ten N1 patterns narrowed so they
+  no longer fire on lower-level sentences (までです, をもって, とは, といい,
+  なり, にして, つ, ものを, なくして, だの). Readings in hiragana throughout.
+- [x] Seeds: 211-grammar-n1.sql, 212-grammar-n1-quiz.seed.ts,
+  213-grammar-furigana.sql (1,136 texts, all N1 prose). Cut after the N1
+  titles were in the database. Applied locally: 138 published drafts, three
+  old N1 slugs retired. `check:grammar-lessons` passes for every level.
+  Learner goldens updated for the N1 chapters.
+- [x] Checker: particles inside a title claimed whole are spelled back
+  anywhere in it, not only at the end (に越したことはない read
+  に こした こと わ ない), counted against the written particles so the polite
+  お stays.
+- [ ] Owner approves in the review queue
+- [ ] Deployed, audio recorded, checked at 390px
 
 ## Log
 
