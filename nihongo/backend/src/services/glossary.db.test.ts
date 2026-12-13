@@ -17,6 +17,14 @@ describe('glossLine', () => {
     expect(tokens[1]).toEqual(['です', expect.stringMatching(/polite "is"/)])
   })
 
+  it('reads 足 as "foot", not the stem of 足す, and keeps 足りなく whole', async () => {
+    expect((await read('足がいたいです。', 'あし が いたい です。')).map(([t]) => t)).toEqual(['足', 'が', 'いたい', 'です'])
+    expect((await read('足がいたいです。', 'あし が いたい です。'))[0]).toEqual(['足', 'foot, leg'])
+    const tokens = await read('家が足りなくなった。', 'いえ が たりなく なった。')
+    expect(tokens.map(([t]) => t)).toEqual(['家', 'が', '足りなく', 'なった'])
+    expect(tokens[2]![1]).toBe('to be sufficient')
+  })
+
   it('leaves ですか to its pieces, not a pattern column that frames a topic', async () => {
     const tokens = await read('学生ですか。', 'がくせい です か。')
     expect(tokens.map(t => t[0])).toEqual(['学生', 'です', 'か'])

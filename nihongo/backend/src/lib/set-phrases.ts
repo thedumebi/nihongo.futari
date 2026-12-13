@@ -154,6 +154,12 @@ const CORE: Array<[form: string, reading: string, meaning: string, pos: string]>
   ['すぎました', 'すぎました', 'was too (much) (polite)', 'verb'],
   ['すぎません', 'すぎません', 'not too (much) (polite)', 'verb'],
   ['コーヒー', 'こーひー', 'coffee', 'noun'],
+  // The import has no 足 "foot" at all, so the tokeniser took it for the stem
+  // of 足す "to add" and swallowed the kana after it: 足がいたいです was one
+  // chip, glossed "to add". Every listed form of 足りる, 足す and 足る is
+  // longer and still wins; the one that is not, 足りなく, is claimed for
+  // 足りる in the glossary (ADVERBIAL_NEGATIVES).
+  ['足', 'あし', 'foot, leg', 'noun'],
   // N4 endings the import holds no entry for.
   ['みたい', 'みたい', 'seems like, like (casual ようだ)', 'auxiliary'],
   ['みたいな', 'みたいな', 'like (before a noun; casual ような)', 'auxiliary'],

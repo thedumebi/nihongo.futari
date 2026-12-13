@@ -253,6 +253,14 @@ function verbExtras(forms: ReturnType<typeof conjugateAll>): string[] {
   ]
 }
 
+/**
+ * Verbs whose bare adverbial negative (足りなく) is claimed whole. Not every
+ * verb's: 食べなくなりました is one chip a lesson on なくなる is built around,
+ * and a bare なく would also take the なく of だけでなく. But 足 "foot" is a
+ * word of its own, and without this 足りなくなった cut as 足 | りなく.
+ */
+const ADVERBIAL_NEGATIVES = new Set(['足りる'])
+
 /** Whether a spelling contains any kanji at all. */
 const HAS_KANJI = /[\u3400-\u4DBF\u4E00-\u9FFF\u3005]/
 
@@ -569,6 +577,9 @@ async function build(languageCode: string): Promise<Glossary> {
       const forms = conjugateAll({ surface: row.form, reading: row.reading, verbClass })
       for (const surface of [...forms.map(c => c.surface), ...verbExtras(forms)])
         inflections.push({ surface, gloss })
+      const nai = forms.find(c => c.form === 'nai')?.surface
+      if (ADVERBIAL_NEGATIVES.has(row.form) && nai?.endsWith('ない'))
+        inflections.push({ surface: `${nai.slice(0, -'い'.length)}く`, gloss })
 
       // The same forms spelled in kana, ねます and ねそう for 寝る, for the
       // reading index.
