@@ -26,7 +26,10 @@ const due = computed(() => today.value?.due ?? 0)
 
 const SPEAK = computed(() => [
   {
-    to: today.value?.nextSpeak ? ROUTES.SPEAK_SESSION(today.value.nextSpeak.code) : ROUTES.SPEAK,
+    // The list, not the next session: it opens on "Up next" with a Continue
+    // button, so the next one is still a tap away, and every session stays
+    // findable. Jumping straight in left no way to see the rest.
+    to: ROUTES.SPEAK,
     title: 'Speak',
     text: today.value?.nextSpeak
       ? `Next: ${today.value.nextSpeak.titleEn}. Hear the English, say the Japanese.`
@@ -40,11 +43,10 @@ const SPEAK = computed(() => [
     art: spot('teacup')
   },
   {
-    to: today.value?.suggestedReading ? ROUTES.READING_DETAIL(today.value.suggestedReading.code) : ROUTES.READ,
+    // The list, for the same reason as Speak.
+    to: ROUTES.READ,
     title: 'Read aloud',
-    text: today.value?.suggestedReading
-      ? `Suggested: ${today.value.suggestedReading.titleEn}. Short speeches, read at your own pace.`
-      : 'Short speeches to read aloud, scrolling as you go.',
+    text: 'Short speeches to read aloud, scrolling as you go.',
     art: spot('book')
   },
   {
