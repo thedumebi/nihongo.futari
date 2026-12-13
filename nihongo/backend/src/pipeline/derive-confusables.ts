@@ -5,6 +5,8 @@ import { sql } from 'drizzle-orm'
 import { readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { nextSeedNumber } from './lib/seed-number.js'
+
 /**
  * Write the next numbered seed of look-alike kanji.
  *
@@ -36,8 +38,7 @@ async function main(): Promise<void> {
   })
   const pairs = lookAlikes(entries)
 
-  const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
-  const next = String(Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-kanji-confusables.sql`
   const values = pairs.map(p => `  (${q(p.character)}, ${q(p.confusable)}, ${p.score})`).join(',\n')
 

@@ -3,6 +3,7 @@ import { readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { DIALOGUE_LEVELS } from './data/dialogues/levels.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Write the next numbered seed that sets each conversation's level.
@@ -19,8 +20,7 @@ const q = (value: string) => `'${value.replace(/'/g, "''")}'`
 async function main(): Promise<void> {
   const entries = Object.entries(DIALOGUE_LEVELS)
   const values = entries.map(([code, level]) => `  (${q(code)}, ${q(`lvl-ja-${level.toLowerCase()}`)})`).join(',\n')
-  const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
-  const next = String(Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-dialogue-levels.sql`
   const counts = entries.reduce<Record<string, number>>((n, [, l]) => ({ ...n, [l]: (n[l] ?? 0) + 1 }), {})
 

@@ -170,13 +170,24 @@ export function wellFormed(all: AuthoredReading[]): string[] {
   return problems
 }
 
+/** は, へ and を at the end of a token, spoken わ, え and お in its reading. */
+const SPOKEN_PARTICLE: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
+
+function spellClosingParticle(surface: string, reading: string): string {
+  const particle = surface.at(-1)!
+  return SPOKEN_PARTICLE[particle] !== undefined && reading.endsWith(SPOKEN_PARTICLE[particle])
+    ? reading.slice(0, -1) + particle
+    : reading
+}
+
 /**
  * The line's ruby, built from its tokens' own readings.
  *
  * The whole-line reading cannot be aligned in one go: it is spaced and has its
  * particles spoken (は→わ), so it does not match the surface. The tokens
- * already carry their slice of it, and a token with kanji has no particle
- * inside it to mis-speak, so aligning token by token is exact.
+ * already carry their slice of it, so aligning token by token is exact, once
+ * a lesson title claimed whole (抜きにしては, の上では) has its closing
+ * particle spelled back: ぬきにしてわ is read off 抜きにしては.
  *
  * `problems` lists every kanji token that could not be given a reading — the
  * sign that `t` and `r` disagree.
@@ -195,7 +206,7 @@ export function lineFurigana(tokens: GlossedToken[]): { segments: FuriganaSegmen
       segments.push({ t: token.t })
       continue
     }
-    const reading = toHiragana(token.r.replace(/\s/gu, ''))
+    const reading = spellClosingParticle(token.t, toHiragana(token.r.replace(/\s/gu, '')))
     // Empty is legitimate: a kanji run split across tokens carries its whole
     // reading on the first one, and the rest read as nothing.
     if (!reading) {

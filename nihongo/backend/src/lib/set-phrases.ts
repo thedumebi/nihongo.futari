@@ -171,7 +171,23 @@ const CORE: Array<[form: string, reading: string, meaning: string, pos: string]>
   ['にとって', 'にとって', 'for, from the point of view of', 'expression'],
   ['駅弁', 'えきべん', 'boxed lunch sold at stations', 'noun'],
   ['それでも', 'それでも', 'even so, and yet', 'conjunction'],
-  ['すべき', 'すべき', 'ought to do (する + べき)', 'expression']
+  ['すべき', 'すべき', 'ought to do (する + べき)', 'expression'],
+  // N2 words and endings the import holds no entry for, or only under kanji
+  // above N2 (序でに, 兎も角, 何れ, 仕様がない).
+  ['のみならず', 'のみならず', 'not only (written)', 'expression'],
+  ['ついでに', 'ついでに', 'while you are at it, on the way', 'adverb'],
+  ['ともかく', 'ともかく', 'leaving aside; anyway', 'adverb'],
+  ['いずれ', 'いずれ', 'whichever; sooner or later', 'adverb'],
+  ['せよ', 'せよ', 'do (written command of する; にせよ: even if)', 'expression'],
+  ['ざる', 'ざる', 'not (old negative, as in ざるを得ない)', 'expression'],
+  ['っこない', 'っこない', 'no way that (casual)', 'expression'],
+  ['しょうがない', 'しょうがない', 'it cannot be helped; unbearably', 'expression'],
+  ['あり得る', 'ありうる', 'possible, could happen', 'expression'],
+  ['あり得ない', 'ありえない', 'impossible, cannot happen', 'expression'],
+  // The bare stem of ともなう, as notices write にともない.
+  ['ともない', 'ともない', 'along with, as (written; ともなう)', 'expression'],
+  ['ものの', 'ものの', 'although, but (written)', 'conjunction'],
+  ['にしても', 'にしても', 'even if, even granting', 'expression']
 ]
 
 /** Every phrase and name, longest first so the fuller form is claimed before its start. */
@@ -247,6 +263,9 @@ export function kanaVerbs(): Array<{ form: string, meaning: string, verbClass: V
     { form: 'かかる', meaning: 'to take (time or money)', verbClass: 'godan', ahead: true },
     // The import files 来る under N1, so its kana is never read; after a て
     // form くる is written in kana: 買ってきます, 寒くなってきました.
-    { form: 'くる', meaning: 'to come (after a て form: towards now)', verbClass: 'kuru' }
+    { form: 'くる', meaning: 'to come (after a て form: towards now)', verbClass: 'kuru' },
+    // N2: てはいられない and ずにはいられない, and 伴 is above N2.
+    { form: 'いられる', meaning: 'can stay, can keep on (いる, potential)', verbClass: 'ichidan' },
+    { form: 'ともなう', meaning: 'to go with, accompany (にともなって: along with)', verbClass: 'godan' }
   ]
 }

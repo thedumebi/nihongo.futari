@@ -93,6 +93,16 @@ function sharedPrefix(a: string, b: string): number {
   return n
 }
 
+/**
+ * A form ending in だ that would stop just before った or ろう: the だ belongs to
+ * だった or だろう. Lesson titles are claimed whole, so 〜一方だ cut
+ * 悪くなる一方だった as 一方だ | った, leaving a fragment nobody can tap. A
+ * shorter match takes the front instead (一方 | だった, as はず | だった).
+ */
+function splitsCopulaPast(text: string, end: number, form: string): boolean {
+  return form.length > 1 && form.endsWith('だ') && /^(?:った|ろう)/.test(text.slice(end))
+}
+
 export function tokenise(text: string, index: Map<string, string[]>): Token[] {
   const out: Token[] = []
   if (!text)
@@ -121,7 +131,7 @@ export function tokenise(text: string, index: Map<string, string[]>): Token[] {
     const candidates = index.get(char) ?? []
 
     // 1. An exact dictionary form, longest first.
-    const exact = candidates.find(form => text.startsWith(form, i))
+    const exact = candidates.find(form => text.startsWith(form, i) && !splitsCopulaPast(text, i + form.length, form))
     if (exact) {
       out.push({ t: exact, key: exact })
       i += exact.length

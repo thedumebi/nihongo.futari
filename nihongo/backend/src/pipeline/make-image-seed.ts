@@ -4,6 +4,7 @@ import path from 'node:path'
 
 import { IMAGE_ALIASES } from './data/image-aliases.js'
 import { listKeys } from './lib/bucket.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Write the seed that attaches vocabulary illustrations to their cards.
@@ -47,9 +48,7 @@ async function main() {
   if (entSeqs.length === 0)
     throw new Error('No vocabulary illustrations in the bucket — nothing to seed.')
 
-  const existing = (await readdir(SEEDS)).filter(f => f.endsWith('.sql')).sort()
-  const last = existing.at(-1)
-  const next = String(Number.parseInt(last?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-vocab-illustrations.sql`
 
   // Twelve to a line: short enough to read in a diff, long enough that several

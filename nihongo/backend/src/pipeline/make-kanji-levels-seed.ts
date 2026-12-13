@@ -4,6 +4,7 @@ import path from 'node:path'
 
 import { DATASETS, ensureDataset } from './fetch.js'
 import { curriculumOrderSql } from './lib/curriculum-order.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 import { sqlText } from './lib/sql.js'
 
 /**
@@ -44,8 +45,7 @@ async function main(): Promise<void> {
   }
   const values = listed.map(([c, l]) => `  (${sqlText(c)}, ${sqlText(l)})`).join(',\n')
 
-  const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
-  const next = String(Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-kanji-jlpt-levels.sql`
 
   const summary = [5, 4, 3, 2, 1].map(n => `${counts[LEVEL_ID[n]!] ?? 0} N${n}`).join(', ')

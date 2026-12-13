@@ -6,6 +6,7 @@ import path from 'node:path'
 
 import { sentenceAudioPath, voiceForClip, wordAudioPath } from '../lib/audio-key.js'
 import { listKeys } from './lib/bucket.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Tell production which sentence and word recordings exist.
@@ -49,8 +50,7 @@ async function main() {
   if (sentenceRows.length + wordRows.length === 0)
     throw new Error('No recordings in the bucket: run audio:sentences / audio:words first.')
 
-  const existing = (await readdir(SEEDS)).filter(f => /^\d{3}-.*\.(?:sql|seed\.ts)$/.test(f)).sort()
-  const next = String(Number.parseInt(existing.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-clip-audio.sql`
 
   const body = [

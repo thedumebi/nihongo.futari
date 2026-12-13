@@ -5,6 +5,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { listKeys } from './lib/bucket.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Write the seed that creates listening and dictation cards.
@@ -48,9 +49,7 @@ async function main() {
   if (eligible.length === 0)
     throw new Error('No word audio in the bucket — nothing to seed.')
 
-  const existing = (await readdir(SEEDS)).filter(f => f.endsWith('.sql')).sort()
-  const last = existing.at(-1)
-  const next = String(Number.parseInt(last?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-listening-cards.sql`
 
   const ids: string[] = []

@@ -28,6 +28,7 @@ import path from 'node:path'
 
 import { grammarProseTexts, proseKey } from '../services/grammar-furigana.service.js'
 import { getLexicon } from '../services/lexicon.service.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 const SEEDS = path.resolve(process.cwd(), 'src/db/seeds')
 
@@ -61,8 +62,7 @@ async function main() {
     return
   }
 
-  const existing = (await readdir(SEEDS)).filter(f => f.endsWith('.sql')).sort()
-  const next = String(Number.parseInt(existing.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(await readdir(SEEDS))
   const name = `${next}-grammar-furigana.sql`
 
   const values = rows.map(r => `  (${q(r.key)}, ${q(r.text)}, ${q(JSON.stringify(r.segments))}::jsonb)`)

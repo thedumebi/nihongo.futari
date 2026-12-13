@@ -134,6 +134,13 @@ describe('lineFurigana', () => {
     expect(lineFurigana([{ t: '夢' }]).problems).toEqual(['no reading for "夢"'])
   })
 
+  it('reads a title claimed whole with its closing particle spoken', () => {
+    expect(lineFurigana([{ t: '抜きにしては', r: 'ぬき に して わ' }])).toEqual({
+      segments: [{ t: '抜', r: 'ぬ' }, { t: 'きにしては' }],
+      problems: []
+    })
+  })
+
   it('reports a reading that does not fit the surface', () => {
     expect(lineFurigana([{ t: '話します', r: 'たべます' }]).problems)
       .toEqual(['"話します" does not fit the reading "たべます"'])

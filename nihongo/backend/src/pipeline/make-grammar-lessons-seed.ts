@@ -44,6 +44,7 @@ import { lessonsInOrder } from '../lib/grammar-lesson-checks.js'
 import { glossary } from '../services/glossary.service.js'
 import { checkGrammarLessons } from './check-grammar-lessons.js'
 import { loadGrammarChapters } from './data/grammar/index.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 const SEEDS = path.resolve(process.cwd(), 'src/db/seeds')
 const LANGUAGE = 'lang-ja'
@@ -228,8 +229,7 @@ ${placed.map(p => `  (${q(`crq-curriculum-${p.lesson.slug}-${Date.now().toString
 }))}::jsonb, 'ai', ${p.position}, 'pending')`).join(',\n')}
 ON CONFLICT DO NOTHING;`)
 
-  const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
-  const next = Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1
+  const next = Number.parseInt(nextSeedNumber(await readdir(SEEDS)), 10)
   const pad = (n: number) => String(n).padStart(3, '0')
   const sqlName = `${pad(next)}-grammar-${level}.sql`
   const quizName = `${pad(next + 1)}-grammar-${level}-quiz.seed.ts`

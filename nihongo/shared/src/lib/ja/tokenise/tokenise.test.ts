@@ -80,6 +80,13 @@ describe('tokenise', () => {
     expect(tokenise('ください', INDEX)).toEqual([{ t: 'ください', key: 'ください' }])
   })
 
+  it('leaves the だ of だった and だろう to the copula', () => {
+    const index = buildTokenIndex(['一方だ', '一方', 'だった', 'だろう'])
+    expect(tokenise('一方だった', index)).toEqual([{ t: '一方', key: '一方' }, { t: 'だった', key: 'だった' }])
+    expect(tokenise('一方だろう', index)).toEqual([{ t: '一方', key: '一方' }, { t: 'だろう', key: 'だろう' }])
+    expect(tokenise('一方だ', index)).toEqual([{ t: '一方だ', key: '一方だ' }])
+  })
+
   it('returns nothing for an empty line', () => {
     expect(tokenise('', INDEX)).toEqual([])
   })

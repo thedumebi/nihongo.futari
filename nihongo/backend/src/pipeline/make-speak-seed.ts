@@ -6,6 +6,7 @@ import path from 'node:path'
 import { LEVEL_RANK } from '../lib/reading-checks.js'
 import { checkSpeak } from './check-speak.js'
 import { SPEAK } from './data/speak/index.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Write the next numbered seed carrying every Speak session no earlier seed has.
@@ -145,7 +146,7 @@ WHERE EXISTS (SELECT 1 FROM speak_sessions WHERE id = ${q(id)} AND NOT published
 ON CONFLICT DO NOTHING;`)
   }
 
-  const next = String(Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(files)
   const name = `${next}-speak.sql`
   const header = `-- Speak sessions: ${fresh.length} of them, ${[...new Set(fresh.map(s => s.level))].join(', ')}.
 --

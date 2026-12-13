@@ -341,7 +341,53 @@ Brief: `curriculum/drafter-brief-n3.md`. Reviews and verification:
   their slugs; the N2 seed upserts on (language, slug), so it will take those
   rows over, which is what we want.
 
-## Phase 4: N2  ·  Phase 5: N1
+## Phase 4: N2
+
+Brief: `curriculum/drafter-brief-n2.md`. Reviews and verification:
+`curriculum/reviews/n2-*.md`.
+
+- [x] Spine checked against N5, N4 and N3 as built (2026-12-13): every
+  callback names a built lesson, no lesson builds on a later one, and the old
+  N3 rows (gatai, tsutsu and the rest) have their homes here. Two slugs
+  collided with lower levels and were renamed: 14.1 `no-amari` (N5 owns
+  `amari`), 28.2 `buri-manner` (N3 owns `buri`). 149 lessons (144 after the
+  review merges).
+- [x] Glossary reads N2 words in kana (`KANA_READ_UP_TO = 3`). No N5, N4 or
+  N3 sentence changes.
+- [x] Tokeniser: a form ending in だ no longer stops before った or ろう. With
+  N3 in the database the title 〜一方だ cut 悪くなる一方だった as 一方だ | った
+  and failed the N3 check; it is 一方 | だった again, as stored. No other
+  sentence changes.
+- Noticed, left alone: 157 stored N4 and N3 sentences cut differently from
+  today's glossary, because N3 titles now claim their whole pattern
+  (んじゃない, についての, ことだ). Stored tokens are what learners see.
+- [x] Drafted (Sonnet, six drafters)
+- [x] Reviewed (Opus, four reviewers)
+- [x] Merged at review: kara-suru-to into kara-miru-to (4.1), no-ue-de-wa
+  into jou (4.4), dake-no-koto-wa-aru into dake-atte (14.4), ni-shiro into
+  ni-shitemo (18.1), nai-dewa-irarenai into zu-ni-wa-irarenai (22.4). 144
+  lessons.
+- [x] Fixed (Sonnet), verified (Fable): both halves ready once the missing
+  words tapped
+- [x] Glossary: のみならず, ついでに, ともかく, いずれ, せよ, ざる, っこない,
+  しょうがない, あり得る, あり得ない, ともない, ものの, にしても hand-listed,
+  and いられる, ともなう as kana verbs. にしろ left out: it would cut
+  静かにしろ wrongly.
+- [x] Checker: a lesson title claimed whole may end in a particle spoken
+  differently (抜きにしては read ぬきにしてわ); `lineFurigana` spells it back.
+- [x] Seeds: 207-grammar-n2.sql, 208-grammar-n2-quiz.seed.ts,
+  209-grammar-furigana.sql. Cut after the N2 titles were in the database, so
+  each lesson's own pattern is one tappable word (にかけては, からすると).
+  Applied locally: 144 published drafts. `check:grammar-lessons` passes for
+  n2, n3, n4 and n5. Learner goldens updated for the N2 chapters.
+- [x] Seed numbering: the furigana, listening and image seed writers counted
+  only `.sql` files and wrote 208 next to 208-grammar-n2-quiz.seed.ts. All
+  ten seed writers now share `pipeline/lib/seed-number.ts`, which counts
+  every numbered seed.
+- [ ] Owner approves in the review queue
+- [ ] Deployed, audio recorded, checked on a phone
+
+## Phase 5: N1
 
 Same content checklist per level.
 

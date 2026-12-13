@@ -16,6 +16,7 @@ import { checkParticles } from './check-particles.js'
 import { PARTICLE_SETS } from './data/particles/index.js'
 import { PARTICLE_SENTENCES } from './data/particles/sentences.js'
 import { listKeys } from './lib/bucket.js'
+import { nextSeedNumber } from './lib/seed-number.js'
 
 /**
  * Write the next numbered seed carrying every Particles set no earlier seed has.
@@ -104,7 +105,7 @@ async function main(): Promise<void> {
   const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
   const shipped = (await Promise.all(files.filter(f => f.endsWith('.sql')).map(f => readFile(path.join(SEEDS, f), 'utf8')))).join('\n')
   const isShipped = (id: string) => shipped.includes(q(id))
-  const next = String(Number.parseInt(files.at(-1)?.slice(0, 3) ?? '0', 10) + 1).padStart(3, '0')
+  const next = nextSeedNumber(files)
 
   const now = await standing(PARTICLE_SETS.map(set => `pts-ja-${set.point}`).filter(isShipped))
   const unseen: string[] = []
