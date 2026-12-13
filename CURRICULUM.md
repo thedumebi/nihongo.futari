@@ -448,8 +448,14 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 - [x] Seed 219 (`seed:token-links`): 2,529 stored token links moved off
   junk entries (先生 シーサン, 私 わちき, 店 てん). Tokens now carry the
   glossary's entry, so new seeds link by reading.
-- [ ] Owner: delete the unpublished study items of unlisted words and the 39
-  superseded grammar lessons? (no cards or logs on either in prod)
+- [x] Seed 220: the kana passive example recorded again.
+- [x] Seed 221: the 946 unlisted words' study items deleted (no learner data;
+  33 were junk cards in the scenario units, 西 シャー in Station).
+- [x] `audio:prune`: deletes clips nothing plays (11,987, 102 MB: legacy
+  id-named clips and clips of reworded text). Run after the deploy.
+- [ ] Owner: the 39 superseded grammar lessons. Six live particle sets and
+  the te-form drill gate still point at them, and each has a published
+  etymology entry; repoint or decide before deleting.
 - [ ] Owner: ~500 list words were never imported (あそこ, いつ, コーヒー).
   Adding them is a curriculum change.
 

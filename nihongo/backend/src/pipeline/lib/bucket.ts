@@ -1,6 +1,6 @@
 import type { Buffer } from 'node:buffer'
 
-import { ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { DeleteObjectsCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import env from '@nihongo/shared/env'
 
 /**
@@ -90,6 +90,28 @@ export async function putAsset(key: string, body: Buffer, contentType: string): 
     ContentType: contentType,
     CacheControl: 'public, max-age=31536000, immutable'
   }))
+}
+
+/** The most keys one DeleteObjects request takes. */
+const DELETE_BATCH_SIZE = 1000
+
+/**
+ * Delete objects, a batch per request. Throws if the bucket reports any key
+ * it could not delete.
+ */
+export async function deleteKeys(keys: readonly string[]): Promise<void> {
+  for (let i = 0; i < keys.length; i += DELETE_BATCH_SIZE) {
+    const batch = keys.slice(i, i + DELETE_BATCH_SIZE)
+    // Earlier batches are gone by now, so a failure says how far it got.
+    const out = await bucket().send(new DeleteObjectsCommand({
+      Bucket: BUCKET_NAME(),
+      Delete: { Objects: batch.map(Key => ({ Key })), Quiet: true }
+    })).catch((err: unknown) => {
+      throw new Error(`${i} of ${keys.length} deleted, then: ${String(err)}`)
+    })
+    if (out.Errors?.length)
+      throw new Error(`${i + batch.length - out.Errors.length} of ${keys.length} deleted; ${out.Errors.length} failed, first ${out.Errors[0]!.Key}: ${out.Errors[0]!.Message}`)
+  }
 }
 
 /** What each tree holds, so a caller does not have to remember. */

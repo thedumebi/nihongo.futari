@@ -37,6 +37,7 @@
     "audio:readings": "tsx src/pipeline/generate-audio.ts readings",
     "audio:glosses": "tsx src/pipeline/generate-audio.ts glosses",
     "audio:all": "tsx src/pipeline/generate-audio.ts all",
+    "audio:prune": "tsx src/pipeline/prune-audio.ts",
     "check:examples": "tsx src/pipeline/check-examples.ts",
     "check:grammar-lessons": "tsx src/pipeline/check-grammar-lessons.ts",
     "tokenise:authored": "tsx src/pipeline/tokenise-authored.ts",
