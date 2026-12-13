@@ -8,6 +8,8 @@ import { and, eq, inArray } from 'drizzle-orm'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import type { AuthoredParticleSet } from './data/particles/types.js'
+
 import { sentenceAudioPath, voiceForClip } from '../lib/audio-key.js'
 import { tokenise, tokensSql, wordIdsByForm } from '../lib/authored-tokens.js'
 import { parseGap } from '../lib/particle-checks.js'
@@ -101,20 +103,23 @@ WHERE EXISTS (SELECT 1 FROM particle_sets WHERE id = ${q(setId)})
 ON CONFLICT DO NOTHING;`
 }
 
+/** A set's id: its own where it predates its lesson's slug. */
+const setId = (set: AuthoredParticleSet) => set.id ?? `pts-ja-${set.point}`
+
 async function main(): Promise<void> {
   const files = (await readdir(SEEDS)).filter(f => /^\d{3}-/.test(f)).sort()
   const shipped = (await Promise.all(files.filter(f => f.endsWith('.sql')).map(f => readFile(path.join(SEEDS, f), 'utf8')))).join('\n')
   const isShipped = (id: string) => shipped.includes(q(id))
   const next = nextSeedNumber(files)
 
-  const now = await standing(PARTICLE_SETS.map(set => `pts-ja-${set.point}`).filter(isShipped))
+  const now = await standing(PARTICLE_SETS.map(setId).filter(isShipped))
   const unseen: string[] = []
   const sets = PARTICLE_SETS.map(set => ({
     set,
-    id: `pts-ja-${set.point}`,
-    fresh: set.questions.map((question, i) => ({ question, i })).filter(({ i }) => !isShipped(`pts-ja-${set.point}-q${i}`)),
+    id: setId(set),
+    fresh: set.questions.map((question, i) => ({ question, i })).filter(({ i }) => !isShipped(`${setId(set)}-q${i}`)),
     edits: set.questions.flatMap((question, i): ParticleEdit[] => {
-      const id = `pts-ja-${set.point}-q${i}`
+      const id = `${setId(set)}-q${i}`
       if (!isShipped(id))
         return []
       const current = now.get(id)

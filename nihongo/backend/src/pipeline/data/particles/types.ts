@@ -20,6 +20,12 @@ export interface AuthoredParticleQuestion {
 export interface AuthoredParticleSet {
   /** The grammar point's slug: the lesson that teaches this use. */
   point: string
+  /**
+   * The set's id, where it predates its lesson's slug: `pts-ja-<old slug>`.
+   * Defaults to `pts-ja-<point>`. Questions are `<id>-q<n>`, so a set moved
+   * to a new lesson keeps its id and the seeds already shipped still name it.
+   */
+  id?: string
   questions: AuthoredParticleQuestion[]
 }
 

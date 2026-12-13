@@ -2,7 +2,9 @@ import type { AuthoredParticleSet } from './types.js'
 
 export const N5_G4: AuthoredParticleSet[] = [
   {
-    point: 'to-with',
+    // The lesson is now to-and; the set keeps its id.
+    point: 'to-and',
+    id: 'pts-ja-to-with',
     questions: [
       { s: '友達[と]行きます。', wrong: ['を', 'が', 'で'], why: 'と marks the person you do something with. 友達を would make the friend the thing being gone.' },
       { s: '父[と]話します。', also: ['に'], wrong: ['を', 'で', 'へ'], why: 'と marks who you talk with. で would mean using father as a tool.' },
@@ -17,7 +19,9 @@ export const N5_G4: AuthoredParticleSet[] = [
     ]
   },
   {
-    point: 'to-together-n5',
+    // The lesson is now to-together; the set keeps its id.
+    point: 'to-together',
+    id: 'pts-ja-to-together-n5',
     questions: [
       { s: '友達[と]食べます。', wrong: ['を', 'が', 'で'], why: 'と marks who you eat with. 友達を would mean eating the friend.' },
       { s: '父[と]行きます。', wrong: ['に', 'を', 'で'], why: 'と names your travelling companion.' },

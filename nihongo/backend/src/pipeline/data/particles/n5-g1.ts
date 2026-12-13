@@ -51,7 +51,9 @@ export const N5_G1: AuthoredParticleSet[] = [
     ]
   },
   {
-    point: 'ga-desire',
+    // The lesson is now wa-ga; the set keeps its id.
+    point: 'wa-ga',
+    id: 'pts-ja-ga-desire',
     questions: [
       { s: '水[が]飲みたい。', also: ['を', 'は'], wrong: ['に', 'へ', 'と'], why: 'With たい, the thing you want to do it to is marked with が (を also works). に and へ do not mark that.' },
       { s: 'お金[が]欲しい。', also: ['は'], wrong: ['に', 'で', 'へ'], why: '欲しい is a feeling, and the thing wanted is marked with が. に and で do not fit.' },

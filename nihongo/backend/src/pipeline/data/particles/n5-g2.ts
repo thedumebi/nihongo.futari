@@ -2,7 +2,9 @@ import type { AuthoredParticleSet } from './types.js'
 
 export const N5_G2: AuthoredParticleSet[] = [
   {
-    point: 'ni-direction',
+    // Was ni-direction's; へ (he-direction) merged in, as its lesson did.
+    point: 'ni-destination',
+    id: 'pts-ja-ni-direction',
     questions: [
       { s: '学校[に]行きます。', also: ['へ'], wrong: ['を', 'が', 'と'], why: 'に marks the place you go to. を is for things you act on, not places you head for.' },
       { s: '会社[に]行かなければなりません。', also: ['へ'], wrong: ['を', 'で', 'が'], why: 'に marks the destination of 行く. で would say where an action happens, not where you go.' },
@@ -13,12 +15,7 @@ export const N5_G2: AuthoredParticleSet[] = [
       { s: '駅[に]着いたら、電話してください。', also: ['へ'], wrong: ['を', 'が', 'と'], why: 'に marks the place you arrive at with 着く.' },
       { s: '新しい店[に]行ってみる。', also: ['へ'], wrong: ['を', 'で', 'が'], why: 'に marks the shop as the destination of 行く.' },
       { s: 'パーティー[に]来ますか。', also: ['へ'], wrong: ['を', 'が', 'と'], why: 'に marks the party as where you come to.' },
-      { s: '兵庫大学[に]入りました。', also: ['へ'], wrong: ['を', 'が', 'と'], why: 'に marks the university you got into with 入る.' }
-    ]
-  },
-  {
-    point: 'he-direction',
-    questions: [
+      { s: '兵庫大学[に]入りました。', also: ['へ'], wrong: ['を', 'が', 'と'], why: 'に marks the university you got into with 入る.' },
       { s: '日本[へ]来ます。', also: ['に'], wrong: ['を', 'が', 'で'], why: 'へ points toward the direction of travel. を would treat Japan as a thing acted on.' },
       { s: '学校[へ]行きます。', also: ['に'], wrong: ['を', 'が', 'と'], why: 'へ marks the direction you head in.' },
       { s: '学校[へ]行きなさい。', also: ['に'], wrong: ['が', 'で', 'と'], why: 'へ marks where you are told to head. で marks a place of action instead.' },

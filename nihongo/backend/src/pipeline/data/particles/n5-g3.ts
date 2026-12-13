@@ -30,12 +30,7 @@ export const N5_G3: AuthoredParticleSet[] = [
       { s: '私は飛行機[で]旅行したい。', wrong: ['を', 'に', 'と'], why: 'で marks the means of travel: by airplane.' },
       { s: '地下鉄[で]行きたいのです。', wrong: ['を', 'が', 'へ'], why: 'The subway is the means, so it takes で.' },
       { s: 'チーズは牛乳[で]作る。', also: ['から'], wrong: ['を', 'に', 'と'], why: 'で marks the material the cheese is made from.' },
-      { s: '私は木[で]机を作った。', also: ['から'], wrong: ['を', 'に', 'が'], why: 'で marks the material: a desk made of wood.' }
-    ]
-  },
-  {
-    point: 'de-tool',
-    questions: [
+      { s: '私は木[で]机を作った。', also: ['から'], wrong: ['を', 'に', 'が'], why: 'で marks the material: a desk made of wood.' },
       { s: '手[で]食べます。', wrong: ['を', 'に', 'と'], why: 'で marks the tool you use. 手を would say you eat the hands.' },
       { s: '電話[で]話します。', wrong: ['を', 'に', 'と'], why: 'で marks the device you talk through.' },
       { s: '鍵[で]開けます。', wrong: ['に', 'が', 'と'], why: 'で marks the key as the tool that opens it.' },

@@ -453,9 +453,13 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
   33 were junk cards in the scenario units, 西 シャー in Station).
 - [x] `audio:prune`: deletes clips nothing plays (11,987, 102 MB: legacy
   id-named clips and clips of reworded text). Run after the deploy.
-- [ ] Owner: the 39 superseded grammar lessons. Six live particle sets and
-  the te-form drill gate still point at them, and each has a published
-  etymology entry; repoint or decide before deleting.
+- [x] Seed 222: the 39 superseded grammar lessons deleted. Their particle
+  sets moved to the new lessons (へ merged into ni-destination, で-tool into
+  de-means), the te-form drills now unlock with te-form-godan, and 128
+  sentences only they used were deleted.
+- [ ] Owner: approve the 35 etymology entries seed 222 moved to the new
+  lessons (review queue, "Moved from the retired lesson ..."). Four that
+  repeated the new lesson's own entry went with the old lessons.
 - [ ] Owner: ~500 list words were never imported (あそこ, いつ, コーヒー).
   Adding them is a curriculum change.
 
