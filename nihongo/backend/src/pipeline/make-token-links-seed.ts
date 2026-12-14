@@ -9,6 +9,7 @@ import { tokenise, wordIdsByForm } from '../lib/authored-tokens.js'
 import { glossary } from '../services/glossary.service.js'
 import { nextSeedNumber } from './lib/seed-number.js'
 import { sqlText } from './lib/sql.js'
+import { fillable } from './lib/tatoeba-links.js'
 
 /**
  * Write the next numbered seed that points every stored token of an authored
@@ -27,10 +28,75 @@ import { sqlText } from './lib/sql.js'
  * Only the link changes, never the cut. A line stored with another cut than
  * today's has its shared tokens relinked, matched by where they start and what
  * they say, and the rest left as they are.
+ *
+ * Tatoeba lines keep the Tanaka Corpus's human cut and its human links. Only
+ * their empty links are filled: the import ran before これ, この, とても, ね and
+ * others were in the word list, so those tokens were left unlinked. A token
+ * takes the glossary's word only if that word is spelled as the corpus's own
+ * lemma (此の, 呉れる), which keeps a kana surface off a homograph (よく, lemma
+ * 良く, never 翌).
  */
 const SEEDS = path.resolve(process.cwd(), 'src/db/seeds')
 
-interface Stored extends Record<string, unknown> { sentence_id: string, index: number, surface: string, word_id: string | null, char_start: number }
+interface Stored extends Record<string, unknown> { sentence_id: string, index: number, surface: string, word_id: string | null, char_start: number, lemma: string | null }
+
+interface Change { sentenceId: string, index: number, surface: string, entSeq: number | null }
+
+type Tally = Map<string, { n: number, example: string }>
+type WordRows = Map<string, { id: string, ent_seq: number | null, form: string, reading: string }>
+
+function groupBySentence(tokens: readonly Stored[]): Map<string, Stored[]> {
+  const out = new Map<string, Stored[]>()
+  for (const t of tokens) {
+    const list = out.get(t.sentence_id) ?? []
+    list.push(t)
+    out.set(t.sentence_id, list)
+  }
+  return out
+}
+
+/**
+ * Empty links on published Tatoeba lines that the glossary can fill, where the
+ * word it gives is spelled as the corpus's own lemma. Existing links and cuts
+ * are left as they are.
+ */
+async function tatoebaChanges(g: Awaited<ReturnType<typeof glossary>>, ids: Map<string, string>, words: WordRows, tally: Tally): Promise<Change[]> {
+  const forms = new Map<string, Set<string>>()
+  for (const r of (await db.execute<{ word_id: string, form: string }>(sql`select word_id, form from word_forms`)).rows) {
+    const set = forms.get(r.word_id) ?? new Set<string>()
+    set.add(r.form)
+    forms.set(r.word_id, set)
+  }
+  const { rows: tatoeba } = await db.execute<{ id: string, text: string }>(sql`
+    select id, text from sentences where source = 'tatoeba' and published order by id`)
+  const { rows: unlinked } = await db.execute<Stored>(sql`
+    select t.sentence_id, t.index, t.surface, t.word_id, t.char_start, t.lemma
+    from sentence_tokens t join sentences s on s.id = t.sentence_id and s.source = 'tatoeba' and s.published
+    where t.word_id is null
+    order by t.sentence_id, t.index`)
+  const unlinkedBySentence = groupBySentence(unlinked)
+
+  const changes: Change[] = []
+  for (const s of tatoeba) {
+    const empty = unlinkedBySentence.get(s.id)
+    if (!empty)
+      continue
+    const live = new Map(tokenise(s.id, s.text, null, g, ids).map(t => [`${t.charStart}|${t.surface}`, t]))
+    for (const old of empty) {
+      if (!fillable({ surface: old.surface, lemma: old.lemma, start: old.char_start }, s.text))
+        continue
+      const wordId = live.get(`${old.char_start}|${old.surface}`)?.wordId
+      const to = wordId ? words.get(wordId) : undefined
+      if (!wordId || to?.ent_seq == null || !forms.get(wordId)?.has(old.lemma ?? ''))
+        continue
+      changes.push({ sentenceId: s.id, index: old.index, surface: old.surface, entSeq: to.ent_seq })
+      const key = `tatoeba ${old.surface} (${old.lemma}) -> ${to.form} ${to.reading} #${to.ent_seq}`
+      const seen = tally.get(key)
+      tally.set(key, { n: (seen?.n ?? 0) + 1, example: seen?.example ?? s.text })
+    }
+  }
+  return changes
+}
 
 async function main(): Promise<void> {
   const write = process.argv.includes('--write')
@@ -41,18 +107,13 @@ async function main(): Promise<void> {
   const { rows: sentences } = await db.execute<{ id: string, text: string, reading: string | null }>(sql`
     select id, text, reading_kana as reading from sentences where source = 'authored' order by id`)
   const { rows: stored } = await db.execute<Stored>(sql`
-    select t.sentence_id, t.index, t.surface, t.word_id, t.char_start
+    select t.sentence_id, t.index, t.surface, t.word_id, t.char_start, t.lemma
     from sentence_tokens t join sentences s on s.id = t.sentence_id and s.source = 'authored'
     order by t.sentence_id, t.index`)
-  const bySentence = new Map<string, Stored[]>()
-  for (const t of stored) {
-    const list = bySentence.get(t.sentence_id) ?? []
-    list.push(t)
-    bySentence.set(t.sentence_id, list)
-  }
+  const bySentence = groupBySentence(stored)
 
-  const changes: Array<{ sentenceId: string, index: number, surface: string, entSeq: number | null }> = []
-  const tally = new Map<string, { n: number, example: string }>()
+  const changes: Change[] = []
+  const tally: Tally = new Map()
   for (const s of sentences) {
     const live = new Map(tokenise(s.id, s.text, s.reading, g, ids).map(t => [`${t.charStart}|${t.surface}`, t]))
     for (const old of bySentence.get(s.id) ?? []) {
@@ -77,7 +138,10 @@ async function main(): Promise<void> {
     }
   }
 
-  console.log(`${changes.length} token links change`)
+  const authored = changes.length
+  changes.push(...await tatoebaChanges(g, ids, words, tally))
+
+  console.log(`${changes.length} token links change: ${authored} authored, ${changes.length - authored} Tatoeba`)
   if (!write) {
     for (const [k, { n, example }] of [...tally].sort((a, b) => b[1].n - a[1].n)) console.log(`${n}\t${k}\t${example}`)
     await connection.end()
@@ -91,7 +155,9 @@ async function main(): Promise<void> {
   const values = changes.map(c => `  (${sqlText(c.sentenceId)}, ${c.index}, ${sqlText(c.surface)}, ${c.entSeq ?? 'NULL'}::int)`).join(',\n')
   const name = `${nextSeedNumber(await readdir(SEEDS))}-sentence-token-links.sql`
   const body = `-- Every stored token of an authored sentence linked to the word the glossary
--- gives it: ${changes.length} links change.
+-- gives it, and every empty link on a Tatoeba line filled where the glossary's
+-- word is spelled as the corpus's own lemma: ${changes.length} links change
+-- (${authored} authored, ${changes.length - authored} Tatoeba).
 --
 -- Generated by \`pnpm -C nihongo/backend seed:token-links -- --write\`. Tokens
 -- were linked by spelling alone, to the entry with the lowest id, so 先生 went
@@ -99,7 +165,9 @@ async function main(): Promise<void> {
 -- sentence under the word its token links to, and the cloze and quiz builders
 -- read the same link. Now an entry is chosen by the line's reading and the
 -- word's JLPT level. A NULL unlinks a token whose only entry was a wrong one
--- (なり was linked to 形, もん to 門).
+-- (なり was linked to 形, もん to 門). Tatoeba lines keep the Tanaka Corpus's
+-- human cut and links; their empty links date from an import that ran before
+-- これ, この, とても, ね and others were in the word list.
 --
 -- Only the link changes, never the cut. Tokens are found by sentence, index and
 -- surface, words by JMdict's ent_seq. Idempotent: only rows not already right.
