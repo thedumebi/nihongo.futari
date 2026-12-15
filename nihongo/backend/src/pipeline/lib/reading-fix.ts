@@ -11,8 +11,34 @@ import type { FuriganaSegment } from '@nihongo/shared/lib'
 import type { GrammarReadingChange, GrammarReadingRule } from '@nihongo/shared/types'
 
 import { hasHiragana, hasKanji, hasKatakana } from '@nihongo/shared/lib'
+import { grammarReadingRuleSchema } from '@nihongo/shared/types'
+import { readFile } from 'node:fs/promises'
 
 const isKana = (ch: string) => hasHiragana(ch) || hasKatakana(ch)
+
+/** Rules from JSONL text, one per line; a bad line throws with its file and line number. */
+export function parseReadingRules(file: string, content: string): GrammarReadingRule[] {
+  return content.split('\n').flatMap((line, i) => {
+    if (!line.trim())
+      return []
+    let json: unknown
+    try {
+      json = JSON.parse(line)
+    } catch (error) {
+      throw new Error(`${file}:${i + 1}: ${(error as Error).message}`)
+    }
+    const parsed = grammarReadingRuleSchema.safeParse(json)
+    if (!parsed.success)
+      throw new Error(`${file}:${i + 1}: ${parsed.error.message}`)
+    return [parsed.data]
+  })
+}
+
+/** The rules in these files, longest word first so a compound's rule wins over a part of it. */
+export async function readReadingRules(files: readonly string[]): Promise<GrammarReadingRule[]> {
+  const rules = await Promise.all(files.map(async file => parseReadingRules(file, await readFile(file, 'utf8'))))
+  return rules.flat().sort((a, b) => [...b.span].length - [...a.span].length)
+}
 
 /** `使役[しえき]` or `降[ふ]って` → segments. The brackets follow the kanji they read. */
 export function parseBracketed(word: string): FuriganaSegment[] {

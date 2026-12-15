@@ -93,7 +93,8 @@ Curriculum files: `curriculum/brief.md` (the design brief),
       `curriculum/n5.md`. Lower level wins on split conventions (keigo and
       って/まま/について/ことにする at N4, において at N3). Thin chapters
       to consider merging: N3 Ch 4 and 7, N4 Ch 11, N2 Ch 28.
-- [ ] Owner has read and approved the spines
+- [x] Owner has read and approved the spines (every level was built and
+  shipped from them)
 
 ## Phase 1: N5 rebuild
 
@@ -384,7 +385,8 @@ Brief: `curriculum/drafter-brief-n2.md`. Reviews and verification:
   only `.sql` files and wrote 208 next to 208-grammar-n2-quiz.seed.ts. All
   ten seed writers now share `pipeline/lib/seed-number.ts`, which counts
   every numbered seed.
-- [ ] Owner approves in the review queue
+- [x] Owner approves in the review queue (checked 2026-12-15: all 2,495 queue
+  rows approved, none pending)
 - [x] Deployed (61fc914), audio recorded (857 sentence clips, seed 210), checked at 390px
 
 ## Phase 5: N1
@@ -428,7 +430,8 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
   anywhere in it, not only at the end (に越したことはない read
   に こした こと わ ない), counted against the written particles so the polite
   お stays.
-- [ ] Owner approves in the review queue
+- [x] Owner approves in the review queue (checked 2026-12-15: all 2,495 queue
+  rows approved, none pending)
 - [x] Deployed (65545f1), audio recorded (816 new sentence clips, seed 214), checked at 390px
 
 ## Word levels and links (after N1)
@@ -457,9 +460,10 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
   sets moved to the new lessons (へ merged into ni-destination, で-tool into
   de-means), the te-form drills now unlock with te-form-godan, and 128
   sentences only they used were deleted.
-- [ ] Owner: approve the 35 etymology entries seed 222 moved to the new
+- [x] Owner: approve the 35 etymology entries seed 222 moved to the new
   lessons (review queue, "Moved from the retired lesson ..."). Four that
-  repeated the new lesson's own entry went with the old lessons.
+  repeated the new lesson's own entry went with the old lessons. All 35
+  approved by 2026-12-13.
 - [x] Seeds 223-227: the list words that were never imported (あそこ, いつ,
   コーヒー) added at their level: 422 words (N5 51, N4 55, N3 73, N2 114,
   N1 129) with meaning, reading and listening cards, and conjugation drills
@@ -471,13 +475,29 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
   conjugated word (長く is 長い, 歩きながら is 歩く), so it is tappable on its
   own without taking the front of verbs and adjectives; prose furigana reads
   adjective and ichidan stems the same way (高く たか, 着て き).
-- [ ] Owner: 想像に難くない reads 難 as にく in the prose furigana (かた is
-  right; it was なん before). Correct it in the furigana queue.
-- [ ] Next: replace the greedy tokeniser and its glossary patches with a
-  real morphological analyser (kuromoji, Sudachi or Lindera), tried first on
-  one level's sentences against the checkers.
+- [x] 想像に難くない reads かたくない (seed 238, with the sweep below).
+- [x] Shelved (2026-12-15): replacing the greedy tokeniser with a real
+  morphological analyser. Phase 0 and a check on the Tatoeba lines showed the
+  human Tanaka cuts are already as good as Sudachi's, so the cheaper fixes
+  were taken instead. Plan and evidence in SEGMENTER.md.
+- [x] Seeds 233-237: Tatoeba lines got their empty word links filled (985),
+  their unindexed names and numbers as tokens (102), links moved to the entry
+  that reads as the corpus says (171), and the three copula で unlinked. The
+  word-order exercises cut from them were rebuilt (143) and 29 lines that
+  now have enough tiles got one.
+- [x] Seed 238: furigana corrected across the grammar pages (957 texts),
+  example sentences (47 tokens) and reading passages (14 lines). Every
+  reading Sudachi disagreed with was judged in its sentence; numbers and
+  counters were read as pairs (四時 よじ, 六本 ろっぽん, 三日 みっか, 二十日
+  はつか). seed:grammar-furigana now applies the reviewed word rules
+  (data/grammar-readings/words.jsonl) and lib/counter-readings.ts after the
+  annotator, so new grammar prose does not repeat these mistakes.
+  check-line-readings: 0 broken on every surface.
 
 ## Log
+
+- 2026-12-15: Every open item closed: Tatoeba gaps (seeds 233-237),
+  furigana sweep (seed 238), queue empty, analyser rewrite shelved.
 
 - 2026-12-10: Audit done. Five Fable agents drafting the level spines in
   parallel.

@@ -24,12 +24,12 @@ import type { CorrectionProposal, GrammarReadingChange } from '@nihongo/shared/t
 
 import db, { connection } from '@nihongo/shared/db'
 import { grammarFurigana } from '@nihongo/shared/db/schema'
-import { correctionProposalSchema, grammarReadingRuleSchema } from '@nihongo/shared/types'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { correctionProposalSchema } from '@nihongo/shared/types'
+import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { grammarProseTexts, proseKey } from '../services/grammar-furigana.service.js'
-import { applyWordFix } from './lib/reading-fix.js'
+import { applyWordFix, readReadingRules } from './lib/reading-fix.js'
 import { sqlJsonb as json, sqlText as q } from './lib/sql.js'
 
 /** As the sentence reading fixes: lower is reviewed first, so after new content (0). */
@@ -42,12 +42,7 @@ async function main() {
   if (!file || !number)
     throw new Error('usage: make-grammar-reading-fixes-seed.ts <rules.jsonl> <seed-number>')
 
-  const rules = readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line, i) => {
-    const parsed = grammarReadingRuleSchema.safeParse(JSON.parse(line))
-    if (!parsed.success)
-      throw new Error(`${file}:${i + 1}: ${parsed.error.message}`)
-    return parsed.data
-  }).sort((a, b) => [...b.span].length - [...a.span].length)
+  const rules = await readReadingRules([file])
 
   const pointOf = new Map((await grammarProseTexts()).map(t => [proseKey(t.text), t]))
   const stored = await db

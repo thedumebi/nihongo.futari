@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { applyWordFix, bracketed, parseBracketed } from './reading-fix.js'
+import { applyWordFix, bracketed, parseBracketed, parseReadingRules } from './reading-fix.js'
 
 describe('parseBracketed', () => {
   it('puts a reading over the kanji run before it, kana outside', () => {
@@ -42,5 +42,17 @@ describe('applyWordFix', () => {
 
   it('refuses a fix that would leave a kanji in the word without a reading', () => {
     expect(() => applyWordFix([], { span: '着き次第', final: '着[つ]き次第' })).toThrow('without a reading')
+  })
+})
+
+describe('parseReadingRules', () => {
+  it('reads one rule per line and skips blank lines', () => {
+    const rules = parseReadingRules('words.jsonl', '{"span":"東京","final":"東京[とうきょう]","why":"a city"}\n\n')
+    expect(rules).toEqual([{ span: '東京', final: '東京[とうきょう]', why: 'a city' }])
+  })
+
+  it('names the file and line of a bad rule', () => {
+    expect(() => parseReadingRules('words.jsonl', '{"span":"東京","final":"東京[とうきょう]","why":"a city"}\n{"span":')).toThrow(/^words\.jsonl:2: /)
+    expect(() => parseReadingRules('words.jsonl', '{"span":"東京"}')).toThrow(/^words\.jsonl:1: /)
   })
 })
