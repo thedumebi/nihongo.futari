@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import type { FuriganaSegment } from '@nihongo/shared/lib'
+
 import db, { connection } from '@nihongo/shared/db'
 import {
   exercisePrompts,
@@ -12,7 +14,10 @@ import {
 } from '@nihongo/shared/db/schema'
 import { and, asc, eq } from 'drizzle-orm'
 
+import type { WordOrderToken } from './lib/word-order.js'
+
 import { listKeys } from './lib/bucket.js'
+import { wordOrderTiles } from './lib/word-order.js'
 
 /**
  * Word-order exercises: rebuild a sentence from its shuffled words.
@@ -30,18 +35,6 @@ import { listKeys } from './lib/bucket.js'
 /** Too few tokens and there is nothing to arrange; too many and it is a puzzle. */
 const MIN_TOKENS = 4
 const MAX_TOKENS = 8
-
-/** Deterministic shuffle, so re-running does not reshuffle every prompt. */
-function shuffle<T>(items: T[], seed: string): T[] {
-  const out = [...items]
-  let state = [...seed].reduce((a, c) => (a * 31 + c.codePointAt(0)!) % 2147483647, 7) || 1
-  for (let i = out.length - 1; i > 0; i--) {
-    state = (state * 1103515245 + 12345) % 2147483648
-    const j = state % (i + 1)
-    ;[out[i], out[j]] = [out[j]!, out[i]!]
-  }
-  return out
-}
 
 async function main() {
   // Which clips exist is a question for the BUCKET, not the filesystem: the
@@ -67,55 +60,22 @@ async function main() {
     .where(and(eq(sentences.languageId, language.id), eq(sentences.published, true)))
     .orderBy(asc(sentences.text))
 
-  const tokensBySentence = new Map<string, string[]>()
-  /**
-   * Per-token furigana, keyed by surface.
-   *
-   * The tiles were bare strings, so a sentence containing 静か offered no way
-   * to read it — the reading exists on sentence_tokens and simply was not
-   * carried through. Keyed by surface rather than by position because the
-   * tiles are shuffled, and safe to key that way because a sentence with a
-   * repeated surface is rejected below.
-   */
-  const furiganaBySentence = new Map<string, Record<string, unknown>>()
-
-  /**
-   * Particles whose spelling and pronunciation differ.
-   *
-   * は is read わ and へ is read え when they are particles, and a token that is
-   * ONE of these characters standing alone is the particle — the syllable
-   * inside a word would not be tokenised on its own. The tokenizer left `pos`
-   * empty for every row, so this is the only handle available, but it is a
-   * reliable one at token granularity.
-   *
-   * を needs no such test: it has no use in modern Japanese except as the
-   * object particle, and it is pronounced お wherever it appears.
-   *
-   * It matters most in romaji mode, where は would otherwise be taught as
-   * "ha" to precisely the reader who cannot yet correct for it.
-   */
-  const SPOKEN_PARTICLE: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
+  // Gathered per sentence and turned into tiles by wordOrderTiles, which
+  // orders them by position and carries each tile's furigana.
+  const tokensBySentence = new Map<string, WordOrderToken[]>()
   for (const token of await db
     .select({
       sentenceId: sentenceTokens.sentenceId,
       surface: sentenceTokens.surface,
-      index: sentenceTokens.index,
+      charStart: sentenceTokens.charStart,
       furigana: sentenceTokens.furigana
     })
     .from(sentenceTokens)
-    .orderBy(asc(sentenceTokens.sentenceId), asc(sentenceTokens.index))) {
+    .orderBy(asc(sentenceTokens.sentenceId), asc(sentenceTokens.charStart))) {
     const list = tokensBySentence.get(token.sentenceId) ?? []
-    list.push(token.surface)
+    // jsonb comes back untyped; sentence_tokens.furigana is always segments.
+    list.push({ surface: token.surface, charStart: token.charStart, furigana: token.furigana as FuriganaSegment[] })
     tokensBySentence.set(token.sentenceId, list)
-
-    const spoken = SPOKEN_PARTICLE[token.surface]
-    if (spoken || token.furigana) {
-      const map = furiganaBySentence.get(token.sentenceId) ?? {}
-      map[token.surface] = spoken
-        ? [{ t: token.surface, r: spoken }]
-        : token.furigana
-      furiganaBySentence.set(token.sentenceId, map)
-    }
   }
 
   const translations = new Map<string, string>()
@@ -132,14 +92,15 @@ async function main() {
   let skipped = 0
 
   for (const [index, sentence] of sentenceRows.entries()) {
-    const tokens = tokensBySentence.get(sentence.id) ?? []
-    if (tokens.length < MIN_TOKENS || tokens.length > MAX_TOKENS) {
+    const stored = tokensBySentence.get(sentence.id) ?? []
+    const { tiles, tokenFurigana, correct } = wordOrderTiles(stored, sentence.id)
+    if (tiles.length < MIN_TOKENS || tiles.length > MAX_TOKENS) {
       skipped++
       continue
     }
     // Repeated surfaces make the arrangement ambiguous to grade and to play:
     // two identical tiles have no distinguishable correct position.
-    if (new Set(tokens).size !== tokens.length) {
+    if (new Set(tiles).size !== tiles.length) {
       skipped++
       continue
     }
@@ -185,15 +146,14 @@ async function main() {
       ? `/audio/sentences/${sentence.id}.m4a`
       : null
 
-    const correct = tokens.join('')
     const [prompt] = await db.insert(exercisePrompts).values({
       facetId,
       templateId: template.id,
       languageId: language.id,
       prompt: {
         kind: 'word-order',
-        tokens: shuffle(tokens, sentence.id),
-        tokenFurigana: furiganaBySentence.get(sentence.id) ?? {},
+        tokens: tiles,
+        tokenFurigana,
         translation: translations.get(sentence.id) ?? null,
         instruction: 'Put the words in order'
       },
@@ -206,8 +166,8 @@ async function main() {
       set: {
         prompt: {
           kind: 'word-order',
-          tokens: shuffle(tokens, sentence.id),
-          tokenFurigana: furiganaBySentence.get(sentence.id) ?? {},
+          tokens: tiles,
+          tokenFurigana,
           translation: translations.get(sentence.id) ?? null,
           instruction: 'Put the words in order'
         },

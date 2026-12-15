@@ -73,6 +73,7 @@
     "seed:word-levels": "tsx src/pipeline/make-word-levels-seed.ts",
     "seed:list-words": "tsx src/pipeline/make-list-words-seed.ts",
     "seed:token-links": "tsx src/pipeline/make-token-links-seed.ts",
+    "seed:tatoeba-gaps": "tsx src/pipeline/make-tatoeba-gaps-seed.ts",
     "seed:confusables": "tsx src/pipeline/derive-confusables.ts"
   },
   "dependencies": {
