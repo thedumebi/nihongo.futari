@@ -16,8 +16,8 @@ import { and, asc, eq } from 'drizzle-orm'
 
 import type { WordOrderToken } from './lib/word-order.js'
 
-import { listKeys } from './lib/bucket.js'
-import { wordOrderTiles } from './lib/word-order.js'
+import { stripPunctuation } from './lib/token-gaps.js'
+import { playable, sentenceClip, wordOrderTiles } from './lib/word-order.js'
 
 /**
  * Word-order exercises: rebuild a sentence from its shuffled words.
@@ -32,16 +32,7 @@ import { wordOrderTiles } from './lib/word-order.js'
  *   pnpm -C nihongo/backend import:word-order
  */
 
-/** Too few tokens and there is nothing to arrange; too many and it is a puzzle. */
-const MIN_TOKENS = 4
-const MAX_TOKENS = 8
-
 async function main() {
-  // Which clips exist is a question for the BUCKET, not the filesystem: the
-  // local tree is a staging area that gets cleared after upload, so asking disk
-  // would report every generated clip as missing.
-  const clips = await listKeys('audio/sentences/')
-
   const [language] = await db.select({ id: languages.id }).from(languages).where(eq(languages.code, 'ja')).limit(1)
   if (!language)
     throw new Error('Japanese language row missing')
@@ -55,7 +46,7 @@ async function main() {
     throw new Error('word-order template missing — run the seeds')
 
   const sentenceRows = await db
-    .select({ id: sentences.id, text: sentences.text, levelId: sentences.levelId })
+    .select({ id: sentences.id, text: sentences.text, levelId: sentences.levelId, audioText: sentences.audioText, audioVoice: sentences.audioVoice })
     .from(sentences)
     .where(and(eq(sentences.languageId, language.id), eq(sentences.published, true)))
     .orderBy(asc(sentences.text))
@@ -93,17 +84,14 @@ async function main() {
 
   for (const [index, sentence] of sentenceRows.entries()) {
     const stored = tokensBySentence.get(sentence.id) ?? []
-    const { tiles, tokenFurigana, correct } = wordOrderTiles(stored, sentence.id)
-    if (tiles.length < MIN_TOKENS || tiles.length > MAX_TOKENS) {
+    const built = wordOrderTiles(stored, sentence.id)
+    // Four to eight tiles, none alike (two identical tiles have no
+    // distinguishable correct position), spelling the whole sentence.
+    if (!playable(built, stripPunctuation(sentence.text))) {
       skipped++
       continue
     }
-    // Repeated surfaces make the arrangement ambiguous to grade and to play:
-    // two identical tiles have no distinguishable correct position.
-    if (new Set(tiles).size !== tiles.length) {
-      skipped++
-      continue
-    }
+    const { tiles, tokenFurigana, correct } = built
 
     const [created] = await db.insert(studyItems).values({
       languageId: language.id,
@@ -142,9 +130,7 @@ async function main() {
     if (insertedFacet)
       facets++
 
-    const audio = clips.has(`audio/sentences/${sentence.id}.m4a`)
-      ? `/audio/sentences/${sentence.id}.m4a`
-      : null
+    const audio = sentenceClip(sentence)
 
     const [prompt] = await db.insert(exercisePrompts).values({
       facetId,

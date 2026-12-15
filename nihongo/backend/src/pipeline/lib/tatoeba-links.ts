@@ -68,5 +68,10 @@ export const TATOEBA_LINK_FIXES: ReadonlyArray<{ text: string, surface: string, 
   // Sit at the table: 着く, not について "about".
   { text: 'みんなテーブルについて。', surface: 'について', entSeq: 1422970 },
   // A greeting, with no entry in the word list.
-  { text: 'よう！元気？', surface: 'よう', entSeq: null }
+  { text: 'よう！元気？', surface: 'よう', entSeq: null },
+  // The copula's て-form, not the particle "at": unlinked, as authored lines
+  // leave だ and で.
+  { text: '元気でね。', surface: 'で', entSeq: null },
+  { text: 'お元気で！', surface: 'で', entSeq: null },
+  { text: 'それはたいへんで、きたない仕事なのだ。', surface: 'で', entSeq: null }
 ]

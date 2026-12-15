@@ -23,6 +23,29 @@ import type { FuriganaSegment } from '@nihongo/shared/lib'
  */
 const SPOKEN_PARTICLE: Record<string, string> = { は: 'わ', へ: 'え', を: 'お' }
 
+/** Too few tiles and there is nothing to arrange; too many and it is a puzzle. */
+export const MIN_TILES = 4
+export const MAX_TILES = 8
+
+/**
+ * Whether a sentence makes a fair word-order exercise: between the limits, no
+ * two tiles alike (they could not be told apart), and every word in a tile.
+ */
+export function playable(tiles: WordOrderTiles, sentenceWithoutPunctuation: string): boolean {
+  const n = tiles.tiles.length
+  return n >= MIN_TILES && n <= MAX_TILES && new Set(tiles.tiles).size === n && tiles.correct === sentenceWithoutPunctuation
+}
+
+/**
+ * The clip a word-order prompt stores for its sentence, or null if there is no
+ * recording of what it says now. Stored by id, as every prompt is: the server
+ * swaps in the recording that says the current text (withCurrentAudio). Clips
+ * are named for their text, so the bucket has no file by id to look for.
+ */
+export function sentenceClip(sentence: { id: string, text: string, audioText: string | null, audioVoice: string | null }): string | null {
+  return sentence.audioText === sentence.text && sentence.audioVoice ? `/audio/sentences/${sentence.id}.m4a` : null
+}
+
 /** Deterministic shuffle, so re-running does not reshuffle every prompt. */
 export function shuffle<T>(items: readonly T[], seed: string): T[] {
   const out = [...items]

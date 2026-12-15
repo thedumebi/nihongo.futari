@@ -80,6 +80,24 @@ async function tatoebaChanges(g: Awaited<ReturnType<typeof glossary>>, ids: Map<
     order by t.sentence_id, t.index`)
   const unlinkedBySentence = groupBySentence(unlinked)
 
+  // The hand-checked fixes, resolved first so the fill pass leaves their
+  // tokens alone.
+  const { rows: all } = await db.execute<Stored & { text: string }>(sql`
+    select t.sentence_id, t.index, t.surface, t.word_id, t.char_start, t.lemma, s.text
+    from sentence_tokens t join sentences s on s.id = t.sentence_id and s.source = 'tatoeba' and s.published`)
+  const tokenAt = new Map(all.map(x => [`${x.sentence_id}|${x.index}`, x]))
+  const handFixes = new Map<string, Change>()
+  const byEntSeq = new Map([...words.values()].filter(w => w.ent_seq !== null).map(w => [w.ent_seq, w]))
+  for (const fix of TATOEBA_LINK_FIXES) {
+    const matches = all.filter(x => x.text === fix.text && x.surface === fix.surface)
+    if (matches.length !== 1)
+      throw new Error(`Tatoeba link fix must match one token, matched ${matches.length}: ${fix.surface} in ${fix.text}`)
+    if (fix.entSeq !== null && !byEntSeq.has(fix.entSeq))
+      throw new Error(`Tatoeba link fix names an entry the word list lacks: ${fix.entSeq}`)
+    const t = matches[0]!
+    handFixes.set(`${t.sentence_id}|${t.index}`, { sentenceId: t.sentence_id, index: t.index, surface: t.surface, entSeq: fix.entSeq })
+  }
+
   const changes: Change[] = []
   for (const s of tatoeba) {
     const empty = unlinkedBySentence.get(s.id)
@@ -87,7 +105,7 @@ async function tatoebaChanges(g: Awaited<ReturnType<typeof glossary>>, ids: Map<
       continue
     const live = new Map(tokenise(s.id, s.text, null, g, ids).map(t => [`${t.charStart}|${t.surface}`, t]))
     for (const old of empty) {
-      if (!fillable({ surface: old.surface, lemma: old.lemma, start: old.char_start }, s.text))
+      if (handFixes.has(`${s.id}|${old.index}`) || !fillable({ surface: old.surface, lemma: old.lemma, start: old.char_start }, s.text))
         continue
       const wordId = live.get(`${old.char_start}|${old.surface}`)?.wordId
       const to = wordId ? words.get(wordId) : undefined
@@ -99,8 +117,8 @@ async function tatoebaChanges(g: Awaited<ReturnType<typeof glossary>>, ids: Map<
       tally.set(key, { n: (seen?.n ?? 0) + 1, example: seen?.example ?? s.text })
     }
   }
-  // Links already there that the corpus's own reading says are wrong, then
-  // the hand-checked fixes, which win.
+  // Links already there that the corpus's own reading says are wrong; the
+  // hand-checked fixes win over them.
   const bySpelling = new Map<string, LinkCandidate[]>()
   const candidate = (id: string): LinkCandidate | undefined => {
     const w = words.get(id)
@@ -128,29 +146,12 @@ async function tatoebaChanges(g: Awaited<ReturnType<typeof glossary>>, ids: Map<
     if (to)
       fixes.set(`${t.sentence_id}|${t.index}`, { sentenceId: t.sentence_id, index: t.index, surface: t.surface, entSeq: to.entSeq })
   }
-  const { rows: all } = await db.execute<Stored & { text: string }>(sql`
-    select t.sentence_id, t.index, t.surface, t.word_id, t.char_start, t.lemma, s.text
-    from sentence_tokens t join sentences s on s.id = t.sentence_id and s.source = 'tatoeba' and s.published`)
-  const tokenAt = new Map(all.map(x => [`${x.sentence_id}|${x.index}`, x]))
-  const byEntSeq = new Map([...words.values()].filter(w => w.ent_seq !== null).map(w => [w.ent_seq, w]))
-  for (const fix of TATOEBA_LINK_FIXES) {
-    const matches = all.filter(x => x.text === fix.text && x.surface === fix.surface)
-    if (matches.length !== 1)
-      throw new Error(`Tatoeba link fix must match one token, matched ${matches.length}: ${fix.surface} in ${fix.text}`)
-    if (fix.entSeq !== null && !byEntSeq.has(fix.entSeq))
-      throw new Error(`Tatoeba link fix names an entry the word list lacks: ${fix.entSeq}`)
-    const t = matches[0]!
-    fixes.set(`${t.sentence_id}|${t.index}`, { sentenceId: t.sentence_id, index: t.index, surface: t.surface, entSeq: fix.entSeq })
-  }
+  for (const [key, fix] of handFixes) fixes.set(key, fix)
   for (const [key, fix] of fixes) {
     const t = tokenAt.get(key)
     if (!t)
       throw new Error(`Tatoeba token not found: ${key}`)
     const was = t.word_id ? words.get(t.word_id) : undefined
-    // A token the fill pass above would link takes the fix instead.
-    const filling = changes.findIndex(c => c.sentenceId === fix.sentenceId && c.index === fix.index)
-    if (filling >= 0)
-      changes.splice(filling, 1)
     if (fix.entSeq === null ? !t.word_id : was?.ent_seq === fix.entSeq)
       continue
     changes.push(fix)
