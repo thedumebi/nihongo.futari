@@ -111,3 +111,30 @@
 {"span": "開店", "final": "開店[かいてん]", "why": "開店 is かいてん wherever it appears in the grammar pages; the annotator read it one kanji at a time."}
 {"span": "間違", "final": "間違[まちが]", "why": "間違 reads まちが in every grammar text that uses it, always as part of a longer word; the rule covers the kanji only and leaves the kana or kanji after it alone."}
 {"span": "面白", "final": "面白[おもしろ]", "why": "面白 reads おもしろ in every grammar text that uses it, always as part of a longer word; the rule covers the kanji only and leaves the kana or kanji after it alone."}
+{"span": "頑張", "final": "頑張[がんば]", "why": "頑張 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "悲観的", "final": "悲観的[ひかんてき]", "why": "悲観的 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "速い", "final": "速[はや]い", "why": "速い reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "登る", "final": "登[のぼ]る", "why": "登る reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "商う", "final": "商[あきな]う", "why": "商う reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "竦める", "final": "竦[すく]める", "why": "竦める reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "拘わる", "final": "拘[かか]わる", "why": "拘わる reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "奢って", "final": "奢[おご]って", "why": "奢って reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "三月末", "final": "三月末[さんがつまつ]", "why": "三月末 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "四時", "final": "四時[よじ]", "why": "四時 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "言う", "final": "言[い]う", "why": "言う reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "に堪え", "final": "に堪[た]え", "why": "に堪え reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "相まって", "final": "相[あい]まって", "why": "相まって reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "食事中", "final": "食事中[しょくじちゅう]", "why": "食事中 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "直し方", "final": "直[なお]し方[かた]", "why": "直し方 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "たんじょう日", "final": "たんじょう日[び]", "why": "たんじょう日 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "試合に勝", "final": "試合[しあい]に勝[か]", "why": "試合に勝 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "無料で入れる", "final": "無料[むりょう]で入[はい]れる", "why": "無料で入れる reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "人の心", "final": "人[ひと]の心[こころ]", "why": "人の心 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "心から", "final": "心[こころ]から", "why": "心から reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "解けない問題", "final": "解[と]けない問題[もんだい]", "why": "解けない問題 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "学生の間に", "final": "学生[がくせい]の間[あいだ]に", "why": "学生の間に reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "先に帰", "final": "先[さき]に帰[かえ]", "why": "先に帰 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "親上", "final": "親上[おやじょう]", "why": "親上 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "枚", "final": "枚[まい]", "why": "枚 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "匹", "final": "匹[ひき]", "why": "匹 reads this way wherever it appears in the grammar prose; the annotator read it otherwise or not at all."}
+{"span": "石けん", "final": "石[せっ]けん", "why": "石けん is せっけん; the annotator read 石 on its own."}

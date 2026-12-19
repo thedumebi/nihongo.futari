@@ -6,6 +6,7 @@ import { BookOpen, Check, ChevronDown, CircleDot } from 'lucide-vue-next'
 import { computed, onMounted, ref } from 'vue'
 
 import { getLessons } from '@/api/lessons'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import Button from '@/components/ui/button.vue'
 import { ROUTES } from '@/constants'
@@ -115,7 +116,7 @@ onMounted(async () => {
             Continue
           </p>
           <p class="mt-1 text-xl" style="font-family: var(--font-jp)">
-            {{ data.next.title }}
+            <JaText :text="data.next.title" :segments="data.next.titleFurigana" />
           </p>
           <router-link :to="ROUTES.LESSON_DETAIL(data.next.slug)" class="mt-4 inline-block">
             <Button variant="primary">
@@ -173,8 +174,8 @@ onMounted(async () => {
                 <BookOpen v-else class="h-4 w-4 shrink-0 text-[var(--color-muted)] opacity-40" />
 
                 <span class="min-w-0 flex-1">
-                  <span class="text-lg group-hover:underline" style="font-family: var(--font-jp)">{{ lesson.title }}</span>
-                  <span class="ml-2 text-sm text-[var(--color-muted)]">{{ lesson.meaningShort }}</span>
+                  <span class="text-lg group-hover:underline" style="font-family: var(--font-jp)"><JaText :text="lesson.title" :segments="lesson.titleFurigana" /></span>
+                  <span class="ml-2 text-sm text-[var(--color-muted)]"><JaText :text="lesson.meaningShort" :segments="lesson.meaningFurigana" /></span>
                 </span>
 
                 <span

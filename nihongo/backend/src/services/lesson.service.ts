@@ -2,12 +2,10 @@ import type {
   CompleteLessonInput,
   CompleteLessonResult,
   DeferredRecompute,
-  GlossedToken,
   LearnerState,
   LessonDetail,
   LessonListResponse,
-  LessonStatus,
-  LessonSummary
+  LessonStatus
 } from '@nihongo/shared/types'
 
 import db from '@nihongo/shared/db'
@@ -34,56 +32,18 @@ import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { DateTime } from 'luxon'
 
 import { withAssetUrls } from '../lib/assets.js'
-import { readingFor } from '../lib/token-reading.js'
+import { cardReadings } from '../lib/card-readings.js'
 import { answersByTemplate, typedChoicesFor } from '../lib/typed-choices.js'
 import { recordActivity } from './activities.service.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
 import { withCurrentAudio } from './clips.service.js'
-import { glossary, glossLine, withPromptTokens } from './glossary.service.js'
+import { glossary, withPromptTokens } from './glossary.service.js'
+import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
 import { loadExamples, loadLessons } from './grammar.service.js'
 import { getKanaLesson, KANA_SLUG_PREFIX, kanaLessonItems, kanaLessonSummaries } from './kana-lesson.service.js'
 import { learnerState } from './learner-state.service.js'
 import { saveStudyItem } from './srs.service.js'
-import { choicePools } from './typed-choices.service.js'
-
-/**
- * Japanese embedded in English prose, with readings attached.
- *
- * An explanation is mostly English with Japanese dropped into it — "食べる →
- * 食べます, 食べて, 食べた". The page rendered that as plain text, so a reader on
- * romaji or furigana settings got bare kanji regardless: the setting only ever
- * reached the tokenised parts of the page, and the explanation was not one of
- * them. At N5 that is most of the lesson unreadable.
- *
- * These runs have no line reading to be cut from — they are fragments, not
- * sentences — so every reading comes from the dictionary via `readingFor`, the
- * same routine that gives the word-order chips their ruby.
- *
- * Keyed by the run itself, so the page can find the tokens for any Japanese it
- * meets without the server having to understand the bold markup around it.
- */
-const JAPANESE_RUN = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\u3005]+/g
-
-async function proseFurigana(
-  languageCode: string,
-  texts: Array<string | null | undefined>
-): Promise<Record<string, { text: string, reading: string, tokens: GlossedToken[] }>> {
-  const g = await glossary(languageCode)
-  const out: Record<string, { text: string, reading: string, tokens: GlossedToken[] }> = {}
-
-  for (const text of texts) {
-    for (const run of text?.match(JAPANESE_RUN) ?? []) {
-      if (out[run])
-        continue
-      const tokens = glossLine(run, g).map((token) => {
-        const { reading } = readingFor(token)
-        return reading ? { ...token, r: reading } : token
-      })
-      out[run] = { text: run, reading: tokens.map(t => t.r ?? t.t).join(''), tokens }
-    }
-  }
-  return out
-}
+import { choicePools, choiceReadings } from './typed-choices.service.js'
 
 /**
  * Lessons.
@@ -173,7 +133,8 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   if (!language)
     return { levels: [], next: null, checkpoints: [] }
 
-  const [topics, learner] = await Promise.all([
+  const [readings, topics, learner] = await Promise.all([
+    grammarReadings(),
     cachedContent(`lessons:${language.id}`, () => lessonRows(language.id)),
     state ?? learnerState(userId, language.id)
   ])
@@ -194,7 +155,7 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   const levels = new Map<string, {
     level: string
     sort: number
-    groups: Map<string, { code: string | null, title: string | null, description: string | null, imageUrl: string | null, lessons: LessonSummary[] }>
+    groups: Map<string, LessonListResponse['levels'][number]['groups'][number]>
   }>()
 
   let next: LessonListResponse['next'] = null
@@ -215,6 +176,7 @@ export async function listLessons(userId: string, languageCode: string, state?: 
         code: r.unitCode ?? r.category,
         title: r.unitTitle ?? CATEGORY_TITLES[r.category ?? ''] ?? null,
         description: r.unitCode ? r.unitDescription : null,
+        descriptionFurigana: readingsFor(readings, r.unitCode ? r.unitDescription : null),
         imageUrl: r.unitImage,
         lessons: []
       }
@@ -222,7 +184,9 @@ export async function listLessons(userId: string, languageCode: string, state?: 
     group.lessons.push({
       slug: r.slug,
       title: r.title,
+      titleFurigana: readingsFor(readings, r.title),
       meaningShort: r.meaningShort,
+      meaningFurigana: readingsFor(readings, r.meaningShort),
       exampleCount: r.exampleCount,
       questionCount: r.questionCount,
       status,
@@ -234,9 +198,9 @@ export async function listLessons(userId: string, languageCode: string, state?: 
     // A lesson opened and left unfinished comes before one never opened —
     // "Continue" should continue. It used to skip anything already seen.
     if (status === 'seen' && unfinished === null)
-      unfinished = { level: r.level, slug: r.slug, title: r.title }
+      unfinished = { level: r.level, slug: r.slug, title: r.title, titleFurigana: readingsFor(readings, r.title) }
     if (next === null && status === 'not-started')
-      next = { level: r.level, slug: r.slug, title: r.title }
+      next = { level: r.level, slug: r.slug, title: r.title, titleFurigana: readingsFor(readings, r.title) }
   }
 
   next = unfinished ?? next
@@ -260,13 +224,13 @@ export async function listLessons(userId: string, languageCode: string, state?: 
   const first = [...levels.values()].sort((a, b) => a.sort - b.sort)[0]
   if (first && kanaLessons.length > 0) {
     first.groups = new Map([
-      ['writing-system', { code: 'writing-system', title: 'The writing system', description: null, imageUrl: null, lessons: kanaLessons }],
+      ['writing-system', { code: 'writing-system', title: 'The writing system', description: null, descriptionFurigana: [], imageUrl: null, lessons: kanaLessons }],
       ...first.groups
     ])
     // An unfinished kana lesson first, then the next new one.
     const kanaNext = kanaLessons.find(l => l.status === 'seen') ?? kanaLessons.find(l => l.status === 'not-started')
     if (kanaNext)
-      next = { level: first.level, slug: kanaNext.slug, title: kanaNext.title }
+      next = { level: first.level, slug: kanaNext.slug, title: kanaNext.title, titleFurigana: kanaNext.titleFurigana }
   }
 
   return {
@@ -355,30 +319,13 @@ export async function getLesson(userId: string, languageCode: string, slug: stri
 
   // Easiest first: the meaning question introduces, the rest build on it.
   // Clips only while they say what the sentence says now (see clips.service).
-  const pools = await choicePools()
+  const [pools, answers, grammar] = await Promise.all([choicePools(), choiceReadings(), grammarReadings()])
   const alongside = answersByTemplate(questions)
   const ordered = [...await withCurrentAudio(questions)].sort((a, b) => Number(b.firstExposureOnly) - Number(a.firstExposureOnly))
 
   return {
     lesson,
     mistakes,
-    prose: await proseFurigana(languageCode, [
-      lesson.meaningLong,
-      lesson.nuance,
-      // The "Last time" card and a chapter's opening card.
-      lesson.buildsOn?.bridge,
-      lesson.chapter?.arc,
-      // "How it attaches" is the slide that actually teaches the conjugation —
-      // 食べる → 食べ + ます / て / た / ない — so it is the LAST place that
-      // should be printing kanji a beginner cannot read.
-      ...lesson.formations.flatMap(f => [f.ruleTemplate, f.example]),
-      // Both the full list and the single one the teach deck shows: they are
-      // loaded separately and need not be the same row.
-      ...mistakes.flatMap(m => [m.right, m.wrong, m.whyWrong]),
-      lesson.mistake?.right,
-      lesson.mistake?.wrong,
-      lesson.mistake?.whyWrong
-    ]),
     examples: examples.get(point.id) ?? [],
     // Through `withAssetUrls`, like the study queue does.
     //
@@ -389,12 +336,16 @@ export async function getLesson(userId: string, languageCode: string, slug: stri
     // Tokens and readings for each sentence, the same treatment the review
     // queue gives them. Every spelling an answer accepts is stored on it (seed
     // 180), so the answer goes out as it is.
-    questions: ordered.map(({ firstExposureOnly: _drop, ...q }) => ({
-      ...q,
-      prompt: withPromptTokens(q.prompt as Record<string, unknown>, g, q.answer) as typeof q.prompt,
-      typedChoices: typedChoicesFor(q, pools, alongside),
-      assets: withAssetUrls(q.assets)
-    })),
+    questions: ordered.map(({ firstExposureOnly: _drop, ...q }) => {
+      const typedChoices = typedChoicesFor(q, pools, alongside)
+      return {
+        ...q,
+        prompt: withPromptTokens(q.prompt as Record<string, unknown>, g, q.answer) as typeof q.prompt,
+        typedChoices,
+        readings: cardReadings({ ...q, typedChoices }, { grammar, answers, g }),
+        assets: withAssetUrls(q.assets)
+      }
+    }),
     status: statusOf(point),
     studyItemId: point.studyItemId
   }

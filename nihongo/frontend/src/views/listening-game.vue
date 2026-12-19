@@ -8,6 +8,7 @@ import { recordActivity } from '@/api/activities'
 import { getListeningGame } from '@/api/games'
 import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import PitchAccent from '@/components/ja/pitch-accent.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
@@ -116,7 +117,7 @@ async function next() {
 
       <template v-else-if="round && game">
         <p class="mt-2 text-sm text-[var(--color-muted)]">
-          {{ index + 1 }} of {{ game.rounds.length }} · {{ CONTRAST_HINT[round.contrast] }}
+          {{ index + 1 }} of {{ game.rounds.length }} · <JaText :text="CONTRAST_HINT[round.contrast]" />
         </p>
 
         <div v-if="round.audio" class="mt-8 flex justify-center">
@@ -138,10 +139,10 @@ async function next() {
           @pick="pick"
         >
           <template #default="{ index: i }">
-            <span v-if="!round.options[i]!.pitch" class="block py-1 text-3xl" style="font-family: var(--font-jp)">{{ round.options[i]!.reading }}</span>
+            <span v-if="!round.options[i]!.pitch" class="block py-1 text-3xl" style="font-family: var(--font-jp)"><JaText :text="round.options[i]!.reading" /></span>
             <PitchAccent v-else class="mx-auto w-fit" :reading="round.options[i]!.pitch!.reading" :shape="round.options[i]!.pitch!.shape" :pattern="round.options[i]!.pitch!.pattern" />
             <span v-if="picked !== null" class="mt-2 block text-sm text-[var(--color-muted)]">
-              <span style="font-family: var(--font-jp)">{{ round.options[i]!.text }}</span> · {{ round.options[i]!.meaning }}
+              <span style="font-family: var(--font-jp)"><JaText :text="round.options[i]!.text" :reading="round.options[i]!.reading" /></span> · {{ round.options[i]!.meaning }}
             </span>
           </template>
         </ChoiceGrid>
@@ -156,10 +157,10 @@ async function next() {
             It was
           </p>
           <p class="text-xl" style="font-family: var(--font-jp)">
-            {{ round.contrast === 'pitch' ? round.options[round.answer]!.text : round.options[round.answer]!.reading }}
+            <JaText :text="round.contrast === 'pitch' ? round.options[round.answer]!.text : round.options[round.answer]!.reading" :reading="round.options[round.answer]!.reading" />
           </p>
           <p class="mt-1 text-sm text-[var(--color-muted)]">
-            <span style="font-family: var(--font-jp)">{{ round.options[round.answer]!.text }}</span> · {{ round.options[round.answer]!.meaning }}
+            <span style="font-family: var(--font-jp)"><JaText :text="round.options[round.answer]!.text" :reading="round.options[round.answer]!.reading" /></span> · {{ round.options[round.answer]!.meaning }}
           </p>
         </FeedbackPanel>
       </template>

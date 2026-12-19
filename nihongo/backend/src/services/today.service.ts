@@ -26,7 +26,7 @@ export async function lessonFirst(userId: string, languageCode: string, lessons?
     lessons ?? listLessons(userId, languageCode)
   ])
   const next = list.next
-  return done || !next ? null : { level: next.level, slug: next.slug, title: next.title, day }
+  return done || !next ? null : { level: next.level, slug: next.slug, title: next.title, titleFurigana: next.titleFurigana, day }
 }
 
 /**

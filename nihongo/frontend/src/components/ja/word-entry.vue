@@ -8,6 +8,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { getWord } from '@/api/words'
 import ConjugationTable from '@/components/ja/conjugation-table.vue'
 import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import PitchAccent from '@/components/ja/pitch-accent.vue'
 import MnemonicPanel from '@/components/mnemonics/mnemonic-panel.vue'
 import { playAudio } from '@/composables/use-audio'
@@ -36,7 +37,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), { compact: false })
 
 // ============ Composables ============
-const { mode: furiganaMode, knownKanji, loadKnownKanji, loadSettings } = useFurigana()
+const { mode: furiganaMode, knownKanji, loadKnownKanji, loadSettings, spell } = useFurigana()
 
 // ============ Reactive State ============
 const word = ref<WordDetail | null>(null)
@@ -121,7 +122,7 @@ onMounted(() => {
           {{ word.form }}
         </h1>
         <p class="mt-1 text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-          {{ word.reading }}
+          {{ spell(word.reading) }}
         </p>
         <p class="mt-1 text-sm text-[var(--color-muted)]">
           <template v-if="word.level">
@@ -211,10 +212,10 @@ onMounted(() => {
             >Draft</span>
           </div>
           <p class="mt-2 font-medium text-[var(--color-heading)]">
-            {{ e.claim }}
+            <JaText :text="e.claim" />
           </p>
           <p class="mt-2 text-sm text-[var(--color-text)]">
-            {{ e.body }}
+            <JaText :text="e.body" />
           </p>
           <ul v-if="e.citations.length" class="mt-3 space-y-1 border-t border-[var(--color-border)] pt-3">
             <li v-for="(c, ci) in e.citations" :key="ci" class="text-xs text-[var(--color-muted)]">

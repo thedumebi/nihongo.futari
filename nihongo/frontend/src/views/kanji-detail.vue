@@ -5,10 +5,14 @@ import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { getKanji } from '@/api/dictionary'
+import JaText from '@/components/ja/ja-text.vue'
 import StrokeDiagram from '@/components/ja/stroke-diagram.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import MnemonicPanel from '@/components/mnemonics/mnemonic-panel.vue'
+import { useFurigana } from '@/composables/use-furigana'
 import { ROUTES } from '@/constants'
+
+const { spell } = useFurigana()
 
 /**
  * One kanji, everything known about it.
@@ -85,7 +89,7 @@ const ASPECT_LABEL: Record<string, string> = {
               On-reading
             </h2>
             <p class="mt-1 text-lg" style="font-family: var(--font-jp)">
-              {{ kanji.readings.on.join('・') || '-' }}
+              {{ kanji.readings.on.map(spell).join('・') || '-' }}
             </p>
           </div>
           <div>
@@ -93,7 +97,7 @@ const ASPECT_LABEL: Record<string, string> = {
               Kun-reading
             </h2>
             <p class="mt-1 text-lg" style="font-family: var(--font-jp)">
-              {{ kanji.readings.kun.join('・') || '-' }}
+              {{ kanji.readings.kun.map(spell).join('・') || '-' }}
             </p>
           </div>
         </section>
@@ -113,7 +117,7 @@ const ASPECT_LABEL: Record<string, string> = {
               {{ kanji.series.component }}
             </router-link>
             <span class="text-[var(--color-muted)]"> predicts </span>
-            <span style="font-family: var(--font-jp)">{{ kanji.series.reading }}</span>
+            <span style="font-family: var(--font-jp)">{{ spell(kanji.series.reading ?? '') }}</span>
           </p>
           <p class="mt-1 text-sm text-[var(--color-muted)]">
             Holds for {{ Math.round((kanji.series.reliability ?? 0) * 100) }}% of
@@ -159,10 +163,10 @@ const ASPECT_LABEL: Record<string, string> = {
               </span>
             </div>
             <p class="mt-2 font-medium text-[var(--color-heading)]">
-              {{ entry.claim }}
+              <JaText :text="entry.claim" />
             </p>
             <p class="mt-2 whitespace-pre-line text-sm text-[var(--color-text)]">
-              {{ entry.body }}
+              <JaText :text="entry.body" />
             </p>
             <ul v-if="entry.citations.length" class="mt-3 space-y-1 border-t border-[var(--color-border)] pt-3">
               <li v-for="(c, ci) in entry.citations" :key="ci" class="text-xs text-[var(--color-muted)]">
@@ -185,7 +189,7 @@ const ASPECT_LABEL: Record<string, string> = {
           <ul class="mt-2 divide-y divide-[var(--color-border)]">
             <li v-for="w in kanji.words" :key="w.form" class="flex items-baseline gap-3 py-2">
               <span class="text-lg" style="font-family: var(--font-jp)">{{ w.form }}</span>
-              <span class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">{{ w.reading }}</span>
+              <span class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">{{ spell(w.reading) }}</span>
               <span class="flex-1 truncate text-sm">{{ w.gloss }}</span>
               <span v-if="w.level" class="text-xs text-[var(--color-muted)]">{{ w.level }}</span>
             </li>

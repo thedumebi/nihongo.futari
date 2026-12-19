@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FuriganaMode } from '@nihongo/shared/constants'
-import type { ReadingView, WordGloss } from '@nihongo/shared/types'
+import type { ReadingLineView, ReadingView, WordGloss } from '@nihongo/shared/types'
 
 import { FURIGANA_MODES } from '@nihongo/shared/constants'
 import { useLocalStorage } from '@vueuse/core'
@@ -10,6 +10,8 @@ import { useRoute } from 'vue-router'
 
 import { recordActivity } from '@/api/activities'
 import { getReading, listReadings } from '@/api/readings'
+import JaText from '@/components/ja/ja-text.vue'
+import TokenLine from '@/components/ja/token-line.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import Teleprompter from '@/components/reader/teleprompter.vue'
@@ -44,7 +46,7 @@ const notFound = ref(false)
 const playing = ref(false)
 /** Read to the end: show where to go next instead of a still teleprompter. */
 const ended = ref(false)
-const nextReading = ref<{ code: string, title: string, titleEn: string } | null>(null)
+const nextReading = ref<Pick<ReadingView, 'code' | 'title' | 'titleFurigana' | 'titleEn'> | null>(null)
 
 // Playing again from the top puts the end card away.
 watch(playing, (on) => {
@@ -65,7 +67,7 @@ async function onEnd() {
     const { readings } = await listReadings(lang.code, r.level)
     const at = readings.findIndex(x => x.code === r.code)
     const next = at >= 0 ? readings[at + 1] : undefined
-    nextReading.value = next ? { code: next.code, title: next.title, titleEn: next.titleEn } : null
+    nextReading.value = next ? { code: next.code, title: next.title, titleFurigana: next.titleFurigana, titleEn: next.titleEn } : null
   } catch {
     nextReading.value = null
   }
@@ -108,6 +110,11 @@ onMounted(() => {
 onBeforeUnmount(stopListening)
 
 // ============ Methods ============
+/** A line's words without their glosses: the whole line is already a button. */
+function plain(line: ReadingLineView) {
+  return line.tokens.map(({ w: _w, ...token }) => token)
+}
+
 async function load() {
   loading.value = true
   notFound.value = false
@@ -190,7 +197,7 @@ function closeWord() {
             >Draft: awaiting review</span>
           </p>
           <h1 class="mt-1 text-3xl font-semibold" style="font-family: var(--font-jp)">
-            {{ reading.title }}
+            <JaText :text="reading.title" :segments="reading.titleFurigana" />
           </h1>
           <p class="mt-1 text-[var(--color-muted)]">
             {{ reading.titleEn }}
@@ -233,7 +240,7 @@ function closeWord() {
               Read it again
             </Button>
             <Button v-if="nextReading" :to="ROUTES.READING_DETAIL(nextReading.code)">
-              Next: <span style="font-family: var(--font-jp)">{{ nextReading.title }}</span>
+              Next: <span style="font-family: var(--font-jp)"><JaText :text="nextReading.title" :segments="nextReading.titleFurigana" /></span>
             </Button>
             <Button v-else :to="ROUTES.READ">
               All speeches
@@ -285,7 +292,7 @@ function closeWord() {
                   :class="speaking === `${s}:${l}` ? 'bg-[var(--color-card)] ring-1 ring-[var(--color-accent)]' : ''"
                   @click="listenFrom(s, l, true)"
                 >
-                  <span class="block text-lg" style="font-family: var(--font-jp)">{{ line.text }}</span>
+                  <span class="block text-lg" style="font-family: var(--font-jp)"><TokenLine :tokens="plain(line)" :text="line.text" :reading="line.reading" :mode="shownMode" :known-kanji="knownKanji" /></span>
                   <span v-if="showTranslation" class="block text-sm text-[var(--color-muted)]">{{ line.translation }}</span>
                 </button>
               </div>

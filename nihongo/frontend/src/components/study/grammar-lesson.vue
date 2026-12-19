@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { GlossedToken, StudyLesson, WordGloss } from '@nihongo/shared/types'
 
+import { proseParagraphs } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
 import { ChevronLeft, ChevronRight, Volume2 } from 'lucide-vue-next'
 import { computed, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import JaProse from '@/components/ja/ja-prose.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import TokenLine from '@/components/ja/token-line.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import Button from '@/components/ui/button.vue'
@@ -29,19 +31,11 @@ import { ROUTES } from '@/constants'
  * Reused rather than duplicated: the same component is the lesson before a
  * question and the lesson opened from the Course, so the two cannot drift.
  */
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   lesson: StudyLesson
   /** Wording for the last card's button — a quiz follows, or nothing does. */
   finishLabel?: string
-  /**
-   * Readings for the Japanese inside the explanation, keyed by the run.
-   *
-   * Optional because the study introduction shows this same deck without
-   * fetching a lesson; there the prose renders as it always did, unruby'd,
-   * rather than not at all.
-   */
-  prose?: Record<string, { text: string, reading: string, tokens: GlossedToken[] }>
-}>(), { prose: () => ({}) })
+}>()
 
 const emit = defineEmits<{
   (e: 'done'): void
@@ -162,20 +156,8 @@ function back(): void {
   picked.value = null
 }
 
-/**
- * `**bold**` and blank-line paragraphs, and nothing else.
- *
- * The explanations are authored prose, and the ones that teach a system rather
- * than a single pattern need headings — the verb-class lesson is three groups
- * with a name each. Rendering the two markers here is a dozen lines; reaching
- * for a markdown library to get them would ship a parser and an HTML sink into
- * a page that only ever needs emphasis.
- */
-function paragraphs(text: string): Array<Array<{ text: string, bold: boolean }>> {
-  return text.split(/\n\s*\n/).map(para =>
-    para.split('**').map((part, i) => ({ text: part, bold: i % 2 === 1 })).filter(p => p.text !== '')
-  )
-}
+/** Missing from a lesson saved before readings came with it. */
+const prose = computed(() => props.lesson.prose ?? {})
 
 const swipeStart = ref<number | null>(null)
 
@@ -213,10 +195,10 @@ function onTouchEnd(e: TouchEvent): void {
          never have to remember what is being explained. -->
     <div class="mt-6 text-center">
       <p class="text-4xl leading-tight" style="font-family: var(--font-jp)">
-        {{ lesson.title }}
+        <JaText :text="lesson.title" :segments="lesson.titleFurigana" />
       </p>
       <p class="mt-2 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-        {{ lesson.pattern }}
+        <JaText :text="lesson.pattern" :segments="lesson.patternFurigana" />
       </p>
     </div>
 
@@ -244,7 +226,7 @@ function onTouchEnd(e: TouchEvent): void {
             class="underline underline-offset-4 transition hover:text-[var(--color-text)]"
             style="font-family: var(--font-jp)"
           >
-            {{ lesson.buildsOn.title }}
+            <JaText :text="lesson.buildsOn.title" :segments="lesson.buildsOn.titleFurigana" />
           </RouterLink>
         </p>
         <!-- The minimal pair: the sentence you already know, then the same
@@ -296,19 +278,19 @@ function onTouchEnd(e: TouchEvent): void {
 
       <template v-else-if="card?.kind === 'meaning'">
         <p class="text-center text-xl">
-          {{ lesson.meaningShort }}
+          <JaText :text="lesson.meaningShort" :segments="lesson.meaningFurigana" />
         </p>
         <div v-if="lesson.meaningLong" class="mt-5 space-y-3">
           <p
-            v-for="(para, i) in paragraphs(lesson.meaningLong)"
+            v-for="(para, i) in proseParagraphs(lesson.meaningLong)"
             :key="i"
             class="text-base leading-relaxed text-[var(--color-text)]"
           >
             <template v-for="(run, j) in para" :key="j">
               <strong v-if="run.bold" class="text-[var(--color-text)]">
-                <JaProse :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
+                <JaProse :text="run.text" :source="lesson.meaningLong" :at="run.at" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
               </strong>
-              <JaProse v-else :text="run.text" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
+              <JaProse v-else :text="run.text" :source="lesson.meaningLong" :at="run.at" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`meaning:${i}:${j}`)" @pick="(k, w) => pickProse(`meaning:${i}:${j}`, k, w)" />
             </template>
           </p>
         </div>
@@ -382,7 +364,9 @@ function onTouchEnd(e: TouchEvent): void {
           Worth knowing
         </h3>
         <p class="mt-3 text-base leading-relaxed">
-          <JaProse :text="lesson.nuance ?? ''" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected('nuance')" @pick="(k, w) => pickProse('nuance', k, w)" />
+          <component :is="run.bold ? 'strong' : 'span'" v-for="(run, j) in proseParagraphs(lesson.nuance ?? '').flat()" :key="j">
+            <JaProse :text="run.text" :source="lesson.nuance ?? ''" :at="run.at" :prose="prose" :mode="mode" :known-kanji="knownKanji" :selected="proseSelected(`nuance:${j}`)" @pick="(k, w) => pickProse(`nuance:${j}`, k, w)" />
+          </component>
         </p>
       </template>
 

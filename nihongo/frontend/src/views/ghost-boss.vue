@@ -9,7 +9,7 @@ import { recordActivity } from '@/api/activities'
 import { getGhostBoss } from '@/api/games'
 import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
-import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import Button from '@/components/ui/button.vue'
@@ -35,7 +35,7 @@ const { recordAnswer, releaseCelebration } = useAnswerStreak()
 const lang = useLanguageStore()
 
 // ============ Composables ============
-const { mode: furiganaMode, knownKanji, loadKnownKanji, loadSettings } = useFurigana()
+const { loadKnownKanji, loadSettings, spell } = useFurigana()
 
 // ============ Reactive State ============
 const boss = ref<GhostBoss | null>(null)
@@ -58,24 +58,18 @@ const ghostOf = computed(() => new Map((boss.value?.ghosts ?? []).map(g => [g.ke
 const ghostCount = computed(() => boss.value?.ghosts.filter(g => g.status === 'ghost').length ?? 0)
 const nearlyCount = computed(() => boss.value?.ghosts.filter(g => g.status === 'nearly').length ?? 0)
 /**
- * The question cut around its word, so the word can carry furigana in the
- * reader's setting, the way Study shows it. Not on a reading question until
- * it is answered: there the furigana IS the answer. Nor on any round before
- * that word's reading round, which would hand the answer over early. Words
- * only: a kanji on
- * its own has several readings, and grammar patterns and kana need none.
+ * The readings a round may show. None on a reading question until it is
+ * answered: there the furigana IS the answer. Nor on any round before that
+ * word's reading round, which would hand the answer over early. And none on a
+ * kana round, where the kana are what is asked.
  */
-const questionParts = computed(() => {
+const roundReadings = computed(() => {
   const r = round.value
-  const g = r ? ghostOf.value.get(r.ghost) : undefined
-  if (!r || !g || g.kind !== 'word' || !g.reading || !r.question.includes(g.text))
-    return null
-  if (r.kind === 'reading' && !picked.value)
-    return null
-  if (readingAskedLater(rounds.value, index.value))
-    return null
-  const at = r.question.indexOf(g.text)
-  return { before: r.question.slice(0, at), word: g.text, reading: g.reading, after: r.question.slice(at + g.text.length) }
+  if (!r || !boss.value || r.kind === 'kana-reading' || r.kind === 'kana-writing')
+    return undefined
+  if ((r.kind === 'reading' && !picked.value) || readingAskedLater(rounds.value, index.value))
+    return undefined
+  return boss.value.readings
 })
 
 const intro = computed(() => {
@@ -233,19 +227,22 @@ function sideOf(g: GhostBossEntry): string {
                   :class="detailLink(g) ? 'hover:underline' : ''"
                   style="font-family: var(--font-jp)"
                 >
-                  {{ g.text }}
+                  <JaText v-if="g.kind === 'grammar'" :text="g.text" :readings="boss.readings" />
+                  <template v-else>
+                    {{ g.text }}
+                  </template>
                 </component>
-                <span v-if="g.reading && g.reading !== g.text" class="text-[var(--color-muted)]" :style="g.kind === 'kana' ? undefined : 'font-family: var(--font-jp)'">{{ g.reading }}</span>
+                <span v-if="g.reading && g.reading !== g.text" class="text-[var(--color-muted)]" :style="g.kind === 'kana' ? undefined : 'font-family: var(--font-jp)'">{{ g.kind === 'kana' ? g.reading : spell(g.reading) }}</span>
                 <span v-if="g.meaning" class="ml-auto text-right text-sm">{{ g.meaning }}</span>
               </div>
 
               <div v-if="g.grammar" class="mt-3 space-y-1 text-sm">
                 <p v-if="g.grammar.pattern" class="text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-                  {{ g.grammar.pattern }}
+                  <JaText :text="g.grammar.pattern" :readings="boss.readings" />
                 </p>
                 <template v-if="g.grammar.example">
                   <p style="font-family: var(--font-jp)">
-                    {{ g.grammar.example.text }}
+                    <JaText :text="g.grammar.example.text" :readings="boss.readings" />
                   </p>
                   <p v-if="g.grammar.example.translation" class="text-[var(--color-muted)]">
                     {{ g.grammar.example.translation }}
@@ -254,7 +251,7 @@ function sideOf(g: GhostBossEntry): string {
               </div>
 
               <div v-if="g.etymology" class="mt-3 border-l-2 border-[var(--color-accent)] pl-3 text-sm">
-                <p>{{ g.etymology.claim }}</p>
+                <p><JaText :text="g.etymology.claim" :readings="boss.readings" /></p>
                 <p class="mt-1 text-xs text-[var(--color-muted)]">
                   Sourced{{ g.etymology.source ? ` · ${g.etymology.source}` : '' }} · confidence: {{ g.etymology.confidence }}{{ g.etymology.isDisputed ? ' · disputed' : '' }}
                 </p>
@@ -262,7 +259,7 @@ function sideOf(g: GhostBossEntry): string {
               <p v-if="g.lookAlikes.length" class="mt-3 text-sm text-[var(--color-muted)]">
                 Not to be confused with:
                 <span v-for="l in g.lookAlikes" :key="l.character" class="ml-2 whitespace-nowrap">
-                  <span class="text-lg text-[var(--color-text)]" style="font-family: var(--font-jp)">{{ l.character }}</span> {{ l.meaning }}
+                  <span class="text-lg text-[var(--color-text)]" style="font-family: var(--font-jp)"><JaText v-if="g.kind === 'kanji'" :text="l.character" :readings="boss.readings" /><template v-else>{{ l.character }}</template></span> {{ l.meaning }}
                 </span>
               </p>
             </li>
@@ -286,14 +283,7 @@ function sideOf(g: GhostBossEntry): string {
             </template>
           </p>
           <p class="mt-6 text-lg leading-loose" style="font-family: var(--font-jp)">
-            <template v-if="questionParts">
-              {{ questionParts.before }}<FuriganaText
-                :text="questionParts.word"
-                :reading="questionParts.reading"
-                :mode="furiganaMode"
-                :known-kanji="knownKanji"
-              />{{ questionParts.after }}
-            </template>
+            <JaText v-if="roundReadings" :text="round.question" :readings="roundReadings" />
             <template v-else>
               {{ round.question }}
             </template>
@@ -313,7 +303,7 @@ function sideOf(g: GhostBossEntry): string {
             @pick="pick"
           >
             <template #default="{ option }">
-              <span :class="round.script === 'ja' ? 'text-2xl' : 'text-base'">{{ option }}</span>
+              <span :class="round.script === 'ja' ? 'text-2xl' : 'text-base'"><JaText v-if="roundReadings" :text="option" :readings="roundReadings" /><template v-else>{{ option }}</template></span>
             </template>
           </ChoiceGrid>
 
@@ -324,7 +314,7 @@ function sideOf(g: GhostBossEntry): string {
             @continue="next"
           >
             <p v-if="picked !== round.answer" class="text-lg">
-              It was <strong :style="round.script === 'ja' ? 'font-family: var(--font-jp)' : undefined">{{ round.answer }}</strong>
+              It was <strong :style="round.script === 'ja' ? 'font-family: var(--font-jp)' : undefined"><JaText v-if="roundReadings" :text="round.answer" :readings="roundReadings" /><template v-else>{{ round.answer }}</template></strong>
             </p>
           </FeedbackPanel>
         </template>
@@ -335,7 +325,7 @@ function sideOf(g: GhostBossEntry): string {
           <GameEnd v-if="boss.rounds.length" :score="score" :total="boss.rounds.length" @again="fight">
             <ul class="mt-5 space-y-2 text-left">
               <li v-for="o in outcome" :key="o.ghost.key" class="flex items-baseline justify-between gap-3 rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm">
-                <span class="text-lg" style="font-family: var(--font-jp)">{{ o.ghost.text }}</span>
+                <span class="text-lg" style="font-family: var(--font-jp)"><JaText v-if="o.ghost.kind !== 'kana'" :text="o.ghost.text" :readings="boss.readings" /><template v-else>{{ o.ghost.text }}</template></span>
                 <span :class="o.beaten ? 'text-[var(--color-correct)]' : 'text-[var(--color-incorrect)]'">
                   {{ o.beaten ? 'Beaten' : 'Still haunting' }}
                 </span>

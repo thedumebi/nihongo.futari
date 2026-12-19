@@ -60,7 +60,7 @@ const SPEAK = computed(() => [
 const GAMES = [
   { to: ROUTES.CROSSWORD, title: 'Crossword', text: 'A daily puzzle from the words you know.', art: spot('bento') },
   { to: ROUTES.GAME_LISTENING, title: 'Listening', text: 'おばさん or おばあさん? Hear a word and pick which it was.', art: spot('koinobori') },
-  { to: ROUTES.GAME_VERB_FORMS, title: 'Verb forms', text: '書く → 書いて, 書きたい: verbs you know, in the forms you choose.', art: spot('ramen') },
+  { to: ROUTES.GAME_VERB_FORMS, title: 'Verb forms', text: 'かく → かいて, かきたい: verbs you know, in the forms you choose.', art: spot('ramen') },
   { to: ROUTES.GAME_PARTICLES, title: 'Particles', text: 'は, が, を, に, で? Pick the particle that fits.', art: spot('bridge') },
   { to: ROUTES.GAME_KANJI_BUILD, title: 'Build a kanji', text: 'Put kanji together from their parts.', art: spot('torii') },
   { to: ROUTES.GAME_GHOST_BOSS, title: 'Ghost boss', text: 'The cards that keep slipping, once a week.', art: spot('lantern') }

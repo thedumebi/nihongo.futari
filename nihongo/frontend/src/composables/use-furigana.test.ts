@@ -36,3 +36,14 @@ describe('known kanji', () => {
     expect([...knownKanji.value]).toEqual(['日'])
   })
 })
+
+describe('spell', () => {
+  it('writes a reading in romaji for someone on romaji, and leaves it in kana otherwise', async () => {
+    const { useFurigana } = await furigana()
+    const { mode, spell } = useFurigana()
+    mode.value = 'romaji'
+    expect(spell('た.べる')).toBe('taberu')
+    mode.value = 'kana'
+    expect(spell('た.べる')).toBe('た.べる')
+  })
+})

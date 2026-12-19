@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi'
 
+import { furiganaSegmentSchema } from './sentences.js'
 import { lessonFirstSchema, stageCelebrationSchema, stageProgressSchema } from './study.js'
 
 /**
@@ -41,7 +42,7 @@ export const todaySchema = z.object({
   stageWait: stageProgressSchema.nullable(),
   /** A stage passed and not yet shown anywhere, as Study's queue carries it. */
   celebrate: stageCelebrationSchema.nullable(),
-  nextLesson: z.object({ level: z.string(), slug: z.string(), title: z.string() }).nullable(),
+  nextLesson: z.object({ level: z.string(), slug: z.string(), title: z.string(), titleFurigana: z.array(furiganaSegmentSchema) }).nullable(),
   /** Today's lesson while today's new words wait on it; null once one is done or none is left. */
   lessonFirst: lessonFirstSchema.nullable(),
   nextSpeak: z.object({ code: z.string(), number: z.number().int(), level: z.string(), titleEn: z.string() }).nullable(),

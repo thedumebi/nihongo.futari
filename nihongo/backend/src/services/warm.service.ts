@@ -5,6 +5,7 @@ import { sql } from 'drizzle-orm'
 
 import { catalogue, catalogueUnits, facetFacts, itemCharacters, languageByCode, languageCodes } from './catalogue.service.js'
 import { warmDialogues } from './dialogues.service.js'
+import { grammarReadings } from './grammar-furigana.service.js'
 import { listLanguages } from './languages.service.js'
 import { warmReadings } from './readings.service.js'
 import { warmSpeak } from './speak.service.js'
@@ -29,6 +30,8 @@ export async function warmContent(): Promise<void> {
     // GET /languages can retry it, and the rest need not wait on it.
     void listLanguages().catch(err => pino.warn({ err }, 'Warming the language list failed; the first request will load it'))
     const codes = await languageCodes()
+    // Not per language: one table of readings, beside every title and pattern.
+    await grammarReadings()
     for (const code of codes) {
       const language = await languageByCode(code)
       if (language)

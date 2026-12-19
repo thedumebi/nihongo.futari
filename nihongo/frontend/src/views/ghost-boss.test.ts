@@ -14,7 +14,7 @@ vi.mock('@/store/language', () => ({ useLanguageStore: () => ({ code: 'ja' }) })
 vi.mock('@/composables/use-audio', () => ({ playAudio: async () => true, stopAudio: () => {} }))
 vi.mock('@/composables/use-furigana', async () => {
   const { ref } = await import('vue')
-  return { useFurigana: () => ({ mode: ref('always'), knownKanji: ref(new Set()), loadKnownKanji: async () => {}, loadSettings: async () => {} }) }
+  return { useFurigana: () => ({ mode: ref('always'), knownKanji: ref(new Set()), loadKnownKanji: async () => {}, loadSettings: async () => {}, spell: (kana: string) => kana }) }
 })
 
 function ghost(key: string, text: string, status: 'ghost' | 'nearly', kind: 'word' | 'kana' = 'word') {
@@ -42,7 +42,8 @@ describe('ghost boss: furigana', () => {
     return {
       week: '2026-W43',
       ghosts: [{ ...ghost('w', '渡る', 'nearly'), reading: 'わたる', meaning: 'to cross' }],
-      rounds: [{ ghost: 'w', kind, question: kind === 'reading' ? 'How is 渡る read?' : 'What does 渡る mean?', answer: kind === 'reading' ? 'わたる' : 'to cross', options: kind === 'reading' ? ['わたる', 'みっつ', 'いけん', 'けっして'] : ['to cross', 'cold', 'right', 'to pull out'], script: kind === 'reading' ? 'ja' as const : 'en' as const, audio: null }]
+      rounds: [{ ghost: 'w', kind, question: kind === 'reading' ? 'How is 渡る read?' : 'What does 渡る mean?', answer: kind === 'reading' ? 'わたる' : 'to cross', options: kind === 'reading' ? ['わたる', 'みっつ', 'いけん', 'けっして'] : ['to cross', 'cold', 'right', 'to pull out'], script: kind === 'reading' ? 'ja' as const : 'en' as const, audio: null }],
+      readings: { 渡る: [{ t: '渡', r: 'わた' }, { t: 'る' }] }
     }
   }
 
@@ -69,7 +70,8 @@ describe('ghost boss', () => {
     boss = {
       week: '2026-W43',
       ghosts: [ghost('a', '一つ', 'ghost'), ghost('b', 'ヲ', 'nearly', 'kana')],
-      rounds: [round('a', '一つ', ['一つ', '二つ', '三つ', '猫']), round('b', 'ヲ', ['ヲ', 'フ', 'ラ', 'ヨ'])]
+      rounds: [round('a', '一つ', ['一つ', '二つ', '三つ', '猫']), round('b', 'ヲ', ['ヲ', 'フ', 'ラ', 'ヨ'])],
+      readings: {}
     }
   })
 

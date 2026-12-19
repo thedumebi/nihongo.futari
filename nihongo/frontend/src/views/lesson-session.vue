@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { LessonDetail, LessonQuestion } from '@nihongo/shared/types'
+import type { LessonDetail, LessonQuestion, LessonSummary } from '@nihongo/shared/types'
 
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { completeLesson, getLesson, getLessons } from '@/api/lessons'
 import { markLessonSeen } from '@/api/study'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import QuizRunner from '@/components/session/quiz-runner.vue'
 import SessionBar from '@/components/session/session-bar.vue'
@@ -51,7 +52,7 @@ let countedBefore = true
 
 const detail = shallowRef<LessonDetail | null>(null)
 /** The lesson to go on to once this one is done. */
-const nextLesson = ref<{ slug: string, title: string } | null>(null)
+const nextLesson = ref<Pick<LessonSummary, 'slug' | 'title' | 'titleFurigana'> | null>(null)
 const loading = ref(true)
 const phase = ref<Phase>('teach')
 
@@ -167,7 +168,6 @@ onMounted(async () => {
         <GrammarLesson
           v-else-if="phase === 'teach' && detail.lesson"
           :lesson="detail.lesson"
-          :prose="detail.prose"
           :finish-label="detail.questions.length > 0 ? 'Quiz me' : 'Got it'"
           @step="(i, n) => teachStep = { index: i, total: n }"
           @done="startQuiz"
@@ -199,7 +199,7 @@ onMounted(async () => {
               Review the {{ result.missed.length === 1 ? 'one' : 'ones' }} you missed
             </Button>
             <Button v-if="nextLesson" variant="ghost" :to="ROUTES.LESSON_DETAIL(nextLesson.slug)">
-              Next: <span style="font-family: var(--font-jp)">{{ nextLesson.title }}</span>
+              Next: <span style="font-family: var(--font-jp)"><JaText :text="nextLesson.title" :segments="nextLesson.titleFurigana" /></span>
             </Button>
           </div>
         </SessionComplete>

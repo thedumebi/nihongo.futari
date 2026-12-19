@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import type { GrammarPointView } from '@nihongo/shared/types'
+import type { FuriganaSegment, GrammarPointView } from '@nihongo/shared/types'
 
+import { proseParagraphs, sliceSegments } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
 import { Volume2 } from 'lucide-vue-next'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -8,6 +9,7 @@ import { useRoute } from 'vue-router'
 
 import { getGrammarPoint } from '@/api/grammar'
 import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import TokenLine from '@/components/ja/token-line.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
@@ -29,6 +31,10 @@ const point = ref<GrammarPointView | null>(null)
  */
 const buildsOn = computed(() => point.value?.related.filter(r => r.kind === 'builds-on') ?? [])
 const confusable = computed(() => point.value?.related.filter(r => r.kind !== 'builds-on') ?? [])
+/** An explanation cut at its **bold** and its blank lines, each piece with its own readings. */
+function rich(text: string, segments: FuriganaSegment[] | undefined) {
+  return proseParagraphs(text).map(para => para.map(run => ({ ...run, segments: sliceSegments(segments ?? [], run.at, run.at + run.text.length) })))
+}
 const loading = ref(true)
 const notFound = ref(false)
 
@@ -86,10 +92,10 @@ watch(() => route.params.slug, load)
 
       <article v-else-if="point" class="mt-6">
         <h1 class="text-4xl font-semibold" style="font-family: var(--font-jp)">
-          {{ point.title }}
+          <JaText :text="point.title" :segments="point.furigana.title" />
         </h1>
         <p class="mt-2 text-lg text-[var(--color-muted)]">
-          {{ point.meaningShort }}
+          <JaText :text="point.meaningShort" :segments="point.furigana.meaningShort" />
         </p>
         <!-- The same topic as a lesson: read this, then be taught and quizzed on it. -->
         <router-link
@@ -112,9 +118,13 @@ watch(() => route.params.slug, load)
           Draft: this explanation hasn't been signed off yet.
         </p>
 
-        <p v-if="point.meaningLong" class="mt-6 whitespace-pre-line leading-relaxed">
-          <FuriganaText :text="point.meaningLong" :segments="point.furigana.meaningLong" :mode="mode" :known-kanji="knownKanji" />
-        </p>
+        <div v-if="point.meaningLong" class="mt-6 space-y-4">
+          <p v-for="(para, i) in rich(point.meaningLong, point.furigana.meaningLong)" :key="i" class="whitespace-pre-line leading-relaxed">
+            <component :is="run.bold ? 'strong' : 'span'" v-for="(run, j) in para" :key="j">
+              <FuriganaText :text="run.text" :segments="run.segments" :mode="mode" :known-kanji="knownKanji" />
+            </component>
+          </p>
+        </div>
 
         <section v-if="point.formations.length" class="mt-8">
           <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
@@ -191,8 +201,10 @@ watch(() => route.params.slug, load)
           <h2 class="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
             Nuance
           </h2>
-          <p class="mt-3 leading-relaxed">
-            <FuriganaText :text="point.nuance" :segments="point.furigana.nuance" :mode="mode" :known-kanji="knownKanji" />
+          <p v-for="(para, i) in rich(point.nuance, point.furigana.nuance)" :key="i" class="mt-3 whitespace-pre-line leading-relaxed">
+            <component :is="run.bold ? 'strong' : 'span'" v-for="(run, j) in para" :key="j">
+              <FuriganaText :text="run.text" :segments="run.segments" :mode="mode" :known-kanji="knownKanji" />
+            </component>
           </p>
         </section>
 
@@ -248,10 +260,10 @@ watch(() => route.params.slug, load)
                 class="text-lg underline underline-offset-4"
                 style="font-family: var(--font-jp)"
               >
-                {{ rel.title }}
+                <JaText :text="rel.title" :segments="rel.titleFurigana" />
               </router-link>
               <p v-if="rel.note" class="mt-1 text-sm text-[var(--color-text)]">
-                {{ rel.note }}
+                <JaText :text="rel.note" :segments="rel.noteFurigana" />
               </p>
             </li>
           </ul>
@@ -267,11 +279,11 @@ watch(() => route.params.slug, load)
                 class="text-lg underline underline-offset-4"
                 style="font-family: var(--font-jp)"
               >
-                {{ rel.title }}
+                <JaText :text="rel.title" :segments="rel.titleFurigana" />
               </router-link>
               <span class="ml-2 text-xs uppercase tracking-wide text-[var(--color-muted)]">{{ rel.kind }}</span>
               <p v-if="rel.note" class="mt-1 text-sm text-[var(--color-text)]">
-                {{ rel.note }}
+                <JaText :text="rel.note" :segments="rel.noteFurigana" />
               </p>
             </li>
           </ul>

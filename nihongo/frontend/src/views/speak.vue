@@ -7,6 +7,7 @@ import { BookOpen, Check, ChevronRight, Headphones } from 'lucide-vue-next'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { listSpeak } from '@/api/speak'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import Button from '@/components/ui/button.vue'
 import LevelTabs from '@/components/ui/level-tabs.vue'
@@ -164,7 +165,7 @@ async function load() {
                   {{ s.titleEn }}
                 </p>
                 <p class="text-sm text-[var(--color-muted)]">
-                  <span style="font-family: var(--font-jp)">{{ s.title }}</span>
+                  <span style="font-family: var(--font-jp)"><JaText :text="s.title" :segments="s.titleFurigana" /></span>
                   &middot; {{ s.promptCount }} to say
                   <template v-if="s.progress">
                     &middot; {{ s.progress.gotIt }}/{{ s.progress.total }} first time

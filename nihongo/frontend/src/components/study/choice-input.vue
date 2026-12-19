@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import type { TextReadings } from '@nihongo/shared/types'
+
+import JaText from '@/components/ja/ja-text.vue'
+
 /**
  * Pick one of several answers.
  *
@@ -25,6 +29,11 @@ defineProps<{
    * hiragana mode.
    */
   label?: (option: string) => string
+  /**
+   * How the options read. Without them (a kana card, whose options are the
+   * kana it is asking about) an option is printed as it is.
+   */
+  readings?: TextReadings
 }>()
 
 defineEmits<{ (e: 'choose', option: string): void }>()
@@ -46,7 +55,10 @@ defineEmits<{ (e: 'choose', option: string): void }>()
       :disabled="revealed"
       @click="$emit('choose', option)"
     >
-      {{ label ? label(option) : option }}
+      <JaText v-if="readings && !label" :text="option" :readings="readings" />
+      <template v-else>
+        {{ label ? label(option) : option }}
+      </template>
     </button>
   </div>
 </template>

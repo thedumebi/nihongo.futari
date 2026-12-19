@@ -5,9 +5,12 @@ import { thinkingTimeMs } from '@nihongo/shared/lib'
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
+import JaText from '@/components/ja/ja-text.vue'
+import TokenLine from '@/components/ja/token-line.vue'
 import TeacherLine from '@/components/speak/teacher-line.vue'
 import Button from '@/components/ui/button.vue'
 import { playAudioQueue, prefetchAudio, stopAudio } from '@/composables/use-audio'
+import { useFurigana } from '@/composables/use-furigana'
 import { usePlaybackSession } from '@/composables/use-playback-session'
 
 /**
@@ -52,6 +55,7 @@ const AFTER_EXPLAIN_MS = 700
 // ============ Composables ============
 // Listened to with the screen locked: ask iOS to treat it as a listening session.
 usePlaybackSession()
+const { mode, knownKanji, spell } = useFurigana()
 
 // ============ Reactive State ============
 const current = ref(0)
@@ -97,6 +101,11 @@ onBeforeUnmount(() => {
 })
 
 // ============ Methods ============
+/** The answer's words without their glosses: nothing here is for tapping. */
+function plain(s: SpeakStepView) {
+  return s.tokens.map(({ w: _w, ...token }) => token)
+}
+
 function clipsOf(s: SpeakStepView | undefined): Array<string | null> {
   return s ? [...s.say.map(x => x.audio), s.answerAudio] : []
 }
@@ -206,9 +215,10 @@ function setState(state: MediaSessionPlaybackState) {
           style="font-family: var(--font-jp)"
           :aria-hidden="!answered"
         >
-          {{ step.text }}
-          <span v-if="showReading && step.reading && step.reading !== step.text" class="block text-sm text-[var(--color-muted)]">{{ step.reading }}</span>
-          <span v-if="also[current]" class="mt-2 block text-sm text-[var(--color-muted)]">{{ also[current] }}</span>
+          <TokenLine v-if="step.tokens.length" :tokens="plain(step)" :text="step.text" :reading="step.reading ?? ''" :mode="mode" :known-kanji="knownKanji" />
+          <JaText v-else :text="step.text" :reading="step.reading ?? ''" />
+          <span v-if="showReading && step.reading && step.reading !== step.text" class="block text-sm text-[var(--color-muted)]">{{ spell(step.reading) }}</span>
+          <span v-if="also[current]" class="mt-2 block text-sm text-[var(--color-muted)]"><JaText :text="also[current]!" /></span>
         </p>
       </template>
       <slot v-else-if="finished" name="finished" />

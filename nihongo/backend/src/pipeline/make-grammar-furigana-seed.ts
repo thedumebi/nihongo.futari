@@ -20,6 +20,9 @@
  * the same wherever it appears), then every number and counter read as a pair
  * (lib/counter-readings.ts: 六本 ろっぽん, not ろくぽん).
  *
+ * A text that is also one of the course's sentences (the right answer of a
+ * mistake question often is) takes the reading its author wrote, not a guess.
+ *
  * Writes only what is new or would change. A NEW numbered file every time,
  * never an edit to the last one: `seed_history` records seeds by filename, so
  * an applied seed never runs again however much it is edited.
@@ -29,8 +32,9 @@ import type { FuriganaSegment } from '@nihongo/shared/lib'
 import type { GrammarReadingRule } from '@nihongo/shared/types'
 
 import db, { connection } from '@nihongo/shared/db'
-import { grammarFurigana } from '@nihongo/shared/db/schema'
-import { annotate } from '@nihongo/shared/lib'
+import { grammarFurigana, sentences, sentenceTokens } from '@nihongo/shared/db/schema'
+import { annotate, hasKanji, sentenceFurigana } from '@nihongo/shared/lib'
+import { asc, eq } from 'drizzle-orm'
 import { readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -50,6 +54,29 @@ function corrected(segments: FuriganaSegment[], rules: readonly GrammarReadingRu
 
 const q = (s: string) => `'${s.replace(/'/g, '\'\'')}'`
 
+/** Every published sentence's own furigana, where all its kanji are read. */
+async function sentenceReadings(): Promise<Map<string, FuriganaSegment[]>> {
+  const rows = await db
+    .select({ text: sentences.text, charStart: sentenceTokens.charStart, charEnd: sentenceTokens.charEnd, furigana: sentenceTokens.furigana })
+    .from(sentences)
+    .innerJoin(sentenceTokens, eq(sentenceTokens.sentenceId, sentences.id))
+    .where(eq(sentences.published, true))
+    .orderBy(asc(sentences.id), asc(sentenceTokens.index))
+  const tokens = new Map<string, typeof rows>()
+  for (const row of rows) {
+    const list = tokens.get(row.text)
+    if (list)
+      list.push(row)
+    else
+      tokens.set(row.text, [row])
+  }
+  return new Map([...tokens].flatMap(([text, of]) => {
+    const segments = sentenceFurigana(text, of.map(t => ({ ...t, furigana: t.furigana ?? [] })))
+    const read = segments.every(s => s.r ? !hasKanji(s.r) : !hasKanji(s.t))
+    return read && segments.map(s => s.t).join('') === text ? [[text, segments] as const] : []
+  }))
+}
+
 /** Compared by value: jsonb hands objects back with their keys reordered. */
 function sameSegments(a: FuriganaSegment[], b: FuriganaSegment[]): boolean {
   return a.length === b.length && a.every((s, i) => s.t === b[i]!.t && (s.r ?? null) === (b[i]!.r ?? null))
@@ -62,13 +89,16 @@ async function main() {
     .from(grammarFurigana)).map(r => [r.textHash, r]))
 
   const rules = await readReadingRules(RULES)
+  const authored = await sentenceReadings()
   const rows: Array<{ key: string, text: string, segments: FuriganaSegment[] }> = []
   for (const { languageCode, text } of texts) {
     const key = proseKey(text)
     const before = stored.get(key)
     if (before?.source === 'corrected')
       continue
-    const segments = corrected(annotate(text, await getLexicon(languageCode)), rules)
+    const own = authored.get(text)
+    // Only for a new text, or one that already has it: a reading stored before stays to its rules.
+    const segments = own && (!before || sameSegments(before.segments, own)) ? own : corrected(annotate(text, await getLexicon(languageCode)), rules)
     if (before && sameSegments(before.segments, segments))
       continue
     rows.push({ key, text, segments })

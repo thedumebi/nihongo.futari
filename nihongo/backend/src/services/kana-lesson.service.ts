@@ -36,17 +36,18 @@ function slugFor(script: string, variant: string, row: string): string {
 }
 
 /**
- * How a Japanese learner names a row: か行, "the か line".
+ * A row by its first kana: "か row". It was か行 and 母音, two kanji at the top
+ * of the first lessons anyone takes, before they can read any.
  *
- * The vowel row is 母音 rather than a consonant line, and ん belongs to no row
- * at all — it is its own lesson because it behaves like nothing else.
+ * The vowels are no consonant's row, and ん belongs to none at all: it is its
+ * own lesson because it behaves like nothing else.
  */
 function rowLabel(characters: string[], row: string): string {
   if (!row)
-    return '母音'
+    return 'the vowels'
   if (characters.length === 1)
     return characters[0]!
-  return `${characters[0]}行`
+  return `${characters[0]} row`
 }
 
 interface KanaRow {
@@ -133,7 +134,9 @@ export async function kanaLessonSummaries(userId: string, languageId: string): P
     return {
       slug: slugFor(r.script, r.variant, r.row),
       title: characters.join(''),
+      titleFurigana: [{ t: characters.join('') }],
       meaningShort: `${r.script === 'hiragana' ? 'Hiragana' : 'Katakana'}: ${rowLabel(characters, r.row)}`,
+      meaningFurigana: [],
       exampleCount: 0,
       questionCount: r.members.length,
       status: weakest(r.members.map(m => statuses.get(m.studyItemId) ?? 'not-started')),
@@ -199,7 +202,6 @@ export async function getKanaLesson(userId: string, languageId: string, slug: st
       }))
     },
     mistakes: [],
-    prose: {},
     examples: [],
     questions: questions.map(q => ({ ...q, typedChoices: typedChoicesFor(q, pools, alongside), assets: withAssetUrls(q.assets) })),
     status: weakest(itemIds.map(id => statuses.get(id) ?? 'not-started')),

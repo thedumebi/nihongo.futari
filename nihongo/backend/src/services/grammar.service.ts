@@ -22,10 +22,11 @@ import {
 import { aliasedTable, and, asc, eq, inArray, sql } from 'drizzle-orm'
 
 import { assetUrl } from '../lib/assets.js'
+import { lessonProse } from '../lib/lesson-prose.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
 import { currentClips } from './clips.service.js'
 import { glossary, glossLine } from './glossary.service.js'
-import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
+import { grammarReadings, needsReading, readingsFor } from './grammar-furigana.service.js'
 
 /**
  * The example sentences for a set of grammar points, ready to render.
@@ -188,23 +189,42 @@ async function shapeLessons(
   const readings = await grammarReadings()
   const { buildsOn, chapters } = await lessonLinks(languageCode, ids)
 
+  const g = withExamples ? await glossary(languageCode) : null
+
   for (const p of points) {
+    const attaches = formations.filter(f => f.grammarPointId === p.id).map(({ grammarPointId: _d, ...r }) => r)
+    const mistake = mistakes.find(m => m.grammarPointId === p.id)
+    const bridge = buildsOn.get(p.id)
+    const chapter = chapters.get(p.id)
     out.set(p.id, {
       slug: p.slug,
       title: p.title,
       titleFurigana: readingsFor(readings, p.title),
       pattern: p.pattern,
+      patternFurigana: readingsFor(readings, p.pattern),
+      // Every text the lesson's cards print, and only where the cards are shown.
+      prose: g
+        ? lessonProse([
+            p.meaningLong,
+            p.nuance,
+            bridge?.bridge,
+            chapter?.arc,
+            ...attaches.flatMap(f => [f.ruleTemplate, f.example]),
+            mistake?.right,
+            mistake?.wrong,
+            mistake?.whyWrong
+          ], g, readings)
+        : {},
       meaningShort: p.meaningShort,
+      meaningFurigana: readingsFor(readings, p.meaningShort),
       meaningLong: p.meaningLong,
       nuance: p.nuance,
-      formations: formations.filter(f => f.grammarPointId === p.id).map(({ grammarPointId: _d, ...r }) => r),
-      mistake: mistakes.find(m => m.grammarPointId === p.id)
-        ? (({ grammarPointId: _d, ...r }) => r)(mistakes.find(m => m.grammarPointId === p.id)!)
-        : null,
+      formations: attaches,
+      mistake: mistake ? (({ grammarPointId: _d, ...r }) => r)(mistake) : null,
       examples: examples.get(p.id) ?? [],
       href: `${ROUTE_BASE_PATHS.GRAMMAR}/${encodeURIComponent(p.slug)}`,
-      buildsOn: buildsOn.get(p.id) ?? null,
-      chapter: chapters.get(p.id) ?? null
+      buildsOn: bridge ? { ...bridge, titleFurigana: readingsFor(readings, bridge.title) } : null,
+      chapter: chapter ?? null
     })
   }
 
@@ -222,7 +242,7 @@ const CHAPTER_CODE = '^n[1-5]-ch[0-9]{2}$'
  * with the bridge and the before/after pair, and the chapter it sits in.
  */
 async function lessonLinks(languageCode: string, pointIds: string[]): Promise<{
-  buildsOn: Map<string, NonNullable<StudyLesson['buildsOn']>>
+  buildsOn: Map<string, Omit<NonNullable<StudyLesson['buildsOn']>, 'titleFurigana'>>
   chapters: Map<string, NonNullable<StudyLesson['chapter']>>
 }> {
   const [links, before, after, units] = await Promise.all([
@@ -260,7 +280,7 @@ async function lessonLinks(languageCode: string, pointIds: string[]): Promise<{
       ))
   ])
 
-  const buildsOn = new Map<string, NonNullable<StudyLesson['buildsOn']>>()
+  const buildsOn = new Map<string, Omit<NonNullable<StudyLesson['buildsOn']>, 'titleFurigana'>>()
   for (const l of links) {
     buildsOn.set(l.fromId, {
       slug: l.slug,
@@ -279,8 +299,15 @@ async function lessonLinks(languageCode: string, pointIds: string[]): Promise<{
 }
 
 /** The Show Hints payload: the pattern and how it attaches, never the answer. */
-export function hintFromLesson(lesson: StudyLesson): StudyHint {
-  return { pattern: lesson.pattern, formations: lesson.formations, href: lesson.href }
+export async function hintFromLesson(lesson: StudyLesson): Promise<StudyHint> {
+  const readings = await grammarReadings()
+  const texts = [lesson.pattern, ...lesson.formations.flatMap(f => [f.ruleTemplate, f.example])]
+  return {
+    pattern: lesson.pattern,
+    formations: lesson.formations,
+    readings: Object.fromEntries(texts.flatMap(t => t && needsReading(t) ? [[t, readingsFor(readings, t)]] : [])),
+    href: lesson.href
+  }
 }
 
 /**
@@ -321,6 +348,7 @@ export async function listGrammar(languageCode: string): Promise<GrammarListResp
       titleFurigana: readingsFor(readings, r.title),
       pattern: r.pattern,
       meaningShort: r.meaningShort,
+      meaningFurigana: readingsFor(readings, r.meaningShort),
       category: r.category,
       level: r.level,
       hasEtymology: r.etymologyId !== null
@@ -446,10 +474,12 @@ export async function getGrammarPoint(languageCode: string, slug: string): Promi
     inReview: point.status !== 'published',
     formations,
     mistakes,
-    related,
+    related: related.map(r => ({ ...r, titleFurigana: ruby(r.title), noteFurigana: ruby(r.note) })),
     examples,
     etymology: resolved,
     furigana: {
+      meaningShort: ruby(point.meaningShort),
+      title: ruby(point.title),
       pattern: ruby(point.pattern),
       meaningLong: ruby(point.meaningLong),
       nuance: ruby(point.nuance),

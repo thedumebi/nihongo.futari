@@ -8,6 +8,15 @@ describe('parseBracketed', () => {
     expect(parseBracketed('降[ふ]って')).toEqual([{ t: '降', r: 'ふ' }, { t: 'って' }])
     expect(parseBracketed('お茶[ちゃ]')).toEqual([{ t: 'お' }, { t: '茶', r: 'ちゃ' }])
   })
+
+  it('never puts a reading over English or a 〜 beside the kanji', () => {
+    expect(parseBracketed('Number + 時[じ]')).toEqual([{ t: 'Number + ' }, { t: '時', r: 'じ' }])
+    expect(parseBracketed('〜人[にん]')).toEqual([{ t: '〜' }, { t: '人', r: 'にん' }])
+  })
+
+  it('reads the whole text when there is no kanji before the bracket', () => {
+    expect(parseBracketed('は[わ]')).toEqual([{ t: 'は', r: 'わ' }])
+  })
 })
 
 describe('applyWordFix', () => {

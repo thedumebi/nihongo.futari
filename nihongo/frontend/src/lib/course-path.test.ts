@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { buildCourses, CHAPTER_SIZE, checkpointLocked, checkpointRef, defaultCourse, KANA_COURSE, nextInCourse, pathProgress } from './course-path'
 
 function lesson(slug: string, status: LessonSummary['status'] = 'not-started'): LessonSummary {
-  return { slug, title: slug, meaningShort: '', exampleCount: 1, questionCount: 3, status, score: null }
+  return { slug, title: slug, titleFurigana: [], meaningShort: '', meaningFurigana: [], exampleCount: 1, questionCount: 3, status, score: null }
 }
 
 function list(overrides: Partial<LessonListResponse> = {}): LessonListResponse {
@@ -19,6 +19,7 @@ function list(overrides: Partial<LessonListResponse> = {}): LessonListResponse {
           code: 'writing-system',
           title: 'The writing system',
           description: null,
+          descriptionFurigana: [],
           imageUrl: null,
           lessons: [
             lesson('kana-hiragana-basic-vowel', 'learned'),
@@ -30,6 +31,7 @@ function list(overrides: Partial<LessonListResponse> = {}): LessonListResponse {
           code: 'particle',
           title: 'Particles',
           description: null,
+          descriptionFurigana: [],
           imageUrl: null,
           lessons: Array.from({ length: CHAPTER_SIZE + 2 }, (_, i) => lesson(`p-${i}`, i < 2 ? 'known' : 'not-started'))
         }
@@ -83,7 +85,7 @@ describe('pathProgress', () => {
   function course(statuses: LessonSummary['status'][]) {
     const lessons = statuses.map((s, i) => lesson(`l${i}`, s))
     return buildCourses({
-      levels: [{ level: 'N5', total: lessons.length, completed: 0, groups: [{ code: 'particle', title: 'Particles', description: null, imageUrl: null, lessons }] }],
+      levels: [{ level: 'N5', total: lessons.length, completed: 0, groups: [{ code: 'particle', title: 'Particles', description: null, descriptionFurigana: [], imageUrl: null, lessons }] }],
       next: null,
       checkpoints: []
     }).find(c => c.key === 'N5')
@@ -120,7 +122,7 @@ describe('pathProgress', () => {
   it('sends a finished lesson on to the first one still not done, not to the next in line', () => {
     const c = course(['seen', 'learned', 'not-started'])!
     // l1 is done already; after it, the learner goes back to l0.
-    expect(nextInCourse([c], 'l1')).toEqual({ slug: 'l0', title: 'l0' })
+    expect(nextInCourse([c], 'l1')).toEqual({ slug: 'l0', title: 'l0', titleFurigana: [] })
     // Finishing the current lesson itself has nothing new to point at until the list reloads.
     expect(nextInCourse([c], 'l0')).toBeNull()
     expect(nextInCourse([c], 'missing')).toBeNull()

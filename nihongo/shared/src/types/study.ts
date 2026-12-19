@@ -59,8 +59,13 @@ export const dueItemSchema = z.object({
   kind: z.string(),
   /** What the item is: the word, the character, the pattern's name. */
   subject: z.string(),
+  subjectFurigana: z.array(furiganaSegmentSchema),
+  /** A kanji's readings, as its cards show them; empty for anything else. */
+  kanjiReadings: z.array(z.string()),
   /** Reading or gloss, where the subject alone is not enough to recognise it. */
   detail: z.string().nullable(),
+  /** Ruby for a grammar pattern; empty where the detail is English or kana. */
+  detailFurigana: z.array(furiganaSegmentSchema),
   /** The earliest due card of this item — what makes it wait at the front. */
   due: z.string(),
   /** True if ANY of its due cards is flagged as not sticking. */
@@ -221,6 +226,32 @@ export const grammarExampleSchema = z.object({
 export type GrammarExample = z.infer<typeof grammarExampleSchema>
 
 /**
+ * The readings of the Japanese on a card, by the text itself: a pattern, an
+ * option, an answer, a quoted explanation. Only texts with a kanji in them are
+ * listed; kana needs no reading, and the page romanises it as it stands.
+ *
+ * One record rather than a field beside each string, because a card prints its
+ * Japanese in a dozen places and every one that was forgotten showed bare
+ * kanji to a reader who had asked for romaji.
+ */
+export const textReadingsSchema = z.record(z.string(), z.array(furiganaSegmentSchema)).openapi('TextReadings')
+
+export type TextReadings = z.infer<typeof textReadingsSchema>
+
+/**
+ * Readings for the Japanese inside an explanation, by `proseRunKey`: the text
+ * a stretch stands in and its place there, since one lesson can hold 時 as both
+ * とき and じ.
+ */
+export const proseReadingsSchema = z.record(z.string(), z.object({
+  text: z.string(),
+  reading: z.string(),
+  tokens: z.array(glossedTokenSchema)
+})).openapi('ProseReadings')
+
+export type ProseReadings = z.infer<typeof proseReadingsSchema>
+
+/**
  * A grammar point as the study loop needs it: enough to TEACH before asking.
  *
  * Deliberately not `GrammarPointView`. That is a reference page and carries
@@ -233,7 +264,11 @@ export const studyLessonSchema = z.object({
   title: z.string(),
   titleFurigana: z.array(furiganaSegmentSchema),
   pattern: z.string(),
+  patternFurigana: z.array(furiganaSegmentSchema),
+  /** Empty on a hint's lesson, which shows no explanation. */
+  prose: proseReadingsSchema,
   meaningShort: z.string(),
+  meaningFurigana: z.array(furiganaSegmentSchema),
   meaningLong: z.string().nullish(),
   nuance: z.string().nullish(),
   formations: z.array(z.object({
@@ -256,6 +291,7 @@ export const studyLessonSchema = z.object({
   buildsOn: z.object({
     slug: z.string(),
     title: z.string(),
+    titleFurigana: z.array(furiganaSegmentSchema),
     bridge: z.string(),
     before: grammarExampleSchema.nullable(),
     after: grammarExampleSchema.nullable()
@@ -286,6 +322,8 @@ export const studyHintSchema = z.object({
     ruleTemplate: z.string(),
     example: z.string().nullish()
   })),
+  /** For the pattern, the rules and their examples. */
+  readings: textReadingsSchema,
   href: z.string()
 }).openapi('StudyHint')
 
@@ -356,6 +394,8 @@ export const studyQueueItemSchema = z.object({
   distractors: z.array(z.unknown()),
   /** A typed question's options, when it has them; null for every other kind. */
   typedChoices: typedChoicesSchema.nullish(),
+  /** Optional: a queue kept for offline use before this existed has none. */
+  readings: textReadingsSchema.optional(),
   assets: z.record(z.string(), z.unknown()),
   /**
    * Teach before asking. Present only on a grammar card at first exposure —
@@ -547,6 +587,7 @@ export const lessonFirstSchema = z.object({
   level: z.string(),
   slug: z.string(),
   title: z.string(),
+  titleFurigana: z.array(furiganaSegmentSchema),
   day: z.string()
 }).openapi('LessonFirst')
 

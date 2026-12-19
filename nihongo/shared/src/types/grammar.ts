@@ -8,6 +8,8 @@ import type {
   grammarVariants
 } from '@/db/schema/grammar.js'
 
+import type { FuriganaSegment } from './sentences.js'
+
 import { furiganaSegmentSchema } from './sentences.js'
 import { grammarExampleSchema } from './study.js'
 
@@ -58,6 +60,8 @@ export type EtymologyView = z.infer<typeof etymologyViewSchema>
  * are a reading aid, not a source of truth — see lib/ja/annotate.
  */
 export const grammarFuriganaSchema = z.object({
+  meaningShort: z.array(furiganaSegmentSchema),
+  title: z.array(furiganaSegmentSchema),
   pattern: z.array(furiganaSegmentSchema),
   meaningLong: z.array(furiganaSegmentSchema),
   nuance: z.array(furiganaSegmentSchema),
@@ -79,6 +83,9 @@ export const grammarFuriganaSchema = z.object({
 }).openapi('GrammarFurigana')
 
 export type GrammarFurigana = z.infer<typeof grammarFuriganaSchema>
+
+/** The checked readings of the grammar prose, by the text they read. */
+export type GrammarReadings = ReadonlyMap<string, FuriganaSegment[]>
 
 export const grammarPointViewSchema = z.object({
   id: z.string(),
@@ -118,8 +125,10 @@ export const grammarPointViewSchema = z.object({
   related: z.array(z.object({
     slug: z.string(),
     title: z.string(),
+    titleFurigana: z.array(furiganaSegmentSchema),
     kind: z.string(),
-    note: z.string().nullable()
+    note: z.string().nullable(),
+    noteFurigana: z.array(furiganaSegmentSchema)
   })),
   /** The sentences the lesson is built from. Ordered. */
   examples: z.array(grammarExampleSchema)
@@ -135,6 +144,7 @@ export const grammarListResponseSchema = z.object({
     title: z.string(),
     pattern: z.string(),
     meaningShort: z.string(),
+    meaningFurigana: z.array(furiganaSegmentSchema),
     category: z.string().nullable(),
     level: z.string().nullable(),
     hasEtymology: z.boolean()

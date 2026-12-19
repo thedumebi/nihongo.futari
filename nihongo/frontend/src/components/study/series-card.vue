@@ -105,7 +105,7 @@ function read(kana: string) {
             <span v-if="m.known" class="ml-2 text-xs text-[var(--color-success)]" style="font-family: var(--font-sans)">you know this</span>
           </p>
           <p v-if="showReadings && m.word" class="text-xs text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-            {{ m.word.form }}（{{ m.word.reading }}）<span v-if="m.word.meaning" style="font-family: var(--font-sans)"> {{ m.word.meaning }}</span>
+            {{ m.word.form }}（{{ read(m.word.reading).main }}）<span v-if="m.word.meaning" style="font-family: var(--font-sans)"> {{ m.word.meaning }}</span>
           </p>
         </div>
         <span v-if="showReadings" class="shrink-0 text-sm" style="font-family: var(--font-jp)">{{ read(m.reading).main }}</span>

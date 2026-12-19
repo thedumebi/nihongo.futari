@@ -9,12 +9,16 @@ import { recordActivity } from '@/api/activities'
 import { getVerbFormsGame } from '@/api/games'
 import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import Button from '@/components/ui/button.vue'
 import { useAnswerStreak } from '@/composables/use-answer-streak'
+import { useFurigana } from '@/composables/use-furigana'
 import { ROUTES } from '@/constants'
 import { useLanguageStore } from '@/store/language'
+
+const { spell } = useFurigana()
 
 /**
  * Verb forms: a verb you know, a form to put it in, three hearts.
@@ -263,7 +267,7 @@ function backToSetup() {
             <li v-for="f in lockedForms" :key="f.form" class="flex flex-wrap items-baseline justify-between gap-2">
               <span style="font-family: var(--font-jp)">{{ VERB_FORM_INFO[f.form].label }}</span>
               <router-link v-if="f.lesson" :to="ROUTES.GRAMMAR_DETAIL(f.lesson.slug)" class="text-[var(--color-muted)] underline underline-offset-4">
-                Learn {{ f.lesson.title }} first
+                Learn <JaText :text="f.lesson.title" :segments="f.lesson.titleFurigana" /> first
               </router-link>
             </li>
           </ul>
@@ -285,7 +289,7 @@ function backToSetup() {
           <div v-for="r in missedForms" :key="r.form" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
             <p style="font-family: var(--font-jp)">
               <span class="font-semibold">{{ VERB_FORM_INFO[r.form].label }}</span>
-              · {{ r.verb.surface }} → {{ r.answer.surface }}
+              · <JaText :text="r.verb.surface" :reading="r.verb.reading" /> → <JaText :text="r.answer.surface" :reading="r.answer.reading" />
             </p>
             <p class="mt-1 text-[var(--color-muted)]" style="font-family: var(--font-jp)">
               {{ r.rule }}
@@ -319,10 +323,10 @@ function backToSetup() {
 
         <div class="mt-8 text-center">
           <p class="text-4xl" style="font-family: var(--font-jp)">
-            {{ round.verb.surface }}
+            <JaText :text="round.verb.surface" :reading="round.verb.reading" />
           </p>
           <p class="mt-1 text-sm text-[var(--color-muted)]">
-            <span style="font-family: var(--font-jp)">{{ round.verb.reading }}</span> · {{ round.verb.meaning }}
+            <span style="font-family: var(--font-jp)">{{ spell(round.verb.reading) }}</span> · {{ round.verb.meaning }}
           </p>
           <p class="mt-6 text-lg">
             Make it <span class="font-semibold" style="font-family: var(--font-jp)">{{ VERB_FORM_INFO[round.form].label }}</span>
@@ -358,7 +362,11 @@ function backToSetup() {
           :picked="picked"
           jp
           @pick="pick"
-        />
+        >
+          <template #default="{ option }">
+            <span class="text-2xl"><JaText :text="option" /></span>
+          </template>
+        </ChoiceGrid>
 
         <FeedbackPanel
           v-if="correct !== null"
@@ -367,8 +375,8 @@ function backToSetup() {
           @continue="next"
         >
           <p class="text-xl" style="font-family: var(--font-jp)">
-            {{ round.verb.surface }} → {{ round.answer.surface }}
-            <span v-if="round.answer.surface !== round.answer.reading" class="text-base text-[var(--color-muted)]">({{ round.answer.reading }})</span>
+            <JaText :text="round.verb.surface" :reading="round.verb.reading" /> → <JaText :text="round.answer.surface" :reading="round.answer.reading" />
+            <span v-if="round.answer.surface !== round.answer.reading" class="text-base text-[var(--color-muted)]">({{ spell(round.answer.reading) }})</span>
           </p>
           <p class="mt-1 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
             {{ round.rule }}

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import JaText from '@/components/ja/ja-text.vue'
+
 /**
  * One way to practise, as a card: what it is, a line on what it does, and a
  * small drawing to the right, so a page of them can be scanned by picture.
@@ -29,7 +31,7 @@ withDefaults(defineProps<Props>(), { badge: undefined })
         >{{ badge }}</span>
       </span>
       <span class="mt-1 block text-sm leading-snug text-[var(--color-muted)]">
-        <slot>{{ text }}</slot>
+        <slot><JaText :text="text" /></slot>
       </span>
     </span>
     <img :src="art" alt="" class="h-16 w-16 shrink-0 rounded-xl">

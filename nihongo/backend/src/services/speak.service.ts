@@ -8,6 +8,7 @@ import { speakAnswerAudio, speakSay } from '../lib/assets.js'
 import { recordActivity } from './activities.service.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
 import { glossary, glossLine } from './glossary.service.js'
+import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
 import { saveSpeakStep } from './srs.service.js'
 
 /**
@@ -30,9 +31,11 @@ export async function listSpeak(userId: string, languageCode: string): Promise<S
         .where(and(eq(speakProgress.userId, userId), inArray(speakProgress.sessionId, list.map(s => s.id))))
   const progressOf = new Map(done.map(p => [p.sessionId, p]))
 
+  const titles = await grammarReadings()
   const sessions = list.map(({ id, kind, ...rest }) => {
     const p = progressOf.get(id)
     return {
+      titleFurigana: readingsFor(titles, rest.title),
       ...rest,
       kind: kind === 'story' ? 'story' as const : 'course' as const,
       progress: p ? { completedAt: p.completedAt.toISOString(), gotIt: p.gotIt, total: p.total } : null
@@ -127,7 +130,7 @@ export async function getSpeakSession(
   }))
 
   const { id: _id, kind, ...rest } = row
-  return { ...rest, kind: kind === 'story' ? 'story' : 'course', promptCount: steps.filter(s => s.kind === 'prompt').length, steps }
+  return { ...rest, titleFurigana: readingsFor(await grammarReadings(), row.title), kind: kind === 'story' ? 'story' : 'course', promptCount: steps.filter(s => s.kind === 'prompt').length, steps }
 }
 
 /**

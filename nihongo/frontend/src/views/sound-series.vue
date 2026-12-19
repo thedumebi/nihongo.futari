@@ -6,7 +6,10 @@ import { onMounted, ref } from 'vue'
 import { listSeries } from '@/api/phonetics'
 import AppShell from '@/components/layout/app-shell.vue'
 import SeriesExplainer from '@/components/study/series-explainer.vue'
+import { useFurigana } from '@/composables/use-furigana'
 import { ROUTES } from '@/constants'
+
+const { spell } = useFurigana()
 
 const series = ref<PhoneticSeriesListResponse['series']>([])
 const loading = ref(true)
@@ -67,7 +70,7 @@ onMounted(async () => {
           >
             <span class="text-4xl leading-none" style="font-family: var(--font-jp)">{{ s.component }}</span>
             <span class="min-w-0">
-              <span class="block text-lg" style="font-family: var(--font-jp)">{{ s.primaryReading }}</span>
+              <span class="block text-lg" style="font-family: var(--font-jp)">{{ spell(s.primaryReading) }}</span>
               <span class="block truncate text-sm text-[var(--color-muted)]">
                 <template v-if="s.level">{{ s.level }} &middot; </template>{{ s.memberCount }} kanji &middot; {{ Math.round(s.reliability * 100) }}% follow
                 <template v-if="s.componentMeaning"> &middot; {{ s.componentMeaning }}</template>

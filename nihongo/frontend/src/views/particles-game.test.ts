@@ -18,7 +18,7 @@ vi.mock('@/composables/use-audio', () => ({
   stopAudio: () => {}
 }))
 vi.mock('@/composables/use-furigana', () => ({
-  useFurigana: () => ({ mode: ref('always'), knownKanji: ref(new Set()), loadKnownKanji: async () => {}, loadSettings: async () => {} })
+  useFurigana: () => ({ mode: ref('always'), knownKanji: ref(new Set()), loadKnownKanji: async () => {}, loadSettings: async () => {}, spell: (kana: string) => kana })
 }))
 
 function question(i: number, answer = 'で'): ParticleQuestion {
@@ -34,9 +34,10 @@ function question(i: number, answer = 'で'): ParticleQuestion {
     answer,
     wrong: ['を', 'が', 'へ'],
     note: 'で marks where the action happens.',
+    noteFurigana: [],
     translation: 'I study there.',
     audio: `/audio/s${i}.m4a`,
-    lesson: { slug: 'de-location', title: 'で (place of action)' },
+    lesson: { slug: 'de-location', title: 'で (place of action)', titleFurigana: [] },
     familiar: 0
   }
 }

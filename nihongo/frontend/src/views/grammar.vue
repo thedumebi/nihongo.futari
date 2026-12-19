@@ -9,6 +9,7 @@ import type { DropdownOption } from '@/components/ui/dropdown.vue'
 
 import { listGrammar } from '@/api/grammar'
 import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import Dropdown from '@/components/ui/dropdown.vue'
 import Tooltip from '@/components/ui/tooltip.vue'
@@ -194,7 +195,7 @@ onMounted(async () => {
             <span class="text-lg" style="font-family: var(--font-jp)">
               <FuriganaText :text="p.title" :segments="p.titleFurigana" :mode="mode" :known-kanji="knownKanji" />
             </span>
-            <span class="text-sm text-[var(--color-muted)]">{{ p.meaningShort }}</span>
+            <span class="text-sm text-[var(--color-muted)]"><JaText :text="p.meaningShort" :segments="p.meaningFurigana" /></span>
             <span class="ml-auto flex items-center gap-3">
               <!-- The badge said "why" and explained nothing. It marks the
                    points that carry a SOURCED historical note; the rest are

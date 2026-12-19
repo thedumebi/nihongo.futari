@@ -1,15 +1,17 @@
 import type { FuriganaSegment } from '@nihongo/shared/lib'
-import type { DictionarySpelling, DrillForm, GamesQuery, GhostBoss, GhostBossEntry, GhostPools, GhostSubject, KanjiBuildGame, KanjiBuildRound, ListeningGame, ParticlesGame, VerbFormsGame, VerbFormsGameVerb } from '@nihongo/shared/types'
+import type { DictionarySpelling, DrillForm, GamesQuery, GhostBoss, GhostBossEntry, GhostPools, GhostSubject, KanjiBuildGame, KanjiBuildRound, ListeningGame, ParticlesGame, TextReadings, VerbFormsGame, VerbFormsGameVerb } from '@nihongo/shared/types'
 
 import db from '@nihongo/shared/db'
-import { buildGhostRounds, classifyPitch, classifyVerb, clozeFurigana, conjugatesReliably, countMorae, DRILL_FORMS, findMinimalPairs, findPitchPairs, hasKanji, hasKatakana, KANA_LOOKALIKES, lookAlikes, parseIds, pitchShape, RARE_SPELLING_TAGS, studyDateFor, toHiragana, VERB_FORM_INFO } from '@nihongo/shared/lib'
+import { alignFurigana, buildGhostRounds, classifyPitch, classifyVerb, clozeFurigana, conjugatesReliably, countMorae, DRILL_FORMS, findMinimalPairs, findPitchPairs, hasKanji, hasKatakana, KANA_LOOKALIKES, lookAlikes, parseIds, pitchShape, RARE_SPELLING_TAGS, studyDateFor, toHiragana, VERB_FORM_INFO } from '@nihongo/shared/lib'
 import { sql } from 'drizzle-orm'
 import { DateTime } from 'luxon'
 
 import { assetUrl } from '../lib/assets.js'
 import { currentClips } from './clips.service.js'
 import { glossary, glossLine } from './glossary.service.js'
+import { grammarReadings, needsReading, readingsFor } from './grammar-furigana.service.js'
 import { loadUserContext } from './progress.service.js'
+import { kanjiReadingsByCharacter } from './writing.service.js'
 
 /**
  * The games: listening for one sound, building a kanji from its parts, and
@@ -349,11 +351,11 @@ export async function getGhostBoss(userId: string, languageCode: string): Promis
   const week = DateTime.fromISO(studyDateFor(new Date(), ctx.timezone, ctx.dayBoundaryHour)).toFormat('kkkk-\'W\'WW')
   const [language] = (await db.execute<{ id: string }>(sql`select id from languages where code = ${languageCode}`)).rows
   if (!language)
-    return { week, ghosts: [], rounds: [] }
+    return { week, ghosts: [], rounds: [], readings: {} }
 
   const cards = await bossCards(userId, language.id)
   if (cards.length === 0)
-    return { week, ghosts: [], rounds: [] }
+    return { week, ghosts: [], rounds: [], readings: {} }
 
   const items = (await db.execute<{
     key: string
@@ -451,8 +453,8 @@ export async function getGhostBoss(userId: string, languageCode: string): Promis
         `).then(r => r.rows),
     pointIds.length === 0
       ? []
-      : db.execute<{ grammar_point_id: string, text: string, translation: string | null }>(sql`
-          select distinct on (gs.grammar_point_id) gs.grammar_point_id, s.text,
+      : db.execute<{ grammar_point_id: string, text: string, reading: string | null, translation: string | null }>(sql`
+          select distinct on (gs.grammar_point_id) gs.grammar_point_id, s.text, s.reading_kana as reading,
             (select t.text from sentence_translations t where t.sentence_id = s.id and t.lang = 'en' order by t.created_at limit 1) as translation
           from grammar_point_sentences gs join sentences s on s.id = gs.sentence_id and s.published
           where gs.grammar_point_id in ${pointIds} and gs.role = 'example'
@@ -564,7 +566,31 @@ export async function getGhostBoss(userId: string, languageCode: string): Promis
     kana: kanaPool
   }
   const rounds = buildGhostRounds(subjects, pools).map(round => ({ ...round, audio: round.audio ? assetUrl(round.audio) : null }))
-  return { week, ghosts: subjects.map(s => s.entry), rounds }
+
+  // How all of it reads: words from the dictionary's kana, grammar from its
+  // checked readings, an example from the author's.
+  const grammar = await grammarReadings()
+  const g = await glossary(languageCode)
+  const readings: TextReadings = {}
+  for (const w of [...pools.words, ...subjects.flatMap(s => s.entry.kind === 'word' && s.entry.reading ? [{ text: s.entry.text, reading: s.entry.reading }] : [])]) {
+    if (needsReading(w.text))
+      readings[w.text] = alignFurigana(w.text, w.reading).segments
+  }
+  for (const text of [...meaningTitles.values(), ...items.flatMap(i => [i.gp_title, i.gp_pattern])]) {
+    if (text && needsReading(text))
+      readings[text] = readingsFor(grammar, text)
+  }
+  for (const x of examples) {
+    if (x.reading && needsReading(x.text))
+      readings[x.text] = glossLine(x.text, g, x.reading, { regroupKana: true }).flatMap(t => t.f ?? [{ t: t.t }])
+  }
+  // A kanji among its look-alikes: the reading it is usually met by.
+  const glyphs = subjects.flatMap(s => s.entry.kind === 'kanji' ? [s.entry.ref, ...s.entry.lookAlikes.map(l => l.character)] : [])
+  for (const [character, [first]] of await kanjiReadingsByCharacter(language.id, glyphs)) {
+    if (first)
+      readings[character] ??= [{ t: character, r: spoken(first) }]
+  }
+  return { week, ghosts: subjects.map(s => s.entry), rounds, readings }
 }
 
 // ============ Verb forms ============
@@ -655,6 +681,7 @@ export async function getVerbFormsGame(userId: string, query: GamesQuery): Promi
     }
   }
 
+  const readings = await grammarReadings()
   const slugs = [...new Set(DRILL_FORMS.flatMap(f => VERB_FORM_INFO[f].grammar))]
   const points = await db.execute<{ slug: string, title: string, learned: boolean }>(sql`
     select g.slug, g.title,
@@ -676,7 +703,7 @@ export async function getVerbFormsGame(userId: string, query: GamesQuery): Promi
       const taught = VERB_FORM_INFO[form].grammar.map(slug => bySlug.get(slug)).filter(p => p !== undefined)
       const unlocked = taught.some(p => p.learned)
       const first = taught[0]
-      return { form, unlocked, lesson: unlocked || !first ? null : { slug: first.slug, title: first.title } }
+      return { form, unlocked, lesson: unlocked || !first ? null : { slug: first.slug, title: first.title, titleFurigana: readingsFor(readings, first.title) } }
     })
   }
 }
@@ -696,6 +723,7 @@ const PARTICLES_POOL = 60
  * and random within a bucket, so a game is not always the same sixty.
  */
 export async function getParticlesGame(userId: string, query: GamesQuery): Promise<ParticlesGame> {
+  const readings = await grammarReadings()
   const levels = levelsFor(query)
   const rows = await db.execute<{
     id: string
@@ -775,9 +803,10 @@ export async function getParticlesGame(userId: string, query: GamesQuery): Promi
         answer: r.answer,
         wrong: r.wrong,
         note: r.note,
+        noteFurigana: readingsFor(readings, r.note),
         translation: r.translation,
         audio: clip ? assetUrl(clip) : null,
-        lesson: { slug: r.slug, title: r.title },
+        lesson: { slug: r.slug, title: r.title, titleFurigana: readingsFor(readings, r.title) },
         familiar: Math.min(1, Math.max(0, Number(r.familiar)))
       }]
     })

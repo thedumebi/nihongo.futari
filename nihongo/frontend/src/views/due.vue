@@ -4,11 +4,15 @@ import type { DueItem } from '@nihongo/shared/types'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { getDue } from '@/api/due'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import Button from '@/components/ui/button.vue'
+import { useFurigana } from '@/composables/use-furigana'
 import { ROUTES } from '@/constants'
 import { onSyncChange } from '@/offline/sync'
 import { useLanguageStore } from '@/store/language'
+
+const { spell } = useFurigana()
 
 /**
  * What is due, listed.
@@ -286,8 +290,9 @@ onUnmounted(() => {
               class="text-lg"
               :class="item.href ? 'group-hover:underline' : ''"
               style="font-family: var(--font-jp)"
-            >{{ item.subject }}</span>
-            <span v-if="item.detail" class="ml-2 truncate text-sm text-[var(--color-muted)]">{{ item.detail }}</span>
+            ><JaText v-if="item.kind !== 'kana'" :text="item.subject" :segments="item.subjectFurigana" /><template v-else>{{ item.subject }}</template></span>
+            <span v-if="item.detail" class="ml-2 truncate text-sm text-[var(--color-muted)]"><JaText :text="item.detail" :segments="item.detailFurigana" /></span>
+            <span v-if="item.kanjiReadings.length" class="ml-2 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">{{ item.kanjiReadings.map(spell).join('・') }}</span>
           </component>
 
           <!-- One row per ITEM, so the skills waiting on it are listed rather

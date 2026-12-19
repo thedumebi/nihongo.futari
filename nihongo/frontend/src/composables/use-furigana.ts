@@ -2,6 +2,7 @@ import type { FuriganaMode } from '@nihongo/shared/constants'
 import type { KnownKanji } from '@nihongo/shared/types'
 
 import { API_ENDPOINTS, DEFAULT_FURIGANA_MODE } from '@nihongo/shared/constants'
+import { kanaLineToRomaji } from '@nihongo/shared/lib'
 import { useLocalStorage } from '@vueuse/core'
 import { nextTick, ref, watch } from 'vue'
 
@@ -135,5 +136,14 @@ export function useFurigana() {
     }
   }
 
-  return { mode, knownKanji, loadKnownKanji, loadSettings, toggleReadings }
+  /**
+   * A reading printed on its own, in the script the reader asked for: kana
+   * beside a word explains nothing to someone still on romaji. The dot that
+   * marks a kun reading's okurigana (た.べる) is dropped there.
+   */
+  function spell(kana: string): string {
+    return mode.value === 'romaji' ? kanaLineToRomaji(kana.replace(/\./g, '')) : kana
+  }
+
+  return { mode, knownKanji, loadKnownKanji, loadSettings, spell, toggleReadings }
 }

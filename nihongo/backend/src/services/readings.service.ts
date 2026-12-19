@@ -9,6 +9,7 @@ import { readingAudioPath } from '../lib/audio-key.js'
 import { cachedContent, languageByCode } from './catalogue.service.js'
 import { coverageOf, knownWordIds, readingWords } from './coverage.service.js'
 import { glossary, glossLine } from './glossary.service.js'
+import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
 
 /**
  * Speeches to read aloud.
@@ -32,7 +33,8 @@ export async function listReadings(languageCode: string, levelCode: string | und
   ])
   const read = new Set(readRows.map(r => r.code))
   const words = await readingWords(languageCode, rows.map(r => r.id))
-  return { readings: rows.map(({ id, ...r }) => ({ ...r, coverage: coverageOf(known, words.get(id)!), read: read.has(r.code) })) }
+  const titles = await grammarReadings()
+  return { readings: rows.map(({ id, ...r }) => ({ ...r, titleFurigana: readingsFor(titles, r.title), coverage: coverageOf(known, words.get(id)!), read: read.has(r.code) })) }
 }
 
 /** Load the speech list and every speech's words ahead of the first learner who asks. */
@@ -114,5 +116,5 @@ export async function getReading(languageCode: string, code: string, { includeDr
   }
 
   const { id: _id, ...rest } = row
-  return { ...rest, lineCount: lines.length, stanzas }
+  return { ...rest, titleFurigana: readingsFor(await grammarReadings(), row.title), lineCount: lines.length, stanzas }
 }

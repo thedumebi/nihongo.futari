@@ -4,6 +4,7 @@ import type { speakProgress, speakSessions, speakSteps } from '@/db/schema/speak
 
 import { SPEAK_SESSION_KINDS, SPEAK_STEP_KINDS } from '@/constants/endpoints.js'
 
+import { furiganaSegmentSchema } from './sentences.js'
 import { glossedTokenSchema } from './study.js'
 
 /**
@@ -51,6 +52,7 @@ export const speakSessionSummarySchema = z.object({
   kind: z.enum(SPEAK_SESSION_KINDS),
   number: z.number().int(),
   title: z.string(),
+  titleFurigana: z.array(furiganaSegmentSchema),
   titleEn: z.string(),
   /** `language_levels.code` — N5 … N1. */
   level: z.string(),

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { SpeakStepView } from '@nihongo/shared/types'
 
+import JaText from '@/components/ja/ja-text.vue'
+
 /**
  * What the teacher says, with the Japanese inside it set as Japanese.
  *
@@ -27,7 +29,7 @@ function gap(i: number): string {
         v-if="segment.lang === 'ja'"
         class="font-medium"
         style="font-family: var(--font-jp)"
-      >{{ segment.text }}</span>
+      ><JaText :text="segment.text" /></span>
       <template v-else>
         {{ segment.text }}
       </template>

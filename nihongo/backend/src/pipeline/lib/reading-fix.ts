@@ -10,11 +10,12 @@
 import type { FuriganaSegment } from '@nihongo/shared/lib'
 import type { GrammarReadingChange, GrammarReadingRule } from '@nihongo/shared/types'
 
-import { hasHiragana, hasKanji, hasKatakana } from '@nihongo/shared/lib'
+import { hasKanji } from '@nihongo/shared/lib'
 import { grammarReadingRuleSchema } from '@nihongo/shared/types'
 import { readFile } from 'node:fs/promises'
 
-const isKana = (ch: string) => hasHiragana(ch) || hasKatakana(ch)
+/** What a reading can stand over: kanji, and the numerals counted with them. */
+const carriesReading = (ch: string) => hasKanji(ch) || /[々〇0-9\uFF10-\uFF19]/.test(ch)
 
 /** Rules from JSONL text, one per line; a bad line throws with its file and line number. */
 export function parseReadingRules(file: string, content: string): GrammarReadingRule[] {
@@ -50,15 +51,19 @@ export function parseBracketed(word: string): FuriganaSegment[] {
       continue
     }
     // The reading covers the kanji run at the end of the text before it;
-    // any kana ahead of that run stay plain.
+    // any kana or English ahead of that run stay plain. "Number + 時[じ]" once
+    // put じ over the whole of it.
     const chars = [...text!]
     let start = chars.length
-    while (start > 0 && !isKana(chars[start - 1]!))
+    while (start > 0 && carriesReading(chars[start - 1]!))
       start--
+    // No kanji before the bracket: the reading is the whole text's.
+    if (start === chars.length)
+      start = 0
     const head = chars.slice(0, start).join('')
     if (head)
       out.push({ t: head })
-    out.push({ t: chars.slice(start).join('') || text!, r: reading })
+    out.push({ t: chars.slice(start).join(''), r: reading })
   }
   return out
 }

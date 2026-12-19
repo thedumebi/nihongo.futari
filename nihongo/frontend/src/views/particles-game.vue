@@ -9,6 +9,7 @@ import { recordActivity } from '@/api/activities'
 import { getParticlesGame } from '@/api/games'
 import ChoiceGrid from '@/components/games/choice-grid.vue'
 import GameEnd from '@/components/games/game-end.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
@@ -175,13 +176,13 @@ function onPick(half: 'before' | 'after', i: number | null) {
           </p>
           <div v-for="r in missed" :key="r.question.id" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
             <p style="font-family: var(--font-jp)">
-              {{ r.question.before }}<span class="font-semibold text-[var(--color-correct)]">{{ r.question.answer }}</span>{{ r.question.after }}
+              <JaText :text="r.question.before" :segments="r.question.beforeSegments" /><span class="font-semibold text-[var(--color-correct)]"><JaText :text="r.question.answer" /></span><JaText :text="r.question.after" :segments="r.question.afterSegments" />
             </p>
             <p class="mt-1 text-[var(--color-muted)]">
-              {{ r.question.note }}
+              <JaText :text="r.question.note" :segments="r.question.noteFurigana" />
             </p>
             <router-link :to="ROUTES.GRAMMAR_DETAIL(r.question.lesson.slug)" class="mt-1 inline-block text-[var(--color-muted)] underline underline-offset-4" style="font-family: var(--font-jp)">
-              {{ r.question.lesson.title }}
+              <JaText :text="r.question.lesson.title" :segments="r.question.lesson.titleFurigana" />
             </router-link>
           </div>
           <div class="flex justify-center pt-1">
@@ -235,7 +236,11 @@ function onPick(half: 'before' | 'after', i: number | null) {
           :picked="picked"
           jp
           @pick="pick"
-        />
+        >
+          <template #default="{ option }">
+            <span class="text-2xl"><JaText :text="option" /></span>
+          </template>
+        </ChoiceGrid>
 
         <FeedbackPanel
           v-if="picked !== null"
@@ -246,10 +251,10 @@ function onPick(half: 'before' | 'after', i: number | null) {
           <div class="flex items-start gap-3">
             <div class="min-w-0 flex-1">
               <p v-if="!correct" class="text-lg">
-                It is <strong style="font-family: var(--font-jp)">{{ round.question.answer }}</strong>
+                It is <strong style="font-family: var(--font-jp)"><JaText :text="round.question.answer" /></strong>
               </p>
               <p class="text-sm text-[var(--color-muted)]">
-                {{ round.question.note }}
+                <JaText :text="round.question.note" :segments="round.question.noteFurigana" />
               </p>
             </div>
             <Button v-if="round.question.audio" variant="ghost" round aria-label="Hear the sentence again" @click="hear">

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import { useLessonFirst } from './use-lesson-first'
 
-const lesson = (day: string) => ({ level: 'N5', slug: 'kana-hiragana-a', title: 'Hiragana あ row', day })
+const lesson = (day: string) => ({ level: 'N5', slug: 'kana-hiragana-a', title: 'Hiragana あ row', titleFurigana: [{ t: 'Hiragana あ row' }], day })
 
 describe('lesson first, then words', () => {
   beforeEach(() => localStorage.clear())

@@ -1,6 +1,7 @@
 import { z } from '@hono/zod-openapi'
 
-import { glossedTokenSchema, grammarExampleSchema, studyLessonSchema, typedChoicesSchema } from './study.js'
+import { furiganaSegmentSchema } from './sentences.js'
+import { grammarExampleSchema, studyLessonSchema, textReadingsSchema, typedChoicesSchema } from './study.js'
 
 /**
  * Lessons — the surface the app is organised around.
@@ -20,7 +21,9 @@ export type LessonStatus = z.infer<typeof lessonStatusSchema>
 export const lessonSummarySchema = z.object({
   slug: z.string(),
   title: z.string(),
+  titleFurigana: z.array(furiganaSegmentSchema),
   meaningShort: z.string(),
+  meaningFurigana: z.array(furiganaSegmentSchema),
   /**
    * How many example sentences the lesson has.
    *
@@ -48,6 +51,7 @@ export const lessonLevelSchema = z.object({
     title: z.string().nullable(),
     /** A chapter's story: what the learner can't yet say. Null for other groups. */
     description: z.string().nullable(),
+    descriptionFurigana: z.array(furiganaSegmentSchema),
     imageUrl: z.string().nullable(),
     lessons: z.array(lessonSummarySchema)
   }))
@@ -58,7 +62,7 @@ export type LessonLevel = z.infer<typeof lessonLevelSchema>
 export const lessonListResponseSchema = z.object({
   levels: z.array(lessonLevelSchema),
   /** The first unstarted lesson, for the "continue" card. */
-  next: z.object({ level: z.string(), slug: z.string(), title: z.string() }).nullish(),
+  next: z.object({ level: z.string(), slug: z.string(), title: z.string(), titleFurigana: z.array(furiganaSegmentSchema) }).nullish(),
   /**
    * Checkpoints passed on the course path, by the `refId` they were recorded
    * under (`checkpoint` activities). The path draws a chapter's flag green once
@@ -99,6 +103,8 @@ export const lessonQuestionSchema = z.object({
   distractors: z.array(z.unknown()),
   /** A typed question's options, when it has them; see `typedChoicesSchema`. */
   typedChoices: typedChoicesSchema.nullish(),
+  /** How the Japanese on the question reads; see `textReadingsSchema`. */
+  readings: textReadingsSchema.optional(),
   assets: z.record(z.string(), z.unknown())
 }).openapi('LessonQuestion')
 
@@ -137,20 +143,6 @@ export const lessonDetailSchema = z.object({
     right: z.string(),
     whyWrong: z.string(),
     explanation: z.string().nullish()
-  })),
-  /**
-   * Readings for the Japanese embedded in the explanation, keyed by the run.
-   *
-   * An explanation is English with Japanese dropped into it — 食べる → 食べます —
-   * and it was rendered as plain text, so the reader's furigana or romaji
-   * setting never reached it. Keyed by the run itself so the page can look up
-   * any Japanese it meets without the server needing to know what markup
-   * surrounds it.
-   */
-  prose: z.record(z.string(), z.object({
-    text: z.string(),
-    reading: z.string(),
-    tokens: z.array(glossedTokenSchema)
   })),
   examples: z.array(grammarExampleSchema),
   questions: z.array(lessonQuestionSchema),

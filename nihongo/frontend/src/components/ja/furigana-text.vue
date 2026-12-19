@@ -2,7 +2,7 @@
 import type { FuriganaMode } from '@nihongo/shared/constants'
 import type { FuriganaSegment } from '@nihongo/shared/types'
 
-import { alignFurigana, kanaToRomaji } from '@nihongo/shared/lib'
+import { alignFurigana, kanaTokenToRomaji, kanaToRomaji, scriptRuns } from '@nihongo/shared/lib'
 import { computed } from 'vue'
 
 import { useFurigana } from '@/composables/use-furigana'
@@ -73,16 +73,25 @@ function rubyFor(segment: FuriganaSegment): string {
   // because kana need no furigana — but the whole point of this mode is that
   // the kana are not fluent yet, so leaving は bare is the one thing it must
   // not do.
-  return kanaToRomaji(segment.r ?? segment.t)
+  // A は, を or へ standing alone is the particle, said wa, o, e.
+  return segment.r ? kanaToRomaji(segment.r) : kanaTokenToRomaji(segment.t)
 }
 
-const resolved = computed<FuriganaSegment[]>(() => {
+const aligned = computed<FuriganaSegment[]>(() => {
   if (props.segments?.length)
     return props.segments
   if (props.reading)
     return alignFurigana(props.text, props.reading).segments
   return [{ t: props.text }]
 })
+
+/**
+ * In romaji, a stretch of kana beside English or punctuation is cut apart
+ * first, so the romaji sits over the kana and never over the English.
+ */
+const resolved = computed<FuriganaSegment[]>(() => props.mode === 'romaji'
+  ? aligned.value.flatMap(s => s.r ? [s] : scriptRuns(s.t).map(run => ({ t: run.text })))
+  : aligned.value)
 
 /** Whether a segment should render ruby right now. */
 function showsRuby(segment: FuriganaSegment): boolean {

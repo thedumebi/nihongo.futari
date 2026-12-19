@@ -9,9 +9,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { search } from '@/api/dictionary'
 import { getWordStatuses, saveWord } from '@/api/study'
 import AppShell from '@/components/layout/app-shell.vue'
+import { useFurigana } from '@/composables/use-furigana'
 import { useToast } from '@/composables/use-toast'
 import { ROUTES } from '@/constants'
 import { isNetworkError, queueAction } from '@/offline/queue'
+
+const { spell } = useFurigana()
 
 /**
  * One search box across words, kanji and grammar.
@@ -153,7 +156,7 @@ const KIND_LABEL: Record<SearchHit['kind'], string> = {
           <li v-for="r in recent" :key="r.id">
             <router-link :to="ROUTES.WORD_DETAIL(r.id)" class="flex items-baseline gap-3 py-3">
               <span class="text-2xl" style="font-family: var(--font-jp)">{{ r.form }}</span>
-              <span class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">{{ r.reading }}</span>
+              <span class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">{{ spell(r.reading) }}</span>
               <span class="flex-1 truncate text-sm">{{ r.meaning }}</span>
             </router-link>
           </li>
@@ -168,7 +171,7 @@ const KIND_LABEL: Record<SearchHit['kind'], string> = {
           >
             <span class="min-w-0 text-2xl" style="font-family: var(--font-jp)">{{ hit.headword }}</span>
             <span v-if="hit.reading" class="text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-              {{ hit.reading }}
+              {{ spell(hit.reading) }}
             </span>
             <span class="flex-1 truncate text-sm text-[var(--color-text)]">{{ hit.gloss }}</span>
             <span class="shrink-0 text-xs text-[var(--color-muted)]">

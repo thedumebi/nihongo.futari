@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { FuriganaMode } from '@nihongo/shared/constants'
-import type { FuriganaSegment, GlossedToken } from '@nihongo/shared/types'
+import type { FuriganaSegment, GlossedToken, TextReadings } from '@nihongo/shared/types'
 
 import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import TokenLine from '@/components/ja/token-line.vue'
 
 /**
@@ -27,6 +28,8 @@ defineProps<{
   afterSegments: FuriganaSegment[]
   /** Shown in the blank once the answer is out. */
   answer: string
+  /** How the answer reads, so the blank is filled in the reader's own script. */
+  readings?: TextReadings
   revealed: boolean
   mode: FuriganaMode
   knownKanji?: Set<string>
@@ -67,7 +70,7 @@ defineEmits<{
     <span
       class="mx-1 inline-block min-w-[3ch] border-b-2 px-2 align-bottom"
       :class="revealed ? 'border-[var(--color-correct)] text-[var(--color-correct)]' : 'border-[var(--color-muted)]'"
-    >{{ revealed ? answer : '' }}</span>
+    ><JaText v-if="revealed" :text="answer" :readings="readings" /></span>
     <TokenLine
       v-if="afterTokens.length"
       :tokens="afterTokens"

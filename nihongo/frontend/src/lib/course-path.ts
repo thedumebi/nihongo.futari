@@ -1,4 +1,4 @@
-import type { LessonListResponse, LessonSummary } from '@nihongo/shared/types'
+import type { FuriganaSegment, LessonListResponse, LessonSummary } from '@nihongo/shared/types'
 
 import { KANA_LESSON_PREFIX } from '@nihongo/shared/constants'
 
@@ -68,7 +68,7 @@ export function buildCourses(list: LessonListResponse) {
       const lessons = kanaLessons.filter(l => sec.match(l.slug))
       const chapters = chaptersOf(lessons, KANA_CHAPTER_SIZE, passed, number)
       number += chapters.length
-      return { key: sec.key, title: sec.title, description: null as string | null, chapters }
+      return { key: sec.key, title: sec.title, description: null as string | null, descriptionFurigana: [] as FuriganaSegment[], chapters }
     }).filter(sec => sec.chapters.length > 0)
     courses.push({
       key: KANA_COURSE,
@@ -91,7 +91,7 @@ export function buildCourses(list: LessonListResponse) {
       const chapters = chaptersOf(g.lessons, CHAPTER_SIZE, passed, number)
       number += chapters.length
       // A curriculum chapter carries its story: what you can't yet say.
-      return { key: g.code ?? `group-${i}`, title: g.title ?? 'More grammar', description: g.description, chapters }
+      return { key: g.code ?? `group-${i}`, title: g.title ?? 'More grammar', description: g.description, descriptionFurigana: g.descriptionFurigana, chapters }
     })
     courses.push({
       key: level.level,
@@ -158,8 +158,8 @@ export function checkpointLocked(chapter: Chapter): boolean {
  * The lesson to go to after `slug`: the first not done on its own course, as
  * Home opens on, or null when that is `slug` itself or the course is done.
  */
-export function nextInCourse(courses: Course[], slug: string): Pick<LessonSummary, 'slug' | 'title'> | null {
+export function nextInCourse(courses: Course[], slug: string): Pick<LessonSummary, 'slug' | 'title' | 'titleFurigana'> | null {
   const course = courses.find(c => c.sections.some(s => s.chapters.some(ch => ch.lessons.some(l => l.slug === slug))))
   const next = pathProgress(course).current
-  return next && next.slug !== slug ? { slug: next.slug, title: next.title } : null
+  return next && next.slug !== slug ? { slug: next.slug, title: next.title, titleFurigana: next.titleFurigana } : null
 }

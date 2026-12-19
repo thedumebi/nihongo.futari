@@ -7,6 +7,7 @@ import { furiganaSegmentSchema, glossedTokenSchema } from '@nihongo/shared/types
 import { Volume2 } from 'lucide-vue-next'
 import { computed, nextTick, ref, watch } from 'vue'
 
+import JaText from '@/components/ja/ja-text.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
 import AnswerCue from '@/components/study/answer-cue.vue'
 import ChoiceInput from '@/components/study/choice-input.vue'
@@ -147,6 +148,9 @@ const clozeSegments = computed(() => ({
   before: parsed(segmentsSchema, question.value?.prompt?.beforeFurigana, []),
   after: parsed(segmentsSchema, question.value?.prompt?.afterFurigana, [])
 }))
+
+/** How the Japanese on this question reads; none on a kana question, where that is what is asked. */
+const readings = computed(() => question.value?.prompt?.kind === 'kana' ? undefined : question.value?.readings)
 
 const promptText = computed(() => {
   const p = question.value?.prompt ?? {}
@@ -289,7 +293,10 @@ async function next() {
 
     <div class="flex min-h-[9rem] flex-col items-center justify-center gap-3">
       <p v-if="promptText.subject" class="text-center leading-tight" :class="displaySize(promptText.subject)" style="font-family: var(--font-jp)">
-        {{ promptText.subject }}
+        <JaText v-if="readings" :text="promptText.subject" :readings="readings" />
+        <template v-else>
+          {{ promptText.subject }}
+        </template>
       </p>
 
       <!-- The sentence in the reader's furigana mode, as Review shows it. -->
@@ -302,6 +309,7 @@ async function next() {
         :before-segments="clozeSegments.before"
         :after-segments="clozeSegments.after"
         :answer="question.answer.primary"
+        :readings="readings"
         :revealed="revealed"
         :mode="mode"
         :known-kanji="knownKanji"
@@ -309,14 +317,14 @@ async function next() {
         :selected-after="null"
       />
       <p v-else-if="promptText.before || promptText.after" class="text-center text-2xl leading-relaxed" style="font-family: var(--font-jp)">
-        {{ promptText.before }}<span
+        <JaText :text="promptText.before" :readings="readings" /><span
           class="mx-1 inline-block min-w-[3ch] border-b-2 px-2 align-bottom"
           :class="revealed ? 'border-[var(--color-correct)] text-[var(--color-correct)]' : 'border-[var(--color-muted)]'"
-        >{{ revealed ? question.answer.primary : '' }}</span>{{ promptText.after }}
+        ><JaText v-if="revealed" :text="question.answer.primary" :readings="readings" /></span><JaText :text="promptText.after" :readings="readings" />
       </p>
 
       <p v-if="promptText.translation" class="text-center text-[var(--color-muted)]">
-        {{ promptText.translation }}
+        <JaText :text="promptText.translation" :readings="readings" />
       </p>
 
       <!-- Replay: once is rarely enough to transcribe a sentence. -->
@@ -338,6 +346,7 @@ async function next() {
         :correct="question.answer.primary"
         :chosen="answer"
         :revealed="revealed"
+        :readings="readings"
         @choose="(o) => { answer = o; submit() }"
       />
 
@@ -385,10 +394,13 @@ async function next() {
         Answer
       </p>
       <p class="text-xl" style="font-family: var(--font-jp)">
-        {{ question.answer.primary }}
+        <JaText v-if="readings" :text="question.answer.primary" :readings="readings" />
+        <template v-else>
+          {{ question.answer.primary }}
+        </template>
       </p>
       <p v-if="explanation" class="mt-2 text-sm text-[var(--color-muted)]">
-        {{ explanation }}
+        <JaText :text="explanation" :readings="readings" />
       </p>
       <p v-if="!correct && willRetry" class="mt-2 text-sm text-[var(--color-muted)]">
         This one comes back once more before the end.

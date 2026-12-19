@@ -3,6 +3,7 @@ import { languageLevels, languages, speakProgress, speakSessions, speakSteps, us
 import { and, asc, count, eq } from 'drizzle-orm'
 import { afterAll, describe, expect, it } from 'vitest'
 
+import { grammarReadings, readingsFor } from './grammar-furigana.service.js'
 import { listSpeak } from './speak.service.js'
 
 const USER = 'speak-list-test'
@@ -19,7 +20,8 @@ async function joined(userId: string) {
     .where(and(eq(languages.code, 'ja'), eq(speakSessions.published, true)))
     .groupBy(speakSessions.id, languageLevels.code, languageLevels.rank, speakProgress.completedAt, speakProgress.gotIt, speakProgress.total)
     .orderBy(asc(languageLevels.rank), asc(speakSessions.kind), asc(speakSessions.number))
-  return rows.map(({ completedAt, gotIt, total, ...rest }) => ({ ...rest, progress: completedAt ? { completedAt: completedAt.toISOString(), gotIt, total } : null }))
+  const titles = await grammarReadings()
+  return rows.map(({ completedAt, gotIt, total, ...rest }) => ({ ...rest, titleFurigana: readingsFor(titles, rest.title), progress: completedAt ? { completedAt: completedAt.toISOString(), gotIt, total } : null }))
 }
 
 describe('the speak list', () => {

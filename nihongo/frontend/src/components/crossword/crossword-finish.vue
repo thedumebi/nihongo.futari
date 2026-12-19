@@ -9,6 +9,7 @@ import { ref } from 'vue'
 import { saveWord } from '@/api/study'
 import Button from '@/components/ui/button.vue'
 import { playAudio } from '@/composables/use-audio'
+import { useFurigana } from '@/composables/use-furigana'
 import { useToast } from '@/composables/use-toast'
 
 /**
@@ -36,6 +37,7 @@ const emit = defineEmits<{
 
 // ============ Composables ============
 const toast = useToast()
+const { spell } = useFurigana()
 
 // ============ Reactive State ============
 const added = ref(new Set<string>())
@@ -82,7 +84,7 @@ const words = () => [...props.entries, ...(props.bonus ? [props.bonus] : [])]
       <li v-for="word in words()" :key="word.wordId ?? word.form" class="flex items-center gap-3 py-3">
         <div class="min-w-0 flex-1">
           <p class="text-lg" style="font-family: var(--font-jp)">
-            {{ word.reading }}
+            {{ spell(word.reading) }}
             <span v-if="hasKanji(word.form)" class="ml-2 text-[var(--color-muted)]">{{ word.form }}</span>
             <span
               v-if="bonus && word === bonus"

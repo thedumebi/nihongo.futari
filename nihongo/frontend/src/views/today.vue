@@ -7,6 +7,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import { getLessons } from '@/api/lessons'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import GettingStarted from '@/components/onboarding/getting-started.vue'
 import CourseSheet from '@/components/path/course-sheet.vue'
@@ -14,6 +15,7 @@ import LanguageSheet from '@/components/path/language-sheet.vue'
 import PathNode from '@/components/path/path-node.vue'
 import ReviewShortcut from '@/components/path/review-shortcut.vue'
 import StageUpModal from '@/components/study/stage-up-modal.vue'
+import { useFurigana } from '@/composables/use-furigana'
 import { useLessonFirst } from '@/composables/use-lesson-first'
 import { useOutOfView } from '@/composables/use-out-of-view'
 import { useToast } from '@/composables/use-toast'
@@ -36,6 +38,10 @@ import { useTodayStore } from '@/store/today'
 
 // ============ Stores ============
 const lang = useLanguageStore()
+const { mode: furiganaMode } = useFurigana()
+const languageLabel = computed(() => furiganaMode.value === 'romaji' || furiganaMode.value === 'kana'
+  ? lang.current?.name ?? 'Japanese'
+  : lang.current?.nativeName ?? '日本語')
 const store = useTodayStore()
 
 // ============ Composables ============
@@ -162,7 +168,8 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
             @click="languageOpen = true"
           >
             <span class="h-3 w-3 rounded-full bg-[var(--color-danger)]" aria-hidden="true" />
-            <span style="font-family: var(--font-jp)">{{ lang.current?.nativeName ?? '日本語' }}</span>
+            <!-- Its own name, except to someone who has asked not to be shown kanji. -->
+            <span style="font-family: var(--font-jp)">{{ languageLabel }}</span>
             <ChevronDown class="h-4 w-4" />
           </button>
           <RouterLink
@@ -266,7 +273,7 @@ function checkpointLink(chapter: { checkpoint: string, checkpointPassed: boolean
               {{ sec.title }}
             </div>
             <p v-if="ci === 0 && sec.description" class="mt-2 px-1 text-sm text-[var(--color-muted)]">
-              {{ sec.description }}
+              <JaText :text="sec.description" :segments="sec.descriptionFurigana" />
             </p>
 
             <div class="mt-2">

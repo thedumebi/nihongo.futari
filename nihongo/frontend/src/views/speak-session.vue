@@ -6,6 +6,7 @@ import { useRoute } from 'vue-router'
 
 import { recordActivity } from '@/api/activities'
 import { completeSpeakSession, getSpeakSession, listSpeak, missSpeakStep } from '@/api/speak'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import HandsFreeRun from '@/components/speak/hands-free-run.vue'
 import OnScreenRun from '@/components/speak/on-screen-run.vue'
@@ -172,7 +173,7 @@ function again() {
             {{ session.titleEn }}
           </h1>
           <p class="mt-1 text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-            {{ session.title }}
+            <JaText :text="session.title" :segments="session.titleFurigana" />
           </p>
         </header>
 

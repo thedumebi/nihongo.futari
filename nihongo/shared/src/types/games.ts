@@ -5,7 +5,7 @@ import type { Conjugated, VERB_FORM_INFO } from '@/lib/ja/conjugation/index.js'
 import { DRILL_FORMS, VERB_CLASSES } from '@/lib/ja/conjugation/index.js'
 
 import { furiganaSegmentSchema } from './sentences.js'
-import { glossedTokenSchema } from './study.js'
+import { glossedTokenSchema, textReadingsSchema } from './study.js'
 import { wordPitchSchema } from './words.js'
 
 /**
@@ -147,7 +147,9 @@ export const ghostBossSchema = z.object({
    * Two rounds per ghost: the side that keeps slipping first, then one other.
    * The page brings a missed round back once at the end.
    */
-  rounds: z.array(ghostRoundSchema)
+  rounds: z.array(ghostRoundSchema),
+  /** How the ghosts, their grammar and the options read; see `textReadingsSchema`. */
+  readings: textReadingsSchema
 }).openapi('GhostBoss')
 export type GhostBoss = z.infer<typeof ghostBossSchema>
 
@@ -204,7 +206,7 @@ export const verbFormsGameSchema = z.object({
     form: drillFormSchema,
     unlocked: z.boolean(),
     /** The grammar point to learn first, for a locked form. */
-    lesson: z.object({ slug: z.string(), title: z.string() }).nullable()
+    lesson: z.object({ slug: z.string(), title: z.string(), titleFurigana: z.array(furiganaSegmentSchema) }).nullable()
   }))
 }).openapi('VerbFormsGame')
 export type VerbFormsGame = z.infer<typeof verbFormsGameSchema>
@@ -242,11 +244,12 @@ export const particleQuestionSchema = z.object({
   wrong: z.array(z.string()).length(3),
   /** Why the answer, in one line. */
   note: z.string(),
+  noteFurigana: z.array(furiganaSegmentSchema),
   translation: z.string().nullable(),
   /** The whole sentence spoken, played once it is answered. */
   audio: z.string().nullable(),
   /** The lesson that teaches this use of the particle. */
-  lesson: z.object({ slug: z.string(), title: z.string() }),
+  lesson: z.object({ slug: z.string(), title: z.string(), titleFurigana: z.array(furiganaSegmentSchema) }),
   /** How much of the sentence's vocabulary the learner knows, 0 to 1. Familiar sentences come first. */
   familiar: z.number().min(0).max(1)
 }).openapi('ParticleQuestion')

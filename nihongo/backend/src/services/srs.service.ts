@@ -1,4 +1,5 @@
 import type { CardOrigin } from '@nihongo/shared/constants'
+import type { FuriganaSegment } from '@nihongo/shared/lib'
 import type {
   AnswerResult,
   CardState,
@@ -96,19 +97,21 @@ import { ghostPolicySchema } from '@nihongo/shared/types'
 import { and, asc, desc, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, notInArray, or, sql } from 'drizzle-orm'
 
 import { assetUrl, withAssetUrls, withDialogueAudio, withSpeakAudio } from '@/lib/assets.js'
+import { cardReadings } from '@/lib/card-readings.js'
 import { pickPrompt } from '@/lib/prompt-pick.js'
 import { perRequest } from '@/lib/request-scope.js'
 import { answersByTemplate, typedChoicesFor } from '@/lib/typed-choices.js'
 
 import { cachedContent, catalogue, catalogueUnits, languageByCode } from './catalogue.service.js'
 import { withCurrentAudio } from './clips.service.js'
-import { glossary, withDialogueTokens, withPromptTokens } from './glossary.service.js'
+import { glossary, glossLine, withDialogueTokens, withPromptTokens } from './glossary.service.js'
+import { grammarReadings, needsReading, readingsFor } from './grammar-furigana.service.js'
 import { hintFromLesson, loadLessons } from './grammar.service.js'
 import { learnerState } from './learner-state.service.js'
 import { loadSeries } from './phonetics.service.js'
 import { learnerProfile, loadUserContext, recomputeProgress, studyLevelOf } from './progress.service.js'
 import { deferAnswer, deferProgress } from './recompute.service.js'
-import { choicePools } from './typed-choices.service.js'
+import { choicePools, choiceReadings } from './typed-choices.service.js'
 import { kanjiReadingsByCharacter } from './writing.service.js'
 
 /**
@@ -1143,61 +1146,37 @@ async function withClozeTwins(items: StudyQueueItem[], languageId: string): Prom
 }
 
 /**
- * Give each kanji card its readings to introduce it with. A kanji's meaning
- * card carried only the English, so its introduction said "long" with no
- * sound at all, and the reading card that followed asked for something never
- * shown. Up to two kun readings (written out, なが.い as ながい; affix forms
- * like -び left out), then up to two on: 明 has a dozen kun readings, and a
- * plain "first four" never reached メイ.
+ * How the kanji on a card is read, as the Writing page says it: up to two on
+ * and two kun, in the order a learner meets them.
+ *
+ * Every kanji card needs them. Its meaning card carried only the English, so
+ * 人 was taught as "person" with no sound at all, and a writing card held the
+ * single reading the import stored, so 漢 asked for カン and nothing else. The
+ * page keeps them back while the reading is what is being asked.
  */
-async function withKanjiReadings(items: StudyQueueItem[]): Promise<StudyQueueItem[]> {
-  const characters = [...new Set(items.filter(i => i.prompt?.kind === 'kanji' && typeof i.prompt.character === 'string').map(i => String(i.prompt!.character)))]
-  if (characters.length === 0)
-    return items
-  const rows = await db.execute<{ character: string, type: string, reading: string }>(sql`
-    select k.character, r.type, replace(r.reading, '.', '') as reading
-    from kanji_readings r
-    join kanji k on k.id = r.kanji_id
-    where k.character in ${characters} and r.type in ('kun', 'on') and r.reading not like '-%' and r.reading not like '%-'
-    order by k.character, r.is_common desc, r.sort_index, r.reading
-  `)
-  const byCharacter = new Map<string, string[]>()
-  for (const character of characters) {
-    const mine = rows.rows.filter(r => r.character === character)
-    const pick = (type: string) => [...new Set(mine.filter(r => r.type === type).map(r => r.reading))].slice(0, 2)
-    byCharacter.set(character, [...pick('kun'), ...pick('on')])
-  }
-  return items.map((item) => {
-    const readings = item.prompt?.kind === 'kanji' ? byCharacter.get(String(item.prompt.character)) : undefined
-    return readings?.length ? { ...item, prompt: { ...item.prompt, introReading: readings.join(' · ') } } : item
-  })
-}
-
-/**
- * A card that asks you to write a kanji says how it is read, as the Writing
- * page does: up to two on and two kun, in the order a learner meets them. The
- * prompt holds the single reading the import stored, so 漢 asked for カン
- * and nothing else, and a kana card showed the glyph with no romaji at all
- * (the romaji is its `label`, which the card now shows).
- */
-async function withWritingReadings(items: StudyQueueItem[], languageId: string): Promise<StudyQueueItem[]> {
-  const kanjiToWrite = (i: StudyQueueItem): string | null => {
+async function withKanjiReadings(items: StudyQueueItem[], languageId: string): Promise<StudyQueueItem[]> {
+  const kanjiOf = (i: StudyQueueItem): string | null => {
     const character = i.prompt?.character
-    return i.kind === 'kanji' && i.prompt?.kind === 'handwriting' && typeof character === 'string' ? character : null
+    return i.kind === 'kanji' && typeof character === 'string' ? character : null
   }
-  const characters = [...new Set(items.map(kanjiToWrite).filter((c): c is string => c !== null))]
+  const characters = [...new Set(items.map(kanjiOf).filter((c): c is string => c !== null))]
   if (characters.length === 0)
     return items
   // Best effort: the readings help, but a review must not fail for want of them.
   const byCharacter = await kanjiReadingsByCharacter(languageId, characters).catch((err: unknown) => {
-    pino.warn({ err, languageId, count: characters.length }, 'Writing readings lookup failed; serving the cards without them')
+    pino.warn({ err, languageId, count: characters.length }, 'Kanji readings lookup failed; serving the cards without them')
     return new Map<string, string[]>()
   })
   return items.map((item) => {
-    const character = kanjiToWrite(item)
+    const character = kanjiOf(item)
     const readings = character === null ? undefined : byCharacter.get(character)
     return readings?.length ? { ...item, prompt: { ...item.prompt, readings } } : item
   })
+}
+
+/** Every card's other Japanese, readable: after the twins, which are read too. */
+function withTextReadings(items: StudyQueueItem[], sources: Parameters<typeof cardReadings>[1]): StudyQueueItem[] {
+  return items.map(item => ({ ...item, readings: cardReadings(item, sources) }))
 }
 
 /** Kanji this learner has graduated a card for. */
@@ -1797,8 +1776,8 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
   items = await withSeries(items, userId, language.id)
   items = await withSenses(items)
   items = await withClozeTwins(items, language.id)
-  items = await withKanjiReadings(items)
-  items = await withWritingReadings(items, language.id)
+  items = await withKanjiReadings(items, language.id)
+  items = withTextReadings(items, { grammar: await grammarReadings(), answers: await choiceReadings(), g: gloss })
 
   shuffle(items)
 
@@ -1868,7 +1847,7 @@ export async function getQueue(userId: string, query: StudyQueueQuery): Promise<
       const lesson = taught.get(pointId)
       const forHint = lesson ?? hinted.get(pointId)
       item.lesson = lesson ?? null
-      item.hint = forHint ? hintFromLesson(forHint) : null
+      item.hint = forHint ? await hintFromLesson(forHint) : null
     }
   }
 
@@ -2193,6 +2172,20 @@ export async function getDueList(userId: string, query: DueListQuery): Promise<D
   for (const r of rows)
     byItem.set(r.studyItemId, [...(byItem.get(r.studyItemId) ?? []), r])
 
+  // How each subject and detail reads: grammar from its checked readings, a
+  // word or a line from its own kana, a kanji from its listed readings.
+  const grammar = await grammarReadings()
+  const g = await glossary(query.languageCode)
+  const kanjiRead = await kanjiReadingsByCharacter(language.id, rows.flatMap(r => r.kanjiCharacter ? [r.kanjiCharacter] : []))
+  const subjectFurigana = (r: typeof rows[number], subject: string): FuriganaSegment[] => {
+    if (!needsReading(subject) || r.kanjiCharacter || r.seriesCharacter)
+      return [{ t: subject }]
+    if (r.grammarTitle)
+      return readingsFor(grammar, subject)
+    const kana = r.wordReading ?? r.sentenceReading ?? r.speakReading
+    return kana ? glossLine(subject, g, kana).flatMap(t => t.f ?? [{ t: t.t }]) : [{ t: subject }]
+  }
+
   const items = pageIds.flatMap((id) => {
     const cards = byItem.get(id)
     if (!cards || cards.length === 0)
@@ -2221,7 +2214,10 @@ export async function getDueList(userId: string, query: DueListQuery): Promise<D
       studyItemId: id,
       kind: r.kind,
       subject,
+      subjectFurigana: subjectFurigana(r, subject),
+      kanjiReadings: r.kanjiCharacter ? kanjiRead.get(r.kanjiCharacter) ?? [] : [],
       detail,
+      detailFurigana: r.grammarTitle ? readingsFor(grammar, detail) : [],
       due: r.due.toISOString(),
       ghost: cards.some(c => c.ghost),
       facets: cards.map(c => ({

@@ -17,7 +17,7 @@ function verb(surface: string, reading: string, verbClass: 'godan' | 'ichidan') 
 }
 
 function form(f: VerbFormsGame['forms'][number]['form'], unlocked: boolean) {
-  return { form: f, unlocked, lesson: unlocked ? null : { slug: f, title: `〜${f}` } }
+  return { form: f, unlocked, lesson: unlocked ? null : { slug: f, title: `〜${f}`, titleFurigana: [] } }
 }
 
 async function open() {

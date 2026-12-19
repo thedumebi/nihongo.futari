@@ -31,6 +31,7 @@ import type { DropdownOption } from '@/components/ui/dropdown.vue'
 import { search } from '@/api/dictionary'
 import { getDecks, getQueue, markLessonSeen } from '@/api/study'
 import FuriganaText from '@/components/ja/furigana-text.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import WordMeaning from '@/components/ja/word-meaning.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import FeedbackPanel from '@/components/session/feedback-panel.vue'
@@ -134,7 +135,7 @@ function clearFocus() {
 }
 
 const lang = useLanguageStore()
-const { mode: furiganaMode, knownKanji, loadKnownKanji, loadSettings } = useFurigana()
+const { mode: furiganaMode, knownKanji, loadKnownKanji, loadSettings, spell } = useFurigana()
 const { recordAnswer, releaseCelebration } = useAnswerStreak()
 
 // Which deck to study. Remembered, because you usually pick up where you left
@@ -617,10 +618,18 @@ const newWay = computed(() => {
 const isCanvas = computed(() => current.value?.inputMode === 'canvas')
 /** A writing card's romaji (kana) or meaning (kanji), and a kanji's readings. */
 const writingLabel = computed(() => isCanvas.value ? String(current.value?.prompt?.label ?? '') : '')
-const writingReadings = computed(() => {
+const kanjiReadings = computed(() => {
   const readings = current.value?.prompt?.readings
-  return isCanvas.value && current.value?.kind === 'kanji' && Array.isArray(readings) ? readings.map(String) : []
+  return current.value?.kind === 'kanji' && Array.isArray(readings) ? readings.map(String) : []
 })
+
+/**
+ * How the rest of the card's Japanese reads: its pattern, options, answer and
+ * explanation. None on a kana card, where the kana are what is being asked.
+ */
+const cardReadings = computed(() => current.value?.kind === 'kana' || current.value?.kind === 'kanji' ? undefined : current.value?.readings)
+/** A pattern or phrase in the card's big slot; a word's reading waits for the answer if it is the question. */
+const characterReadable = computed(() => cardReadings.value !== undefined && (revealed.value || current.value?.facet !== 'reading'))
 
 /**
  * Cloze cards: a sentence with one word removed.
@@ -941,9 +950,9 @@ const otherWordLine = computed(() => {
   if (!other)
     return ''
   const hint = current.value?.prompt?.hint
-  const reading = typeof hint === 'string' && hint !== expected.value ? ` (${hint})` : ''
+  const reading = typeof hint === 'string' && hint !== expected.value ? ` (${spell(hint)})` : ''
   const meaning = clozeGloss.value ? `: ${clozeGloss.value}` : ''
-  const otherReading = other.reading ? ` (${other.reading})` : ''
+  const otherReading = other.reading ? ` (${spell(other.reading)})` : ''
   return `${other.headword}${otherReading} means ${other.gloss}. This sentence uses ${expected.value}${reading}${meaning}.`
 })
 
@@ -956,6 +965,9 @@ const otherWordLine = computed(() => {
  */
 const showFurigana = computed(() =>
   furiganaMode.value !== 'off' && (revealed.value || current.value?.facet !== 'reading'))
+/** Held back while the reading is what the card asks, and, with readings off, until the answer. */
+const showKanjiReadings = computed(() => !isCanvas.value && kanjiReadings.value.length > 0
+  && (revealed.value || showFurigana.value))
 /**
  * How big the card's word is drawn, from what is actually on screen. In
  * hiragana mode 文章 is shown as ぶんしょう — five characters, not two — and
@@ -1955,7 +1967,7 @@ watch(() => lang.code, () => {
           Today's lesson first · {{ lessonFirst.level }}
         </p>
         <p class="mt-2 text-xl font-semibold" style="font-family: var(--font-jp)">
-          {{ lessonFirst.title }}
+          <JaText :text="lessonFirst.title" :segments="lessonFirst.titleFurigana" />
         </p>
         <p class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
           A lesson shows how Japanese works, so today's words have somewhere to go. Your words open as soon as it is done.
@@ -2143,13 +2155,17 @@ watch(() => lang.code, () => {
                   {{ newWay ? 'Here it is again before you are asked.' : 'Something new: here it is first.' }}
                 </p>
                 <p v-if="intro.subject" class="mt-6 leading-tight" :class="displaySize(intro.subject)" style="font-family: var(--font-jp)">
-                  {{ intro.subject }}
+                  <JaText v-if="cardReadings" :text="intro.subject" :readings="cardReadings" />
+                  <template v-else>
+                    {{ intro.subject }}
+                  </template>
                 </p>
-                <p v-if="intro.reading" class="mt-3 text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-                  {{ intro.reading }}
+                <WritingReadings v-if="kanjiReadings.length" class="mt-4" :readings="kanjiReadings" centered />
+                <p v-else-if="intro.reading" class="mt-3 text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">
+                  {{ spell(intro.reading) }}
                 </p>
                 <p v-if="intro.meaning" class="mx-auto mt-4 max-w-sm text-xl">
-                  {{ intro.meaning }}
+                  <JaText :text="intro.meaning" :readings="cardReadings" />
                 </p>
                 <!-- Met in use, not as an isolated flashcard. -->
                 <p
@@ -2157,7 +2173,7 @@ watch(() => lang.code, () => {
                   class="mx-auto mt-6 max-w-sm text-base leading-relaxed text-[var(--color-muted)]"
                   style="font-family: var(--font-jp)"
                 >
-                  {{ intro.sentence }}
+                  <JaText :text="intro.sentence" :readings="cardReadings" />
                 </p>
                 <p v-if="intro.sentenceMeaning" class="mx-auto mt-1 max-w-sm text-sm text-[var(--color-muted)]">
                   {{ intro.sentenceMeaning }}
@@ -2176,7 +2192,7 @@ watch(() => lang.code, () => {
                     {{ formHelp.classNote }}
                   </p>
                   <p class="mt-2 text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-                    {{ formHelp.example }}
+                    <JaText :text="formHelp.example" />
                   </p>
                 </div>
                 <div v-if="audioSrc || wordAudioSrc" class="mt-6 flex flex-wrap justify-center gap-2">
@@ -2235,6 +2251,7 @@ watch(() => lang.code, () => {
               :before-segments="clozeBefore"
               :after-segments="clozeAfter"
               :answer="current.answer.primary"
+              :readings="cardReadings"
               :revealed="revealed"
               :mode="furiganaMode"
               :known-kanji="knownKanji"
@@ -2291,15 +2308,15 @@ watch(() => lang.code, () => {
                 @pick="(half, index) => pickWord(half, half === 'before' ? clozeBeforeTokens : clozeAfterTokens, index)"
               />
               <p v-else class="mt-8 text-center text-2xl leading-relaxed" style="font-family: var(--font-jp)">
-                {{ grammarSentence }}
+                <JaText :text="grammarSentence" :readings="cardReadings" />
               </p>
               <!-- Only AFTER the reveal. For a cloze the point IS what goes in the
                blank, so showing it up front hands over the answer. -->
               <p v-if="grammarPoint && (revealed || teaching)" class="mt-3 text-center text-sm text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-                {{ grammarPoint }}
+                <JaText :text="grammarPoint" :readings="cardReadings" />
               </p>
               <p v-if="grammarGloss" class="mt-1 text-center text-sm text-[var(--color-muted)]">
-                {{ grammarGloss }}
+                <JaText :text="grammarGloss" :readings="cardReadings" />
               </p>
             </template>
 
@@ -2316,10 +2333,13 @@ watch(() => lang.code, () => {
                 :mode="furiganaMode"
                 :known-kanji="knownKanji"
               />
+              <JaText v-else-if="characterReadable" :text="character" :readings="cardReadings" />
               <template v-else>
                 {{ character }}
               </template>
             </p>
+            <!-- A kanji's readings, on its meaning card and, once answered, on its reading card. -->
+            <WritingReadings v-if="showKanjiReadings" class="mt-4" :readings="kanjiReadings" centered />
 
             <WordMeaning
               v-if="pickedWord"
@@ -2329,16 +2349,16 @@ watch(() => lang.code, () => {
             />
 
             <p v-if="subLabel && revealed" class="mt-3 text-center text-lg text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-              {{ subLabel }}
+              {{ spell(subLabel) }}
             </p>
             <!-- What you are writing, said aloud: a kana's romaji, a kanji's
                  meaning and readings, as the Writing page shows them. Without
                  it you could copy に perfectly and never learn it is "ni". -->
             <div v-if="isCanvas && writingLabel" class="mt-2 flex flex-col items-center gap-2">
-              <p class="text-center text-base" :class="writingReadings.length ? 'text-[var(--color-text)]' : 'text-lg text-[var(--color-muted)]'">
+              <p class="text-center text-base" :class="kanjiReadings.length ? 'text-[var(--color-text)]' : 'text-lg text-[var(--color-muted)]'">
                 {{ writingLabel }}
               </p>
-              <WritingReadings :readings="writingReadings" centered />
+              <WritingReadings :readings="kanjiReadings" centered />
             </div>
             <div :class="isCanvas ? 'mb-4' : 'mb-8'" />
 
@@ -2355,7 +2375,7 @@ watch(() => lang.code, () => {
             <p v-if="formHelp" class="mx-auto mb-6 max-w-sm text-center text-sm leading-relaxed text-[var(--color-muted)]">
               {{ formHelp.what }}
               <span v-if="formHelp.classNote"> {{ formHelp.classNote }}</span>
-              <span class="mt-1 block" style="font-family: var(--font-jp)">{{ formHelp.example }}</span>
+              <span class="mt-1 block" style="font-family: var(--font-jp)"><JaText :text="formHelp.example" /></span>
             </p>
 
             <div v-if="wordAudioSrc && (!isCloze || revealed)" class="mb-4 flex justify-center">
@@ -2406,7 +2426,7 @@ watch(() => lang.code, () => {
                 class="mx-auto max-w-sm rounded-lg border border-[var(--color-border)] p-4 text-left"
               >
                 <p class="text-sm" style="font-family: var(--font-jp)">
-                  {{ hint.pattern }}
+                  <JaText :text="hint.pattern" :readings="hint.readings" />
                 </p>
                 <ul v-if="hint.formations.length" class="mt-2 space-y-1">
                   <li
@@ -2415,8 +2435,8 @@ watch(() => lang.code, () => {
                     class="text-sm text-[var(--color-muted)]"
                     style="font-family: var(--font-jp)"
                   >
-                    {{ f.ruleTemplate }}<template v-if="f.example">
-                      ({{ f.example }})
+                    <JaText :text="f.ruleTemplate" :readings="hint.readings" /><template v-if="f.example">
+                      (<JaText :text="f.example" :readings="hint.readings" />)
                     </template>
                   </li>
                 </ul>
@@ -2441,6 +2461,7 @@ watch(() => lang.code, () => {
                 v-if="picksAnswer"
                 :options="choices"
                 :label="seriesView ? seriesChoice : undefined"
+                :readings="cardReadings"
                 :correct="current.answer.primary"
                 :chosen="answer"
                 :revealed="revealed"
@@ -2599,13 +2620,13 @@ watch(() => lang.code, () => {
 
                 <div v-else class="text-center">
                   <p v-if="!wasCorrect" class="text-lg">
-                    It's <strong style="font-family: var(--font-jp)">{{ expected }}</strong>
+                    It's <strong style="font-family: var(--font-jp)"><JaText v-if="cardReadings" :text="expected" :readings="cardReadings" /><template v-else>{{ expected }}</template></strong>
                   </p>
                   <p v-if="wasCorrect && twinNote" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-                    {{ twinNote }}
+                    <JaText :text="twinNote" :readings="cardReadings" />
                   </p>
                   <p v-if="otherWordLine" class="mx-auto mt-2 max-w-sm text-sm text-[var(--color-muted)]">
-                    {{ otherWordLine }}
+                    <JaText :text="otherWordLine" :readings="cardReadings" />
                   </p>
                   <!-- Once answered, the word's other meanings — the card asks one. -->
                   <div v-if="alsoMeans.length" class="mx-auto mt-3 max-w-sm text-left text-sm">

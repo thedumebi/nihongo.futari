@@ -2,6 +2,7 @@ import { z } from '@hono/zod-openapi'
 
 import type { readingLines, readings } from '@/db/schema/readings.js'
 
+import { furiganaSegmentSchema } from './sentences.js'
 import { glossedTokenSchema } from './study.js'
 
 /**
@@ -33,6 +34,7 @@ export type ReadingLineView = z.infer<typeof readingLineViewSchema>
 export const readingSummarySchema = z.object({
   code: z.string(),
   title: z.string(),
+  titleFurigana: z.array(furiganaSegmentSchema),
   titleEn: z.string(),
   /** `language_levels.code` — N5 … N1. */
   level: z.string(),

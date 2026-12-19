@@ -496,6 +496,14 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 
 ## Log
 
+- 2026-12-20: Every kanji a lesson prints can be read. Romaji and hiragana
+  mode reached only the tokenised sentences; titles, patterns, hints,
+  options, answers, explanations and "Last time" notes showed 何 and 人 bare.
+  All of it now carries checked readings and is drawn by `ja-text.vue`.
+  Seeds 239-246: 971 new texts, corrections, and the approved readings that
+  had lived only in production. `readable.db.test.ts` fails CI on any
+  published lesson, page, list, line or question with an unread kanji.
+
 - 2026-12-15: Every open item closed: Tatoeba gaps (seeds 233-237),
   furigana sweep (seed 238), queue empty, analyser rewrite shelved.
 

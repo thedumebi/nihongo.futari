@@ -124,7 +124,7 @@ export const VERB_FORM_INFO = {
     grammar: ['causative']
   },
   'imperative': {
-    label: '命令形 command',
+    label: '〜ろ, 〜え command',
     what: 'The imperative: a blunt command. Heard on signs and in sport, rarely said to a person.',
     example: 'たべる → たべろ',
     grammar: ['meirei']

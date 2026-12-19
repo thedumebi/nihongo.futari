@@ -365,3 +365,28 @@
 {"span": "形", "final": "形[けい]", "why": "Grammar form is けい, not なり."}
 {"span": "私", "final": "私[わたし]", "why": "I is わたし. / Standard reading of the pronoun is わたし. / Standard reading of 私 is わたし."}
 {"span": "所", "final": "所[ところ]", "why": "The noun meaning place is ところ here."}
+{"span": "時 names the hour", "final": "時[じ] names the hour", "why": "The hour on the clock is じ."}
+{"span": "分 is ふん", "final": "分[ふん] is ふん", "why": "The counter for minutes is ふん."}
+{"span": "the same way with 年", "final": "the same way with 年[ねん]", "why": "Years are counted with ねん."}
+{"span": "何の asks", "final": "何[なん]の asks", "why": "何の is なんの."}
+{"span": "what kind. Put 何 in that slot", "final": "what kind. Put 何[なん] in that slot", "why": "The slot is in front of の: なんの."}
+{"span": "何 in the slot in front of の", "final": "何[なん] in the slot in front of の", "why": "何の is なんの."}
+{"span": "何 plus a unit", "final": "何[なん] plus a unit", "why": "何 before a counter is なん."}
+{"span": "上 and 下 are nouns", "final": "上[うえ] and 下[した] are nouns", "why": "Positions: うえ and した."}
+{"span": "下 is \"under\" in space", "final": "下[した] is \"under\" in space", "why": "The position is した; the next sentence gives もと."}
+{"span": "杯 shift", "final": "杯[はい] shift", "why": "The counter for cups is はい."}
+{"span": "/ 杯 /", "final": "/ 杯[はい] /", "why": "The counter for cups is はい."}
+{"span": "間に is a window", "final": "間[あいだ]に is a window", "why": "This is 間に あいだに, the pattern."}
+{"span": "中 is \"during\"", "final": "中[ちゅう] is \"during\"", "why": "The suffix meaning during is ちゅう."}
+{"span": "方 on a verb stem", "final": "方[かた] on a verb stem", "why": "A way of doing is かた."}
+{"span": "方 makes a noun", "final": "方[かた] makes a noun", "why": "A way of doing is かた."}
+{"span": "〜方 is the method", "final": "〜方[かた] is the method", "why": "A way of doing is かた."}
+{"span": "否 means \"no\"", "final": "否[いな] means \"no\"", "why": "The classical no is いな."}
+{"span": "否 is the \"or not\"", "final": "否[いな] is the \"or not\"", "why": "The classical no is いな."}
+{"span": "難い, \"hard\"", "final": "難[がた]い, \"hard\"", "why": "This spells the suffix がたい."}
+{"span": "spelling 然", "final": "spelling 然[ぜん]", "why": "On its own the character is read ぜん."}
+{"span": "scope to 个", "final": "scope to 个[こ]", "why": "个 is the old form of the counter 個, こ."}
+{"span": "儀 is a matter", "final": "儀[ぎ] is a matter", "why": "A matter or manner is ぎ."}
+{"span": "的 turns", "final": "的[てき] turns", "why": "The suffix is read てき."}
+{"span": "降ります", "final": "降[ふ]ります", "why": "Every 降ります in the grammar pages is rain; the train is always 降りる."}
+{"span": "堪える", "final": "堪[た]える", "why": "The pattern に堪える is たえる."}

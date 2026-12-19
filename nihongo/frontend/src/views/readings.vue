@@ -6,6 +6,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 
 import { listReadings } from '@/api/readings'
 import CoverageBadge from '@/components/ja/coverage-badge.vue'
+import JaText from '@/components/ja/ja-text.vue'
 import AppShell from '@/components/layout/app-shell.vue'
 import LevelTabs from '@/components/ui/level-tabs.vue'
 import { useLevel } from '@/composables/use-level'
@@ -112,7 +113,7 @@ async function load() {
           >
             <div class="min-w-0 flex-1">
               <p class="text-lg" style="font-family: var(--font-jp)">
-                {{ r.title }}
+                <JaText :text="r.title" :segments="r.titleFurigana" />
               </p>
               <p class="text-sm text-[var(--color-muted)]">
                 {{ r.titleEn }} &middot; {{ r.lineCount }} lines

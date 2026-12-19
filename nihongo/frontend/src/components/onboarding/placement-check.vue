@@ -6,6 +6,8 @@ import { JLPT_LEVELS } from '@nihongo/shared/constants'
 import { placedLevel, PLACEMENT_PASS } from '@nihongo/shared/lib'
 import { computed, ref } from 'vue'
 
+import { useFurigana } from '@/composables/use-furigana'
+
 /**
  * A short placement check: what does this word mean?
  *
@@ -24,6 +26,9 @@ const emit = defineEmits<{
   /** The level to start at. */
   done: [level: JlptLevel]
 }>()
+
+// ============ Composables ============
+const { spell } = useFurigana()
 
 // ============ Reactive State ============
 const levelIndex = ref(0)
@@ -73,7 +78,7 @@ function next() {
       {{ question.word }}
     </p>
     <p class="mt-2 text-center text-[var(--color-muted)]" style="font-family: var(--font-jp)">
-      {{ question.reading }}
+      {{ spell(question.reading) }}
     </p>
     <p class="mt-6 font-medium">
       What does it mean?

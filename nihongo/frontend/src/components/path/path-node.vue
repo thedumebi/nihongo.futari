@@ -6,6 +6,7 @@ import { Check, Lock } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
+import JaText from '@/components/ja/ja-text.vue'
 import { ROUTES } from '@/constants'
 import { spotFor } from '@/lib/spots'
 
@@ -108,8 +109,8 @@ const ring = computed(() => {
     </span>
 
     <span class="min-w-0 flex-1" :class="locked ? 'opacity-55' : ''">
-      <span class="block text-lg font-semibold leading-snug" style="font-family: var(--font-jp)">{{ lesson.title }}</span>
-      <span v-if="subtitle" class="block truncate text-sm text-[var(--color-muted)]">{{ subtitle }}</span>
+      <span class="block text-lg font-semibold leading-snug" style="font-family: var(--font-jp)"><JaText v-if="!isKana" :text="lesson.title" :segments="lesson.titleFurigana" /><template v-else>{{ lesson.title }}</template></span>
+      <span v-if="subtitle" class="block truncate text-sm text-[var(--color-muted)]"><JaText v-if="!isKana" :text="subtitle" :segments="lesson.meaningFurigana" /><template v-else>{{ subtitle }}</template></span>
     </span>
     <span
       v-if="current"
