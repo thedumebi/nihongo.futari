@@ -26,9 +26,10 @@ function question(id: string, before: string, after: string, answer: string, fam
     answer,
     wrong: ['を', 'が', 'へ', 'に'].filter(p => p !== answer).slice(0, 3),
     note: 'why',
+    noteFurigana: [{ t: 'why' }],
     translation: null,
     audio: null,
-    lesson: { slug: 'de-location', title: 'で (place of action)' },
+    lesson: { slug: 'de-location', title: 'で (place of action)', titleFurigana: [{ t: 'で (place of action)' }] },
     familiar
   }
 }
