@@ -496,6 +496,11 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 
 ## Log
 
+- 2026-12-20: Every line with 何 or 人 (796) checked against its recording: the
+  voices said 何ですか as なにですか and 日本人 as にほんひと. 78 clips recorded again
+  from `misread-lines.json`. Conversation review cards, silent since clips were
+  named for their text, have sound. Other ambiguous words are being checked.
+
 - 2026-12-20: Every kanji a lesson prints can be read. Romaji and hiragana
   mode reached only the tokenised sentences; titles, patterns, hints,
   options, answers, explanations and "Last time" notes showed 何 and 人 bare.

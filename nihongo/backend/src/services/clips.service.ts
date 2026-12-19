@@ -40,7 +40,7 @@ export async function currentClips(sentenceIds: string[], entSeqs: number[]): Pr
   return {
     sentences: new Map(sentenceIds.map((id) => {
       const r = sentenceRows.find(s => s.id === id)
-      return [id, r && r.audioText === r.text && r.audioVoice ? `${sentenceAudioPath(r.audioText, r.audioVoice)}${respelledVersion(r.audioText)}` : null]
+      return [id, r && r.audioText === r.text && r.audioVoice ? `${sentenceAudioPath(r.audioText, r.audioVoice)}${respelledVersion(r.audioText, r.audioVoice)}` : null]
     })),
     words: new Map(entSeqs.map((seq) => {
       const r = wordRows.find(w => w.entSeq === seq)

@@ -60,8 +60,16 @@ const VOICE = VOICE_OTHER
  */
 const CLIP_TIMEOUT_MS = 20_000
 
-/** Clips recorded at once. `say` and the upload each leave the CPU idle, so four keep it busy. */
-const CONCURRENCY = 4
+/**
+ * Clips recorded at once. `say` and the upload each leave the CPU idle, so four
+ * keep it busy; `--jobs=1` for a laptop that should stay cool.
+ */
+const CONCURRENCY = Number(process.argv.find(a => a.startsWith('--jobs='))?.slice('--jobs='.length) ?? 4)
+// No workers would record nothing and still report success.
+if (!Number.isInteger(CONCURRENCY) || CONCURRENCY < 1) {
+  console.error('--jobs needs a whole number of at least 1, e.g. --jobs=1')
+  process.exit(1)
+}
 
 /**
  * Synthesise one clip and put it in the bucket.
@@ -76,8 +84,8 @@ async function synthesise(text: string, key: string, voice = VOICE): Promise<boo
   const aiff = `${stem}.aiff`
   const m4a = `${stem}.m4a`
   try {
-    // Spelled for the voice where it misreads the written form (see SPOKEN_AS).
-    await run('say', ['-v', voice, '-o', aiff, spokenText(text)], { timeout: CLIP_TIMEOUT_MS })
+    // Spelled for the voice where it misreads the written form (see spoken-text.ts).
+    await run('say', ['-v', voice, '-o', aiff, spokenText(text, voice)], { timeout: CLIP_TIMEOUT_MS })
     await run('afconvert', ['-f', 'm4af', '-d', 'aac', '-b', '32000', aiff, m4a], { timeout: CLIP_TIMEOUT_MS })
     await putAsset(key, await readFile(m4a), CONTENT_TYPES.audio!)
     return true
@@ -101,8 +109,8 @@ if (process.argv.some(a => a === '--redo' || a.startsWith('--redo=')) && redo.si
   process.exit(1)
 }
 
-// `--respelled`: record again every clip whose text holds a word in SPOKEN_AS,
-// after a word is added there, since those clips say it the wrong way.
+// `--respelled`: record again every clip spelled out for its voice
+// (lib/spoken-text.ts), after a word or a line is added there, since those clips say it the wrong way.
 const respelled = process.argv.includes('--respelled')
 
 async function generate(kind: AudioKind) {
@@ -125,7 +133,7 @@ async function generate(kind: AudioKind) {
   const todo = new Map<string, { text: string, voice: string }>()
   for (const t of targets) {
     const key = audioTargetKey(kind, t)
-    if (stored.has(key) && !redo.has(t.name) && !(respelled && spokenText(t.text) !== t.text))
+    if (stored.has(key) && !redo.has(t.name) && !(respelled && spokenText(t.text, t.voice ?? VOICE) !== t.text))
       skipped++
     else
       todo.set(key, { text: t.text, voice: t.voice ?? VOICE })

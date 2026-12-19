@@ -294,9 +294,9 @@ export const HOME: Dialogue[] = [
         ['教えてくださってありがとうございます。いいです。', 'おしえて くださって ありがとうございます。いい です。', 'ii desu reads as a polite decline, not as "it is all fine." For reassurance you want daijoubu desu, not the phrase that turns things down.']
       ] },
       { s: 'other', t: 'いえいえ、こちらこそすみません。あ、そういえば、来週から資源ごみの日が変わるんですよ。', r: 'いえいえ、こちら こそ すみません。あ、そう いえば、らいしゅう から しげんごみ の ひ が かわる ん です よ。', e: 'Not at all, sorry for the disturbance myself. Oh, that reminds me, the recycling day is changing from next week.' },
-      { s: 'you', t: 'え、知りませんでした。何曜日になるんですか。', r: 'え、しりません でした。なにようび に なる ん です か。', e: "Oh, I didn't know. What day will it become?", wrong: [
-        ['え、知っていませんでした。何曜日になるんですか。', 'え、しって いません でした。なにようび に なる ん です か。', 'shirimasen deshita is the standard polite past of "did not know." Stacking shitte imasen deshita double-marks the negative and is not the natural form.'],
-        ['え、知りませんでした。何曜日になっているんですか。', 'え、しりません でした。なにようび に なって いる ん です か。', "natte iru describes a change already complete and in effect now. The day hasn't changed yet; it needs the plain future naru."]
+      { s: 'you', t: 'え、知りませんでした。何曜日になるんですか。', r: 'え、しりません でした。なんようび に なる ん です か。', e: "Oh, I didn't know. What day will it become?", wrong: [
+        ['え、知っていませんでした。何曜日になるんですか。', 'え、しって いません でした。なんようび に なる ん です か。', 'shirimasen deshita is the standard polite past of "did not know." Stacking shitte imasen deshita double-marks the negative and is not the natural form.'],
+        ['え、知りませんでした。何曜日になっているんですか。', 'え、しりません でした。なんようび に なって いる ん です か。', "natte iru describes a change already complete and in effect now. The day hasn't changed yet; it needs the plain future naru."]
       ] },
       { s: 'other', t: '木曜日になるそうです。掲示板にも貼ってありますよ。', r: 'もくようび に なる そう です。けいじばん に も はって あります よ。', e: "It's supposed to become Thursday. It's posted on the notice board too." },
       { s: 'you', t: '分かりました。教えてくれて助かりました。', r: 'わかりました。おしえて くれて たすかりました。', e: 'Got it. Thanks for telling me, that helps.', wrong: [

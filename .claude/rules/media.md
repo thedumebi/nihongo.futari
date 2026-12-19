@@ -58,6 +58,14 @@ No upload step: clips go straight to the bucket. Idempotent: a clip the bucket
 already holds is skipped, so re-running after adding content only makes what is
 new. Roughly 11,100 clips and 103 MB at full coverage.
 
+**A voice can misread a line.** 何 is なに in one line and なん in the next, and
+`say` guesses. Where it guesses wrong, the line goes in
+`backend/src/lib/misread-lines.json` under that voice with the word spelled in
+kana (a word always misread goes in `SPOKEN_AS`, `lib/spoken-text.ts`). Then
+record it, BEFORE the change deploys, since phones cache a new address for a
+year: `audio:sentences -- --respelled --jobs=1`, and the same for `dialogues`,
+`speak` and `readings`. Every address served adds `respelledVersion(text, voice)`.
+
 **Clips are named for what they say, not for a database id.** Everything except
 kana is keyed by `audioKeyFor(text, voice)` in `backend/src/lib/audio-key.ts`:
 the first 16 base64url characters of `sha256("<voice> <text>")`.

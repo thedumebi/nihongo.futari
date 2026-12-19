@@ -4,7 +4,8 @@ import env from '@nihongo/shared/env'
 import { speakSegments, speakSpoken } from '@nihongo/shared/lib'
 import { speakStoredPromptSchema } from '@nihongo/shared/types'
 
-import { englishVoiceFor, speakAudioPath, VOICE_OTHER } from './audio-key.js'
+import { dialogueAudioPath, englishVoiceFor, readingAudioPath, speakAudioPath, VOICE_LEARNER, VOICE_OTHER } from './audio-key.js'
+import { respelledVersion } from './spoken-text.js'
 
 /**
  * Where media is served from.
@@ -69,30 +70,39 @@ export function withAssetUrls(assets: Record<string, unknown>): Record<string, u
   return changed ? out : assets
 }
 
+/** Where a line of a speech is heard. `readingAudioPath` files every one under this voice. */
+export function readingLineAudio(text: string): string {
+  return assetUrl(`${readingAudioPath(text)}${respelledVersion(text, VOICE_OTHER)}`)
+}
+
+/** Where a conversation's line is heard, in its speaker's voice. A reply is the learner's. */
+export function dialogueLineAudio(text: string, speaker: string): string {
+  const voice = speaker === 'learner' ? VOICE_LEARNER : VOICE_OTHER
+  return assetUrl(`${dialogueAudioPath(text, voice)}${respelledVersion(text, voice)}`)
+}
+
 /**
- * The same again, for the dialogue snapshot's nested lines.
+ * A conversation's review card, given the clip for each turn and reply.
  *
- * `withAssetUrls` only reaches the flat `assets` bag; a conversation carries a
- * clip per turn and per reply, one level further in. Rather than teach the
- * generic walker about prompt shapes, this knows the one shape it has to.
+ * Worked out from the line, never read from the stored prompt: the copies
+ * there name clips by row id, as they were filed before clips were named for
+ * their text, and the bucket no longer holds any of those.
  */
 export function withDialogueAudio(prompt: Record<string, unknown>): Record<string, unknown> {
   if (prompt.kind !== 'dialogue' || !Array.isArray(prompt.turns))
     return prompt
 
+  const heard = (row: unknown, speaker: string) =>
+    typeof row === 'object' && row !== null && 'text' in row && typeof row.text === 'string'
+      ? { ...row, audio: dialogueLineAudio(row.text, speaker) }
+      : row
+
   const turns = prompt.turns.map((turn) => {
     if (typeof turn !== 'object' || turn === null)
       return turn
     const t = turn as Record<string, unknown>
-    const replies = Array.isArray(t.replies)
-      ? t.replies.map((reply) => {
-          if (typeof reply !== 'object' || reply === null)
-            return reply
-          const r = reply as Record<string, unknown>
-          return typeof r.audio === 'string' ? { ...r, audio: assetUrl(r.audio) } : r
-        })
-      : t.replies
-    return typeof t.audio === 'string' ? { ...t, audio: assetUrl(t.audio), replies } : { ...t, replies }
+    const replies = Array.isArray(t.replies) ? t.replies.map(reply => heard(reply, 'learner')) : t.replies
+    return { ...heard(t, t.speaker === 'learner' ? 'learner' : 'other') as Record<string, unknown>, replies }
   })
 
   return { ...prompt, turns }
@@ -107,14 +117,14 @@ export function speakSay(en: string, sessionNumber: number): SpeakStepView['say'
   return speakSegments(en).map(segment => ({
     ...segment,
     audio: speakSpoken(segment)
-      ? assetUrl(speakAudioPath(segment.text, segment.lang === 'ja' ? VOICE_OTHER : englishVoiceFor(sessionNumber)))
+      ? segment.lang === 'ja' ? speakAnswerAudio(segment.text) : assetUrl(speakAudioPath(segment.text, englishVoiceFor(sessionNumber)))
       : null
   }))
 }
 
-/** Where a Speak answer is heard. */
+/** Where Japanese in Speak is heard, in an answer or in the teacher's line. */
 export function speakAnswerAudio(text: string): string {
-  return assetUrl(speakAudioPath(text, VOICE_OTHER))
+  return assetUrl(`${speakAudioPath(text, VOICE_OTHER)}${respelledVersion(text, VOICE_OTHER)}`)
 }
 
 /**
