@@ -10,8 +10,9 @@ import { onSyncChange, syncNoticeShowing } from '@/offline/sync'
  * A round pane of glass floating just above the tab bar, on Home: the way into
  * Review once the Review card at the top has scrolled out of sight.
  *
- * Only an icon, the same one the card carries, so it reads as that card come
- * along. It goes where the card goes. On the right, under the thumb. The sync
+ * The same icon the card carries, with how many reviews are waiting in a pill on
+ * its corner, so it reads as that card come along. Nothing waiting, no pill. It
+ * goes where the card goes. On the right, under the thumb. The sync
  * notice (offline, or answers refused) appears in the same corner, so while it
  * shows the shortcut moves up above it.
  *
@@ -23,7 +24,7 @@ interface Props {
   visible: boolean
   /** Where the Review card goes. */
   to: RouteLocationRaw
-  /** Reviews waiting, for the label a screen reader gives it. */
+  /** Reviews waiting: the number on the corner, and in the label a screen reader gives it. */
   due: number
 }
 
@@ -65,6 +66,12 @@ onBeforeUnmount(() => stopWatchingSync?.())
       :aria-label="due > 0 ? `Review, ${due} waiting` : 'Review'"
     >
       <RotateCcw class="h-6 w-6" :stroke-width="2.6" />
+      <!-- The link's own label says the exact number, so this is only for the eye. -->
+      <span
+        v-if="due > 0"
+        class="absolute -right-2 -top-2 min-w-5 rounded-full bg-[var(--color-primary)] px-1.5 text-center text-xs font-semibold leading-5 tabular-nums text-[var(--btn-text)] ring-2 ring-[var(--color-bg)]"
+        aria-hidden="true"
+      >{{ due > 99 ? '99+' : due }}</span>
     </router-link>
   </Transition>
 </template>
