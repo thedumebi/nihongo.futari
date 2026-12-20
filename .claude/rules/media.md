@@ -66,6 +66,11 @@ record it, BEFORE the change deploys, since phones cache a new address for a
 year: `audio:sentences -- --respelled --jobs=1`, and the same for `dialogues`,
 `speak` and `readings`. Every address served adds `respelledVersion(text, voice)`.
 
+Kana can be misread too: 庭にはいれる comes out as "niwa ni wa ireru", and a
+word straight after は can swallow it. Use katakana there (庭にハイれる,
+先生はクルでしょう) or a comma, and check that swapping that は for わ records the
+same sound.
+
 **Clips are named for what they say, not for a database id.** Everything except
 kana is keyed by `audioKeyFor(text, voice)` in `backend/src/lib/audio-key.ts`:
 the first 16 base64url characters of `sha256("<voice> <text>")`.

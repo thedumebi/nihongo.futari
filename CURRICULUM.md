@@ -496,10 +496,17 @@ Brief: `curriculum/drafter-brief-n1.md`. Reviews and verification:
 
 ## Log
 
+- 2026-12-20: The other words a voice can misread, checked the same way (5,314
+  recordings): 一日 said ついたち, 来る said きたる, 行って said おこなって, 方, 入れる,
+  開く and others. 177 more lines respelled, 8 changed, 185 clips recorded again.
+  悪口 was our own slip: the voice and the word card say わるぐち (seed 248).
+  A word counted as settled for a voice after five lines came out exactly
+  right; a word with any doubt had every line checked.
+
 - 2026-12-20: Every line with 何 or 人 (796) checked against its recording: the
   voices said 何ですか as なにですか and 日本人 as にほんひと. 78 clips recorded again
   from `misread-lines.json`. Conversation review cards, silent since clips were
-  named for their text, have sound. Other ambiguous words are being checked.
+  named for their text, have sound.
 
 - 2026-12-20: Every kanji a lesson prints can be read. Romaji and hiragana
   mode reached only the tokenised sentences; titles, patterns, hints,

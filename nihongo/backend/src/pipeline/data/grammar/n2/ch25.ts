@@ -32,7 +32,7 @@ You can now say what one should not do without pointing a finger at one person.`
         { t: '人の失敗を笑うものではない。', r: 'ひと の しっぱい お わらう もの で わ ない。', e: 'One does not laugh at other people\'s mistakes.' },
         { t: '約束は、軽く考えるものではありません。', r: 'やくそく わ、 かるく かんがえる もの で わ ありません。', e: 'One does not take a promise lightly.' },
         { t: '年上の人に、そんな言い方をするものではないよ。', r: 'としうえ の ひと に、 そんな いいかた お する もの で わ ない よ。', e: 'You do not speak to someone older in that way.' },
-        { t: '人の悪口を言うものではない。', r: 'ひと の わるくち お いう もの で わ ない。', e: 'One does not speak ill of others.' },
+        { t: '人の悪口を言うものではない。', r: 'ひと の わるぐち お いう もの で わ ない。', e: 'One does not speak ill of others.' },
         { t: 'あんな店には二度と行くものではない。', r: 'あんな みせ に わ にど と いく もの で わ ない。', e: 'One does not go back to a shop like that.' }
       ],
       mistakes: [

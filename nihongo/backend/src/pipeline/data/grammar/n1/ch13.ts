@@ -30,7 +30,7 @@ Now you can say that something is not fit to be seen, heard or read, and you can
         { attachesTo: 'verb-plain', rule: 'に堪えない + noun', example: '見るに堪えない光景' }
       ],
       examples: [
-        { t: '彼の悪口は、聞くに堪えない。', r: 'かれ の わるくち わ、 きく に たえない。', e: 'His abuse is not fit to be heard.' },
+        { t: '彼の悪口は、聞くに堪えない。', r: 'かれ の わるぐち わ、 きく に たえない。', e: 'His abuse is not fit to be heard.' },
         { t: '事故の現場は、見るに堪えない光景だった。', r: 'じこ の げんば わ、 みる に たえない こうけい だった。', e: 'The scene of the accident was a sight not fit to be seen.' },
         { t: '読むに堪えない本だ。', r: 'よむ に たえない ほん だ。', e: 'It is a book not fit to be read.' },
         { t: '試合後のインタビューは、聞くに堪えない言い訳ばかりだった。', r: 'しあいご の いんたびゅー わ、 きく に たえない いいわけ ばかり だった。', e: 'The interview after the match was nothing but excuses not fit to be heard.' }
